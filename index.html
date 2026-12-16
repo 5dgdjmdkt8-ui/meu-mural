@@ -1,0 +1,662 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5"><meta name="theme-color" content="#eee8dc"><title>Meu Mural</title><style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#302c29;background:#eee8dc}*{box-sizing:border-box}body{margin:0;overflow:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #c9c0b4;background:#fffaf1;color:#302c29;border-radius:10px;padding:9px 12px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #326bc1}header{height:64px;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fffaf1;border-bottom:1px solid #d6cdbf;position:relative;z-index:5}header strong{white-space:nowrap}header select{max-width:145px;padding:8px;border-radius:9px;background:white;border:1px solid #c9c0b4}header .spacer{flex:1}#viewport{position:relative;height:calc(100dvh - 64px);overflow:hidden;touch-action:none;background-color:#eee8dc;background-image:radial-gradient(#d1c8bb 1px,transparent 1px);background-size:22px 22px}#viewport.corkboard{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.26) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.28) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.22) 1.6px,transparent 1.8px),radial-gradient(rgba(92,55,21,.16) .9px,transparent 1px);box-shadow:inset 0 0 28px rgba(58,34,12,.35)}#world{position:absolute;left:0;top:0;transform-origin:0 0;width:1px;height:1px}.note{position:absolute;display:flex;flex-direction:column;box-shadow:3px 7px 14px #29251e35;border-radius:2px;padding:14px;transform-origin:center;touch-action:none;user-select:none}.note .rotate-btn{position:absolute;top:-34px;left:50%;transform:translateX(-50%);border:1px solid #8c8276;background:#fffaf1;padding:3px 9px;font-size:13px;line-height:1.1;border-radius:999px;cursor:ew-resize;touch-action:none;box-shadow:0 2px 6px #0002;opacity:0;pointer-events:none;transition:opacity .12s ease;z-index:3}.note.selected .rotate-btn{opacity:1;pointer-events:auto}.note .handle{position:absolute;top:0;left:0;right:0;height:26px;cursor:grab;z-index:1}.note .content{white-space:pre-wrap;overflow:hidden;overflow-wrap:anywhere;font-size:14px;line-height:1.15;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}.note .content.valign-top{align-items:flex-start}.note .content.valign-center{align-items:center}.note .content.valign-bottom{align-items:flex-end}.note .content.align-left{text-align:left}.note .content.align-center{text-align:center}.note .content.align-right{text-align:right}.note .content .text{width:100%;white-space:pre-wrap;overflow-wrap:anywhere}.note .resize{position:absolute;touch-action:none;z-index:2;display:none}.note.selected .resize{display:block}.note .resize.right{right:-9px;top:22%;width:18px;height:56%;cursor:ew-resize}.note .resize.bottom{bottom:-9px;left:22%;height:18px;width:56%;cursor:ns-resize}.note .resize.corner{right:-24px;bottom:-24px;width:auto;height:auto;cursor:nwse-resize;background:#fffaf1;border:1px solid #8c8276;border-radius:999px;padding:3px 9px;font-size:13px;line-height:1.1;box-shadow:0 2px 6px #0002;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .12s ease;z-index:3}.note.selected .resize.corner{opacity:1;pointer-events:auto}.tools{position:absolute;bottom:15px;left:12px;display:flex;gap:6px;z-index:4}.tools button{box-shadow:0 2px 7px #0002}.hint{position:absolute;right:12px;bottom:18px;font-size:12px;background:#fff9;padding:6px;border-radius:6px;pointer-events:none}.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;padding:14px}.modal.show{display:flex}.dialog{background:#fffaf1;border-radius:16px;padding:18px;width:min(100%,440px);max-height:90dvh;overflow:auto;box-shadow:0 12px 35px #0003}.dialog h2{margin:0 0 12px;font-size:20px}.dialog p{margin:8px 0 12px;font-size:14px;line-height:1.4}.field{display:block;margin:12px 0;font-size:13px;font-weight:600}.field input,.field textarea,.field select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #c9c0b4;border-radius:9px;background:white;color:#302c29}.field textarea{height:130px;resize:vertical}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{flex:1}.choice-box{border:1px solid #d6cdbf;background:white;border-radius:10px;padding:10px;margin:10px 0}.choice-option{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer}.choice-option input{width:auto;margin:0}.pos-group{display:flex;gap:6px;margin-top:6px}.pos-btn{flex:1;padding:7px 8px;font-size:12px;border-radius:8px;background:white}.pos-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}.colors{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.swatch{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #999}.swatch.cork-swatch{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.35) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.35) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.28) 1.5px,transparent 1.7px);background-size:9px 9px,11px 11px,14px 14px;background-position:0 0,4px 5px,2px 7px}.swatch[aria-pressed=true]{outline:3px solid #39312c;outline-offset:2px}.primary{background:#315ac2;color:white;border-color:#315ac2}.danger{color:#9d2424}.small{font-size:12px}#status{position:absolute;top:10px;right:10px;background:#fff9;border-radius:8px;padding:6px 9px;font-size:12px;pointer-events:none}@media(max-width:650px){header{height:60px;gap:5px;padding:6px}header strong{font-size:13px}header button,header select{font-size:12px;padding:8px 6px}header select{max-width:102px}#viewport{height:calc(100dvh - 60px)}.hint{display:none}.tools{bottom:10px;left:8px}}
+</style></head><body><header><strong>✦ Meu Mural</strong><select id="boards" aria-label="Escolher mural"></select><button id="newBoard" title="Novo mural">＋ Mural</button><button id="editBoard" title="Editar mural atual">✎ Mural</button><span class="spacer"></span><button id="cloudBtn" title="Configurar sincronização na nuvem">☁ Nuvem</button><button id="export" title="Exportar backup">↓ Backup</button><button id="import" title="Importar backup">↑</button><input type="file" id="file" accept="application/json,.json" hidden><button id="newNote" class="primary">＋ Post-it</button></header><main id="viewport" aria-label="Mural de post-its"><div id="world"></div><div id="status" aria-live="polite"></div><div class="tools"><button id="minus" aria-label="Diminuir zoom">−</button><button id="zoom" aria-label="Zoom atual">100%</button><button id="plus" aria-label="Aumentar zoom">＋</button><button id="center">Centralizar</button></div><div class="hint">Arraste o fundo para navegar · Clique para girar/redimensionar · Dois cliques para editar · Arraste o topo para mover</div></main><div id="boardModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="boardDialogTitle"><div class="dialog"><h2 id="boardDialogTitle">Novo mural</h2><label class="field">Nome do mural<input id="boardName" maxlength="80" placeholder="Ex.: Ideias e projetos"></label><div class="field">Cor de fundo<div id="boardBgColors" class="colors"></div></div><div class="row"><button id="boardDelete" type="button" class="danger" hidden>Excluir mural</button><button id="boardCancel" type="button">Cancelar</button><button id="boardSave" type="button" class="primary">Criar mural</button></div></div></div><div id="deleteBoardModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteBoardTitle"><div class="dialog"><h2 id="deleteBoardTitle">Excluir mural</h2><p id="deleteBoardDesc"></p><div id="deleteBoardMoveWrap" class="choice-box"><label class="choice-option"><input type="radio" name="deleteAction" value="move" checked> Mover os post-its para outro mural</label><label class="field" style="margin-bottom:0">Mural de destino<select id="deleteBoardTarget"></select></label></div><div class="choice-box"><label class="choice-option"><input type="radio" name="deleteAction" value="delete"> Excluir os post-its junto com o mural</label></div><div class="row"><button id="deleteBoardCancel" type="button">Cancelar</button><button id="deleteBoardConfirm" type="button" class="primary">Confirmar</button></div></div></div><div id="cloudModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cloudDialogTitle"><div class="dialog"><h2 id="cloudDialogTitle">Sincronizar na nuvem (Apps Script)</h2><p class="small">Cole a URL do seu App da Web implantado no Google Apps Script. Seus dados continuam salvos localmente e também podem ser exportados/importados em JSON.</p><label class="field">URL do App da Web (/exec)<input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label><div class="row" style="margin-bottom:10px"><button id="cloudPullNow" type="button">Baixar da nuvem agora</button><button id="cloudPushNow" type="button">Enviar para nuvem agora</button></div><div class="row"><button id="cloudClear" type="button" class="danger">Desconectar</button><button id="cloudCancel" type="button">Cancelar</button><button id="cloudSave" type="button" class="primary">Salvar URL</button></div></div></div><div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h2 id="dialogTitle">Editar post-it</h2><label class="field">Anotação<textarea id="text"></textarea></label><div class="field">Posição horizontal<div id="alignGroup" class="pos-group" role="group" aria-label="Posição horizontal"><button type="button" class="pos-btn" data-align="left">Esquerda</button><button type="button" class="pos-btn" data-align="center">Centro</button><button type="button" class="pos-btn" data-align="right">Direita</button></div></div><div class="field">Posição vertical<div id="valignGroup" class="pos-group" role="group" aria-label="Posição vertical"><button type="button" class="pos-btn" data-valign="top">Topo</button><button type="button" class="pos-btn" data-valign="center">Centro</button><button type="button" class="pos-btn" data-valign="bottom">Base</button></div></div><label class="field">Fonte<select id="font" aria-label="Fonte do post-it"></select></label><div class="field">Cor<div id="colors" class="colors"></div></div><div class="row"><button id="delete" class="danger">Excluir</button><button id="cancel">Cancelar</button><button id="save" class="primary">Salvar</button></div></div></div><script>
+(()=>{'use strict';
+const KEY='meu-mural-v1';
+const CLOUD_URL_KEY='meu-mural-apps-script-url';
+const CLOUD_META_KEY='meu-mural-sync-meta';
+const colors=['#fff2a6','#fbc7d2','#ccead8','#cdddfb','#e6d5f7','#fad7a0'];
+const boardBgColors=['#eee8dc','#e4ece7','#e3eaf4','#f2e6e9','#ece6f4','#f5ede0','corkboard'];
+const fonts=[
+  {id:'system',label:'Padrão',stack:'system-ui,-apple-system,sans-serif'},
+  {id:'serif',label:'Serifada',stack:'Georgia,"Times New Roman",serif'},
+  {id:'mono',label:'Monoespaçada',stack:'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'},
+  {id:'rounded',label:'Arredondada',stack:'"Trebuchet MS","Segoe UI",sans-serif'},
+  {id:'script',label:'Cursiva / Manuscrita',stack:'"Bradley Hand","Comic Sans MS",cursive'}
+];
+const aligns=['left','center','right'];
+const valigns=['top','center','bottom'];
+const $=id=>document.getElementById(id);
+const viewport=$('viewport');
+const world=$('world');
+
+let data;
+let boardId;
+let editingBoardId=null;
+let deletingBoardId=null;
+let view={x:0,y:0,s:1};
+let active=null;
+let selected=null;
+let chosen=colors[0];
+let chosenBoardBg=boardBgColors[0];
+let chosenAlign='center';
+let chosenValign='center';
+let chosenFont='system';
+let gesture=null;
+let pointers=new Map();
+let syncTimer=null;
+let lastUpdatedAt=0;
+
+const uid=()=>typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function'?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const num=(n,d)=>Number.isFinite(Number(n))?Number(n):d;
+const getFontStack=id=>(fonts.find(f=>f.id===id)||fonts[0]).stack;
+const getBoardBg=b=>b&&boardBgColors.includes(b.bg)?b.bg:boardBgColors[0];
+
+function getCloudUrl(){
+  try{return(localStorage.getItem(CLOUD_URL_KEY)||'').trim()}catch(e){return''}
+}
+function setCloudUrl(u){
+  try{if(u)localStorage.setItem(CLOUD_URL_KEY,u);else localStorage.removeItem(CLOUD_URL_KEY)}catch(e){}
+}
+function saveSyncMeta(ts){
+  lastUpdatedAt=num(ts,0);
+  try{localStorage.setItem(CLOUD_META_KEY,JSON.stringify({updatedAt:lastUpdatedAt}))}catch(e){}
+}
+function loadSyncMeta(){
+  try{let m=JSON.parse(localStorage.getItem(CLOUD_META_KEY));lastUpdatedAt=num(m&&m.updatedAt,0)}catch(e){lastUpdatedAt=0}
+}
+loadSyncMeta();
+
+function sanitizeData(v){
+  if(!v||!Array.isArray(v.boards)||!v.boards.length||!Array.isArray(v.notes))return null;
+  let boards=v.boards.filter(b=>b&&typeof b.id==='string'&&typeof b.name==='string').slice(0,1000).map(b=>({
+    id:b.id,
+    name:b.name.slice(0,80)||'Mural',
+    bg:boardBgColors.includes(b.bg)?b.bg:boardBgColors[0]
+  }));
+  if(!boards.length)return null;
+  let notes=v.notes.filter(n=>n&&typeof n.id==='string'&&typeof n.boardId==='string').slice(0,10000).map(n=>({
+    id:n.id,
+    boardId:n.boardId,
+    title:String(n.title||'').slice(0,120),
+    text:String(n.text||'').slice(0,100000),
+    color:colors.includes(n.color)?n.color:colors[0],
+    x:clamp(num(n.x,0),-1e6,1e6),
+    y:clamp(num(n.y,0),-1e6,1e6),
+    w:clamp(num(n.w,200),130,800),
+    h:clamp(num(n.h,180),120,700),
+    angle:clamp(num(n.angle,0),-180,180),
+    z:clamp(num(n.z,1),0,1e6),
+    align:aligns.includes(n.align)?n.align:'center',
+    valign:valigns.includes(n.valign)?n.valign:'center',
+    font:fonts.some(f=>f.id===n.font)?n.font:'system'
+  }));
+  return{boards,notes};
+}
+
+function starter(){
+  return{
+    boards:[
+      {id:uid(),name:'Trabalho',bg:boardBgColors[0]},
+      {id:uid(),name:'Estudos',bg:boardBgColors[0]},
+      {id:uid(),name:'Pessoal',bg:boardBgColors[0]}
+    ],
+    notes:[]
+  };
+}
+
+function load(){
+  try{
+    let raw=localStorage.getItem(KEY);
+    if(raw){let v=sanitizeData(JSON.parse(raw));if(v)return v}
+  }catch(e){}
+  return starter();
+}
+
+data=load();
+if(!data||!Array.isArray(data.boards)||!data.boards.length)data=starter();
+boardId=data.boards[0].id;
+
+function setStatus(msg){let el=$('status');if(el)el.textContent=msg}
+
+async function parseJsonSafe(res){
+  let txt=await res.text();
+  if(!txt)return null;
+  return JSON.parse(txt);
+}
+
+async function pushToCloud(force=false){
+  let url=getCloudUrl();
+  if(!url)return;
+  setStatus('Enviando para nuvem...');
+  try{
+    let ts=lastUpdatedAt||Date.now();
+    let res=await fetch(url,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({updatedAt:ts,data,force:Boolean(force)})
+    });
+    if(!res.ok)throw Error('HTTP '+res.status);
+    let json=await parseJsonSafe(res);
+    saveSyncMeta(json&&json.updatedAt?num(json.updatedAt,ts):ts);
+    setStatus('Salvo no dispositivo e na nuvem');
+  }catch(e){
+    setStatus('Salvo no dispositivo (nuvem indisponível)');
+  }
+}
+
+function scheduleCloudSync(){
+  if(!getCloudUrl())return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>pushToCloud(false),700);
+}
+
+function persist(){
+  let ts=Date.now();
+  saveSyncMeta(ts);
+  try{
+    localStorage.setItem(KEY,JSON.stringify(data));
+    setStatus(getCloudUrl()?'Salvo neste dispositivo · sincronizando...':'Salvo neste dispositivo');
+  }catch(e){
+    setStatus('Armazenamento indisponível: exporte um backup');
+  }
+  scheduleCloudSync();
+}
+
+async function pullFromCloud(applyEvenIfOlder=false){
+  let url=getCloudUrl();
+  if(!url)return false;
+  setStatus('Verificando nuvem...');
+  try{
+    let sep=url.includes('?')?'&':'?';
+    let res=await fetch(url+sep+'t='+Date.now(),{method:'GET',cache:'no-store'});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    let remote=await parseJsonSafe(res);
+    if(!remote||!remote.data){setStatus('Sincronizado com a nuvem');return false}
+    let clean=sanitizeData(remote.data);
+    if(!clean)throw Error('Dados inválidos');
+    let remoteTs=num(remote.updatedAt,0);
+    if(applyEvenIfOlder||remoteTs>lastUpdatedAt){
+      data=clean;
+      if(!data.boards.some(b=>b.id===boardId))boardId=data.boards[0].id;
+      selected=null;
+      try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+      saveSyncMeta(remoteTs||Date.now());
+      selectBoards();
+      draw();
+      center();
+      setStatus('Sincronizado com a nuvem');
+      return true;
+    }
+    setStatus('Sincronizado com a nuvem');
+    return false;
+  }catch(e){
+    setStatus('Modo local (nuvem indisponível)');
+    return false;
+  }
+}
+
+function current(){return data.notes.filter(n=>n.boardId===boardId)}
+function currentBoard(){return data.boards.find(b=>b.id===boardId)||data.boards[0]}
+
+function selectBoards(){
+  let sel=$('boards');
+  if(!sel)return;
+  sel.replaceChildren();
+  if(!data.boards.length)data=starter();
+  if(!data.boards.some(b=>b.id===boardId))boardId=data.boards[0].id;
+  data.boards.forEach(b=>{
+    let o=document.createElement('option');
+    o.value=b.id;
+    o.textContent=b.name;
+    sel.append(o);
+  });
+  sel.value=boardId;
+}
+
+function selectFonts(){
+  let sel=$('font');
+  if(!sel)return;
+  sel.replaceChildren();
+  fonts.forEach(f=>{
+    let o=document.createElement('option');
+    o.value=f.id;
+    o.textContent=f.label;
+    o.style.fontFamily=f.stack;
+    sel.append(o);
+  });
+}
+selectFonts();
+
+function applyView(){
+  let b=currentBoard();
+  let bg=getBoardBg(b);
+  world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;
+  if(bg==='corkboard'){
+    viewport.classList.add('corkboard');
+    viewport.style.backgroundColor='';
+    viewport.style.backgroundPosition=`${view.x}px ${view.y}px, ${view.x+7*view.s}px ${view.y+9*view.s}px, ${view.x+3*view.s}px ${view.y+13*view.s}px, ${view.x+11*view.s}px ${view.y+4*view.s}px`;
+    viewport.style.backgroundSize=`${18*view.s}px ${18*view.s}px, ${23*view.s}px ${23*view.s}px, ${31*view.s}px ${31*view.s}px, ${15*view.s}px ${15*view.s}px`;
+  }else{
+    viewport.classList.remove('corkboard');
+    viewport.style.backgroundColor=bg;
+    viewport.style.backgroundPosition=`${view.x}px ${view.y}px`;
+    viewport.style.backgroundSize=`${22*view.s}px ${22*view.s}px`;
+  }
+  $('zoom').textContent=Math.round(view.s*100)+'%';
+}
+
+function node(tag,cls,text){
+  let e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined)e.textContent=text;
+  return e;
+}
+
+function fitText(box,text){
+  let value=text.textContent||'';
+  if(!value.trim()){text.style.fontSize='18px';return}
+  let lo=8,hi=Math.max(64,Math.min(box.clientHeight,260));
+  for(let i=0;i<14;i++){
+    let mid=(lo+hi)/2;
+    text.style.fontSize=mid+'px';
+    if(text.scrollHeight<=box.clientHeight-6&&text.scrollWidth<=box.clientWidth-4)lo=mid;
+    else hi=mid;
+  }
+  text.style.fontSize=Math.floor(lo)+'px';
+}
+
+function draw(){
+  world.replaceChildren();
+  applyView();
+  current().sort((a,b)=>num(a.z,0)-num(b.z,0)).forEach(n=>{
+    try{
+      let al=aligns.includes(n.align)?n.align:'center';
+      let va=valigns.includes(n.valign)?n.valign:'center';
+      let fk=fonts.some(f=>f.id===n.font)?n.font:'system';
+      let el=node('article',selected===n.id?'note selected':'note');
+      el.style.cssText=`left:${num(n.x,0)}px;top:${num(n.y,0)}px;width:${clamp(num(n.w,200),130,800)}px;height:${clamp(num(n.h,180),120,700)}px;background:${colors.includes(n.color)?n.color:colors[0]};transform:rotate(${clamp(num(n.angle,0),-180,180)}deg);z-index:${num(n.z,1)}`;
+      el.addEventListener('pointerdown',e=>{if(e.target.closest('button,.resize'))return;e.stopPropagation();if(selected!==n.id){selected=n.id;draw()}});
+      el.addEventListener('dblclick',e=>{if(e.target.closest('button,.resize'))return;e.stopPropagation();openEdit(n.id)});
+      let rotateBtn=node('button','rotate-btn','↻');
+      rotateBtn.type='button';
+      rotateBtn.title='Arraste para a esquerda ou direita para girar';
+      rotateBtn.setAttribute('aria-label','Arrastar para girar post-it');
+      rotateBtn.addEventListener('pointerdown',e=>rotateStart(e,n,el));
+      let bar=node('div','handle');
+      let content=node('div',`content align-${al} valign-${va}`);
+      let textNode=node('div','text',String(n.text||''));
+      textNode.style.fontFamily=getFontStack(fk);
+      content.append(textNode);
+      let right=node('div','resize right');
+      let bottomEdge=node('div','resize bottom');
+      let corner=node('div','resize corner','◢');
+      el.append(rotateBtn,bar,content,right,bottomEdge,corner);
+      bar.addEventListener('pointerdown',e=>dragStart(e,n,el,'move'));
+      right.addEventListener('pointerdown',e=>dragStart(e,n,el,'width'));
+      bottomEdge.addEventListener('pointerdown',e=>dragStart(e,n,el,'height'));
+      corner.addEventListener('pointerdown',e=>dragStart(e,n,el,'resize'));
+      world.append(el);
+      fitText(content,textNode);
+    }catch(e){}
+  });
+}
+
+function rotateStart(e,n,el){
+  e.preventDefault();e.stopPropagation();
+  selected=n.id;
+  n.z=Math.max(0,...data.notes.map(v=>num(v.z,0)))+1;
+  el.style.zIndex=n.z;
+  const startX=e.clientX,startAngle=num(n.angle,0);
+  let target=e.currentTarget;
+  target.setPointerCapture(e.pointerId);
+  const move=ev=>{
+    let deltaDeg=(ev.clientX-startX)*0.6;
+    n.angle=Math.round(clamp(startAngle+deltaDeg,-180,180));
+    el.style.transform=`rotate(${n.angle}deg)`;
+  };
+  const end=()=>{
+    target.removeEventListener('pointermove',move);
+    target.removeEventListener('pointerup',end);
+    target.removeEventListener('pointercancel',end);
+    persist();
+    draw();
+  };
+  target.addEventListener('pointermove',move);
+  target.addEventListener('pointerup',end);
+  target.addEventListener('pointercancel',end);
+}
+
+function dragStart(e,n,el,mode){
+  if(e.target.closest('button'))return;
+  e.preventDefault();e.stopPropagation();
+  n.z=Math.max(0,...data.notes.map(v=>num(v.z,0)))+1;
+  el.style.zIndex=n.z;
+  const start={x:e.clientX,y:e.clientY,nx:num(n.x,0),ny:num(n.y,0),w:num(n.w,200),h:num(n.h,180)};
+  const box=el.querySelector('.content'),textNode=el.querySelector('.text');
+  let target=e.currentTarget;
+  target.setPointerCapture(e.pointerId);
+  const move=ev=>{
+    let dx=(ev.clientX-start.x)/view.s,dy=(ev.clientY-start.y)/view.s;
+    if(mode==='move'){
+      n.x=Math.round(start.nx+dx);
+      n.y=Math.round(start.ny+dy);
+      el.style.left=n.x+'px';
+      el.style.top=n.y+'px';
+    }else{
+      let rad=num(n.angle,0)*Math.PI/180,localX=dx*Math.cos(rad)+dy*Math.sin(rad),localY=-dx*Math.sin(rad)+dy*Math.cos(rad);
+      if(mode==='width'||mode==='resize'){n.w=Math.round(clamp(start.w+localX,130,800));el.style.width=n.w+'px'}
+      if(mode==='height'||mode==='resize'){n.h=Math.round(clamp(start.h+localY,120,700));el.style.height=n.h+'px'}
+      if(box&&textNode)fitText(box,textNode);
+    }
+  };
+  const end=()=>{
+    target.removeEventListener('pointermove',move);
+    target.removeEventListener('pointerup',end);
+    target.removeEventListener('pointercancel',end);
+    persist();
+  };
+  target.addEventListener('pointermove',move);
+  target.addEventListener('pointerup',end);
+  target.addEventListener('pointercancel',end);
+}
+
+function updatePosButtons(){
+  document.querySelectorAll('#alignGroup .pos-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.align===chosenAlign)));
+  document.querySelectorAll('#valignGroup .pos-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.valign===chosenValign)));
+}
+document.querySelectorAll('#alignGroup .pos-btn').forEach(b=>{b.onclick=()=>{chosenAlign=b.dataset.align;updatePosButtons()}});
+document.querySelectorAll('#valignGroup .pos-btn').forEach(b=>{b.onclick=()=>{chosenValign=b.dataset.valign;updatePosButtons()}});
+
+function openEdit(id){
+  active=id;
+  let n=data.notes.find(n=>n.id===id);
+  if(!n)return;
+  $('text').value=n.text;
+  chosen=n.color;
+  chosenAlign=aligns.includes(n.align)?n.align:'center';
+  chosenValign=valigns.includes(n.valign)?n.valign:'center';
+  chosenFont=fonts.some(f=>f.id===n.font)?n.font:'system';
+  $('font').value=chosenFont;
+  updatePosButtons();
+  drawColors();
+  $('modal').classList.add('show');
+  $('text').focus();
+}
+
+function drawColors(){
+  $('colors').replaceChildren();
+  colors.forEach(c=>{
+    let b=node('button','swatch');
+    b.type='button';
+    b.style.background=c;
+    b.setAttribute('aria-label','Cor '+c);
+    b.setAttribute('aria-pressed',String(chosen===c));
+    b.onclick=()=>{chosen=c;drawColors()};
+    $('colors').append(b);
+  });
+}
+
+function drawBoardBgColors(){
+  $('boardBgColors').replaceChildren();
+  boardBgColors.forEach(c=>{
+    let b=node('button',c==='corkboard'?'swatch cork-swatch':'swatch');
+    b.type='button';
+    if(c==='corkboard'){b.title='Cortiça (Corkboard)';b.setAttribute('aria-label','Fundo estilo cortiça')}
+    else{b.style.background=c;b.setAttribute('aria-label','Cor de fundo '+c)}
+    b.setAttribute('aria-pressed',String(chosenBoardBg===c));
+    b.onclick=()=>{chosenBoardBg=c;drawBoardBgColors()};
+    $('boardBgColors').append(b);
+  });
+}
+
+function closeBoardModal(){$('boardModal').classList.remove('show');editingBoardId=null}
+function closeDeleteBoardModal(){$('deleteBoardModal').classList.remove('show');deletingBoardId=null}
+function closeCloudModal(){$('cloudModal').classList.remove('show')}
+function openCloudModal(){$('cloudUrlInput').value=getCloudUrl();$('cloudModal').classList.add('show');$('cloudUrlInput').focus()}
+
+$('cloudBtn').onclick=openCloudModal;
+$('cloudCancel').onclick=closeCloudModal;
+$('cloudSave').onclick=()=>{
+  let url=$('cloudUrlInput').value.trim();
+  setCloudUrl(url);
+  closeCloudModal();
+  if(url){pullFromCloud(false).then(pulled=>{if(!pulled)pushToCloud(true)})}
+  else{setStatus('Salvo neste dispositivo')}
+};
+$('cloudClear').onclick=()=>{setCloudUrl('');$('cloudUrlInput').value='';closeCloudModal();setStatus('Nuvem desconectada · modo local ativo')};
+$('cloudPullNow').onclick=()=>{let url=$('cloudUrlInput').value.trim();if(url)setCloudUrl(url);closeCloudModal();pullFromCloud(true)};
+$('cloudPushNow').onclick=()=>{let url=$('cloudUrlInput').value.trim();if(url)setCloudUrl(url);if(!lastUpdatedAt)saveSyncMeta(Date.now());closeCloudModal();pushToCloud(true)};
+
+function openNewBoardModal(){
+  editingBoardId=null;
+  $('boardDialogTitle').textContent='Novo mural';
+  $('boardSave').textContent='Criar mural';
+  $('boardDelete').hidden=true;
+  $('boardName').value='';
+  chosenBoardBg=boardBgColors[0];
+  drawBoardBgColors();
+  $('boardModal').classList.add('show');
+  $('boardName').focus();
+}
+
+function openEditBoardModal(){
+  let b=currentBoard();
+  if(!b)return;
+  editingBoardId=b.id;
+  $('boardDialogTitle').textContent='Editar mural';
+  $('boardSave').textContent='Salvar mural';
+  $('boardDelete').hidden=false;
+  $('boardName').value=b.name;
+  chosenBoardBg=getBoardBg(b);
+  drawBoardBgColors();
+  $('boardModal').classList.add('show');
+  $('boardName').focus();
+}
+
+function finishDeleteBoard(targetId,action,destBoardId){
+  data.boards=data.boards.filter(item=>item.id!==targetId);
+  if(action==='move'&&destBoardId){
+    data.notes.forEach(n=>{if(n.boardId===targetId)n.boardId=destBoardId});
+  }else{
+    data.notes=data.notes.filter(n=>n.boardId!==targetId);
+  }
+  if(!data.boards.length){data.boards.push({id:uid(),name:'Principal',bg:boardBgColors[0]})}
+  boardId=action==='move'&&destBoardId?destBoardId:data.boards[0].id;
+  selected=null;
+  persist();
+  selectBoards();
+  draw();
+  center();
+}
+
+function deleteBoard(){
+  if(!editingBoardId)return;
+  let b=data.boards.find(item=>item.id===editingBoardId);
+  if(!b)return;
+  let boardNotes=data.notes.filter(n=>n.boardId===b.id);
+  let otherBoards=data.boards.filter(item=>item.id!==b.id);
+  if(!boardNotes.length){
+    if(!confirm(`Excluir o mural "${b.name}"?`))return;
+    let idToDelete=b.id;
+    closeBoardModal();
+    finishDeleteBoard(idToDelete,'delete',null);
+    return;
+  }
+  deletingBoardId=b.id;
+  $('deleteBoardDesc').textContent=`O mural "${b.name}" tem ${boardNotes.length} ${boardNotes.length===1?'post-it':'post-its'}. O que deseja fazer com ${boardNotes.length===1?'ele':'eles'}?`;
+  let sel=$('deleteBoardTarget');
+  sel.replaceChildren();
+  otherBoards.forEach(ob=>{let o=document.createElement('option');o.value=ob.id;o.textContent=ob.name;sel.append(o)});
+  let moveRadio=document.querySelector('input[name="deleteAction"][value="move"]');
+  let deleteRadio=document.querySelector('input[name="deleteAction"][value="delete"]');
+  if(otherBoards.length){$('deleteBoardMoveWrap').hidden=false;moveRadio.checked=true;sel.disabled=false}
+  else{$('deleteBoardMoveWrap').hidden=true;deleteRadio.checked=true}
+  closeBoardModal();
+  $('deleteBoardModal').classList.add('show');
+}
+
+$('boardDelete').onclick=deleteBoard;
+$('deleteBoardCancel').onclick=closeDeleteBoardModal;
+document.querySelectorAll('input[name="deleteAction"]').forEach(r=>{r.onchange=()=>{$('deleteBoardTarget').disabled=r.value!=='move'}});
+$('deleteBoardConfirm').onclick=()=>{
+  if(!deletingBoardId)return;
+  let action=(document.querySelector('input[name="deleteAction"]:checked')||{}).value||'delete';
+  let destBoardId=action==='move'?$('deleteBoardTarget').value:null;
+  let idToDelete=deletingBoardId;
+  closeDeleteBoardModal();
+  finishDeleteBoard(idToDelete,action,destBoardId);
+};
+
+function close(){$('modal').classList.remove('show');active=null}
+$('cancel').onclick=close;
+$('save').onclick=()=>{
+  let n=data.notes.find(n=>n.id===active);
+  if(!n)return;
+  n.text=$('text').value;
+  n.color=chosen;
+  n.align=chosenAlign;
+  n.valign=chosenValign;
+  n.font=$('font').value;
+  persist();
+  draw();
+  close();
+};
+$('delete').onclick=()=>{
+  if(!active||!confirm('Excluir este post-it?'))return;
+  data.notes=data.notes.filter(n=>n.id!==active);
+  if(selected===active)selected=null;
+  persist();
+  draw();
+  close();
+};
+$('newNote').onclick=()=>{
+  let rect=viewport.getBoundingClientRect();
+  let n={id:uid(),boardId,title:'',text:'',color:colors[data.notes.length%colors.length],align:'center',valign:'center',font:'system',x:Math.round((rect.width/2-view.x)/view.s-100),y:Math.round((rect.height/2-view.y)/view.s-80),w:200,h:180,angle:Math.round(Math.random()*10-5),z:data.notes.length+1};
+  selected=n.id;
+  data.notes.push(n);
+  persist();
+  draw();
+  openEdit(n.id);
+};
+
+$('boards').onchange=e=>{boardId=e.target.value;selected=null;draw();center()};
+$('newBoard').onclick=openNewBoardModal;
+$('editBoard').onclick=openEditBoardModal;
+$('boardCancel').onclick=closeBoardModal;
+
+function saveBoard(){
+  let name=$('boardName').value.trim();
+  if(!name){$('boardName').focus();return}
+  if(editingBoardId){
+    let b=data.boards.find(item=>item.id===editingBoardId);
+    if(!b)return;
+    b.name=name.slice(0,80);
+    b.bg=chosenBoardBg;
+    persist();
+    selectBoards();
+    applyView();
+    closeBoardModal();
+  }else{
+    let b={id:uid(),name:name.slice(0,80),bg:chosenBoardBg};
+    data.boards.push(b);
+    boardId=b.id;
+    selected=null;
+    persist();
+    selectBoards();
+    draw();
+    center();
+    closeBoardModal();
+  }
+}
+$('boardSave').onclick=saveBoard;
+$('boardName').addEventListener('keydown',e=>{if(e.key==='Enter')saveBoard()});
+
+function zoomAt(factor,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
+  let ns=clamp(view.s*factor,.2,3);
+  let ratio=ns/view.s;
+  view.x=x-(x-view.x)*ratio;
+  view.y=y-(y-view.y)*ratio;
+  view.s=ns;
+  applyView();
+}
+$('plus').onclick=()=>zoomAt(1.2);
+$('minus').onclick=()=>zoomAt(1/1.2);
+$('zoom').onclick=()=>{view.s=1;applyView()};
+function center(){view={x:viewport.clientWidth/2,y:viewport.clientHeight/2,s:1};applyView()}
+$('center').onclick=center;
+
+viewport.addEventListener('wheel',e=>{
+  e.preventDefault();
+  if(e.ctrlKey||e.metaKey){
+    let r=viewport.getBoundingClientRect();
+    zoomAt(e.deltaY<0?1.1:.9,e.clientX-r.left,e.clientY-r.top);
+  }else{
+    view.x-=e.deltaX;
+    view.y-=e.deltaY;
+    applyView();
+  }
+},{passive:false});
+
+viewport.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.note')||e.target.closest('button'))return;
+  if(selected!==null){selected=null;draw()}
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  viewport.setPointerCapture(e.pointerId);
+  gesture=null;
+});
+
+viewport.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return;
+  let old=pointers.get(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){
+    view.x+=e.clientX-old.x;
+    view.y+=e.clientY-old.y;
+  }else if(pointers.size===2){
+    let p=[...pointers.values()],dist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),mid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};
+    if(gesture&&gesture.dist){
+      let r=viewport.getBoundingClientRect();
+      zoomAt(dist/gesture.dist,mid.x-r.left,mid.y-r.top);
+      view.x+=mid.x-gesture.mid.x;
+      view.y+=mid.y-gesture.mid.y;
+    }
+    gesture={dist,mid};
+  }
+  applyView();
+});
+
+for(let t of ['pointerup','pointercancel'])viewport.addEventListener(t,e=>{pointers.delete(e.pointerId);gesture=null});
+
+$('export').onclick=()=>{
+  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  let url=URL.createObjectURL(blob);
+  let a=document.createElement('a');
+  a.href=url;
+  a.download='meu-mural-backup.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  let file=e.target.files[0];
+  if(!file)return;
+  try{
+    let v=JSON.parse(await file.text());
+    let clean=sanitizeData(v);
+    if(!clean||v.boards.length>1000||v.notes.length>10000)throw Error('Formato inválido');
+    if(!confirm('Substituir todos os murais locais pelos dados do backup?'))return;
+    data=clean;
+    boardId=data.boards[0].id;
+    selected=null;
+    persist();
+    selectBoards();
+    draw();
+    center();
+  }catch(err){
+    alert('Não foi possível importar: '+err.message);
+  }finally{
+    e.target.value='';
+  }
+};
+
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){close();closeBoardModal();closeDeleteBoardModal();closeCloudModal()}});
+
+selectBoards();
+draw();
+center();
+if(getCloudUrl()){pullFromCloud(false)}else{setStatus('Salvo neste dispositivo')}
+})();
+</script></body></html>
