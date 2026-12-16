@@ -557,20 +557,11 @@ $('deleteBoardConfirm').onclick=()=>{
   finishDeleteBoard(idToDelete,action,destBoardId);
 };
 
-function close(){$('modal').classList.remove('show');active=null}
-$('cancel').onclick=close;
-$('save').onclick=()=>{
-  let n=data.notes.find(n=>n.id===active);
-  if(!n)return;
-  n.text=$('text').value;
-  n.color=chosen;
-  n.align=chosenAlign;
-  n.valign=chosenValign;
-  n.font=$('font').value;
-  persist();
-  draw();
-  close();
-};
+function close(){
+  $('modal').classList.remove('show');
+  active=null;
+  setHeaderHidden(false);
+}
 $('delete').onclick=()=>{
   if(!active||!confirm('Excluir este post-it?'))return;
   data.notes=data.notes.filter(n=>n.id!==active);
