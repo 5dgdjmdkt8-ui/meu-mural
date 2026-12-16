@@ -640,6 +640,7 @@ viewport.addEventListener('wheel',e=>{
 },{passive:false});
 
 viewport.addEventListener('pointerdown',e=>{
+  if(document.querySelector('.modal.show'))return;
   if(e.target.closest('.note')||e.target.closest('button'))return;
   if(pointers.size===0){
     tapStart={id:e.pointerId,x:e.clientX,y:e.clientY,time:Date.now(),hadSelected:selected!==null};
