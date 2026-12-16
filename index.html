@@ -367,6 +367,7 @@ document.querySelectorAll('#alignGroup .pos-btn').forEach(b=>{b.onclick=()=>{cho
 document.querySelectorAll('#valignGroup .pos-btn').forEach(b=>{b.onclick=()=>{chosenValign=b.dataset.valign;updatePosButtons()}});
 
 function openEdit(id){
+  setHeaderHidden(false);
   active=id;
   let n=data.notes.find(n=>n.id===id);
   if(!n)return;
