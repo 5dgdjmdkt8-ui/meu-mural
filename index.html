@@ -57,10 +57,10 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .plain-line{width:max-content;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
 .note .resize{position:absolute;touch-action:none;z-index:2;display:none}
 .note.selected .resize{display:block}
-.note .resize.right{right:-9px;top:22%;width:18px;height:56%;cursor:ew-resize}
-.note .resize.bottom{bottom:-9px;left:22%;height:18px;width:56%;cursor:ns-resize}
-.note .resize.corner{right:-24px;bottom:-24px;width:auto;height:auto;cursor:nwse-resize;background:#fffaf1;border:1px solid #8c8276;border-radius:999px;padding:3px 9px;font-size:13px;line-height:1.1;box-shadow:0 2px 6px #0002;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .12s ease;z-index:3}
-.note.selected .resize.corner{opacity:1;pointer-events:auto}
+.note .resize.right{right:-7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ew-resize;z-index:3}
+.note .resize.bottom{bottom:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ns-resize;z-index:3}
+.note .resize.corner{right:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:nwse-resize;z-index:3}
+.note .resize::before{content:"";position:absolute;inset:-8px}
 
 /* Barra de zoom suspensa e retrátil junto com o menu */
 .tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;align-items:center;gap:6px;z-index:25;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);transition:transform .22s ease,opacity .22s ease;will-change:transform}
@@ -901,7 +901,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 
         const right = node('div', 'resize right');
         const bottomEdge = node('div', 'resize bottom');
-        const corner = node('div', 'resize corner', '◢');
+        const corner = node('div', 'resize corner');
         if (isPaper) {
           const pin = node('div', 'pin');
           pin.style.setProperty('--pin-color', pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0]);
