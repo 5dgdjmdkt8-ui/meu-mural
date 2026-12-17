@@ -631,12 +631,12 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
         el.style.left = n.x + 'px';
         el.style.top = n.y + 'px';
 
-        if (edgeFactor > 0.22) {
+        if (edgeFactor > 0.15) {
           const stepX = (ev.clientX - lastClientX) / view.s;
           const stepY = (ev.clientY - lastClientY) / view.s;
           const torque = (grabOffsetX * stepY - grabOffsetY * stepX) / (maxRadius * maxRadius);
-          const deltaDeg = torque * (180 / Math.PI) * 0.42 * edgeFactor;
-          currentAngle = clamp(currentAngle + deltaDeg, -45, 45);
+          const deltaDeg = torque * (180 / Math.PI) * 1.35 * edgeFactor;
+          currentAngle = clamp(currentAngle + deltaDeg, -75, 75);
           n.angle = Math.round(currentAngle * 10) / 10;
           el.style.transform = `rotate(${n.angle}deg)`;
         }
