@@ -1145,4 +1145,27 @@
     setStatus('Salvo neste dispositivo');
   }
 })();
-</script></body></html>
+</script>
+<script>
+(() => {
+  const fixLayout = () => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const h = document.getElementById('topHeader');
+    if (h && window.visualViewport) {
+      h.style.transform = `translate3d(${window.visualViewport.offsetLeft}px, ${window.visualViewport.offsetTop}px, 0)`;
+    }
+  };
+  ['paste', 'blur', 'focusout', 'click'].forEach(ev =>
+    document.addEventListener(ev, () => setTimeout(fixLayout, 60), true)
+  );
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fixLayout);
+    window.visualViewport.addEventListener('scroll', fixLayout);
+  }
+})();
+</script>
+
+
+</body></html>
