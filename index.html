@@ -20,7 +20,7 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
 #viewport{position:fixed;inset:0;padding-top:calc(60px + env(safe-area-inset-top));overflow:hidden;touch-action:none;background-color:#eee8dc;background-image:radial-gradient(#d1c8bb 1px,transparent 1px);background-size:22px 22px}
 #viewport.corkboard{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.26) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.28) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.22) 1.6px,transparent 1.8px),radial-gradient(rgba(92,55,21,.16) .9px,transparent 1px);box-shadow:inset 0 0 28px rgba(58,34,12,.35)}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;width:1px;height:1px}
-.note{position:absolute;display:flex;flex-direction:column;border-radius:2px 2px 14px 14px / 2px 2px 4px 4px;padding:16px 14px 14px;transform-origin:center;transform-style:preserve-3d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background-image:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.015) 14%,rgba(255,255,255,0) 24%,rgba(255,255,255,.22) 86%,rgba(0,0,0,.02) 100%);box-shadow:0 2px 4px rgba(41,37,30,.12),inset 0 1px 0 rgba(255,255,255,.5);cursor:grab}
+.note{position:absolute;display:flex;flex-direction:column;border-radius:2px 2px 14px 14px / 2px 2px 4px 4px;padding:16px 14px 14px;transform-origin:center;transform-style:preserve-3d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;background-image:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.015) 14%,rgba(255,255,255,0) 24%,rgba(255,255,255,.22) 86%,rgba(0,0,0,.02) 100%);box-shadow:0 2px 4px rgba(41,37,30,.12),inset 0 1px 0 rgba(255,255,255,.5)}
 .note:active{cursor:grabbing}
 .note::before,.note::after{content:"";position:absolute;bottom:2px;width:46%;height:14px;background:radial-gradient(ellipse at center,rgba(35,30,22,.28) 0%,rgba(35,30,22,.12) 45%,transparent 75%);filter:blur(3px);pointer-events:none}
 .note::before{left:4px;transform:translateZ(-1px) rotate(-3deg)}
@@ -97,7 +97,7 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
   <button id="plus" aria-label="Aumentar zoom">＋</button>
   <button id="center">Centralizar</button>
 </div>
-<div class="hint">Arraste o fundo para navegar · Segure pelas pontas para girar naturalmente · Toque duplo para editar</div>
+<div class="hint">Arraste o fundo para navegar · Puxe pelas pontas para inclinar · Toque duplo para editar</div>
 
 <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle">
   <div class="dialog">
@@ -586,71 +586,63 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
     e.stopPropagation();
     n.z = Math.max(0, ...data.notes.map(v => num(v.z, 0))) + 1;
     el.style.zIndex = n.z;
+
+    const w = num(n.w, 200);
+    const h = num(n.h, 180);
+    const startAngle = num(n.angle, 0);
     const start = {
       x: e.clientX,
       y: e.clientY,
       nx: num(n.x, 0),
       ny: num(n.y, 0),
-      w: num(n.w, 200),
-      h: num(n.h, 180)
+      w,
+      h
     };
+
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const grabOffsetX = (e.clientX - cx) / view.s;
+    const grabOffsetY = (e.clientY - cy) / view.s;
+    const grabDist = Math.hypot(grabOffsetX, grabOffsetY);
+    const maxRadius = Math.hypot(w / 2, h / 2) || 1;
+    const edgeFactor = clamp(grabDist / maxRadius, 0, 1);
+
     const box = el.querySelector('.content');
     const textNode = el.querySelector('.text');
     const target = e.currentTarget;
-    target.setPointerCapture(e.pointerId);
-    let hasMoved = false;
+    if (target && target.setPointerCapture) {
+      try { target.setPointerCapture(e.pointerId); } catch (err) {}
+    }
 
-    const wRect = world.getBoundingClientRect();
-    let curX = num(n.x, 0);
-    let curY = num(n.y, 0);
-    let curAngle = num(n.angle, 0);
     let lastClientX = e.clientX;
     let lastClientY = e.clientY;
-    const inertia = (start.w * start.w + start.h * start.h) * 2.1;
+    let currentAngle = startAngle;
+    let hasMoved = false;
 
     const move = ev => {
+      const dx = (ev.clientX - start.x) / view.s;
+      const dy = (ev.clientY - start.y) / view.s;
       if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 3) hasMoved = true;
 
       if (mode === 'move') {
-        const stepDx = (ev.clientX - lastClientX) / view.s;
-        const stepDy = (ev.clientY - lastClientY) / view.s;
+        n.x = Math.round(start.nx + dx);
+        n.y = Math.round(start.ny + dy);
+        el.style.left = n.x + 'px';
+        el.style.top = n.y + 'px';
+
+        if (edgeFactor > 0.22) {
+          const stepX = (ev.clientX - lastClientX) / view.s;
+          const stepY = (ev.clientY - lastClientY) / view.s;
+          const torque = (grabOffsetX * stepY - grabOffsetY * stepX) / (maxRadius * maxRadius);
+          const deltaDeg = torque * (180 / Math.PI) * 0.42 * edgeFactor;
+          currentAngle = clamp(currentAngle + deltaDeg, -45, 45);
+          n.angle = Math.round(currentAngle * 10) / 10;
+          el.style.transform = `rotate(${n.angle}deg)`;
+        }
         lastClientX = ev.clientX;
         lastClientY = ev.clientY;
-
-        const ptrX = (ev.clientX - wRect.left) / view.s;
-        const ptrY = (ev.clientY - wRect.top) / view.s;
-
-        const cx = curX + start.w / 2;
-        const cy = curY + start.h / 2;
-
-        const rx = ptrX - cx;
-        const ry = ptrY - cy;
-
-        const torque = rx * stepDy - ry * stepDx;
-        const dRad = torque / inertia;
-
-        const cos = Math.cos(dRad);
-        const sin = Math.sin(dRad);
-        const newRx = rx * cos - ry * sin;
-        const newRy = rx * sin + ry * cos;
-
-        const newCx = ptrX - newRx;
-        const newCy = ptrY - newRy;
-
-        curX = newCx - start.w / 2;
-        curY = newCy - start.h / 2;
-        curAngle = clamp(curAngle + dRad * (180 / Math.PI), -180, 180);
-
-        n.x = Math.round(curX);
-        n.y = Math.round(curY);
-        n.angle = Math.round(curAngle * 10) / 10;
-
-        el.style.left = curX + 'px';
-        el.style.top = curY + 'px';
-        el.style.transform = `rotate(${curAngle}deg)`;
       } else {
-        const dx = (ev.clientX - start.x) / view.s;
-        const dy = (ev.clientY - start.y) / view.s;
         const rad = num(n.angle, 0) * Math.PI / 180;
         const localX = dx * Math.cos(rad) + dy * Math.sin(rad);
         const localY = -dx * Math.sin(rad) + dy * Math.cos(rad);
@@ -665,20 +657,17 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
         if (box && textNode) fitText(box, textNode);
       }
     };
+
     const end = () => {
       target.removeEventListener('pointermove', move);
       target.removeEventListener('pointerup', end);
       target.removeEventListener('pointercancel', end);
       if (hasMoved) {
-        n.x = Math.round(curX);
-        n.y = Math.round(curY);
-        n.angle = Math.round(curAngle);
-        el.style.left = n.x + 'px';
-        el.style.top = n.y + 'px';
-        el.style.transform = `rotate(${n.angle}deg)`;
+        n.angle = Math.round(num(n.angle, 0));
         persist();
       }
     };
+
     target.addEventListener('pointermove', move);
     target.addEventListener('pointerup', end);
     target.addEventListener('pointercancel', end);
