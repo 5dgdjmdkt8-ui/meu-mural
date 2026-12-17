@@ -316,11 +316,7 @@
         const fk = fonts.some(f => f.id === n.font) ? n.font : 'system';
         const el = node('article', selected === n.id ? 'note selected' : 'note');
         el.style.cssText = `left:${num(n.x, 0)}px;top:${num(n.y, 0)}px;width:${clamp(num(n.w, 200), 130, 800)}px;height:${clamp(num(n.h, 180), 120, 700)}px;background:${colors.includes(n.color) ? n.color : colors[0]};transform:rotate(${clamp(num(n.angle, 0), -180, 180)}deg);z-index:${num(n.z, 1)}`;
-        el.addEventListener('pointerdown', e => {
-  if (e.target.closest('button,.resize')) return;
-  e.stopPropagation();
-  dragStart(e, n, el, 'move');
-});
+        
         el.addEventListener('dblclick', e => {
           if (e.target.closest('button,.resize')) return;
           e.stopPropagation();
