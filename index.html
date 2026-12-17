@@ -1146,21 +1146,14 @@
 </script>
 <script>
 (() => {
-  const fixLayout = () => {
+  const resetScroll = () => {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-    const h = document.getElementById('topHeader');
-    if (h && window.visualViewport) {
-      h.style.transform = `translate3d(${window.visualViewport.offsetLeft}px, ${window.visualViewport.offsetTop}px, 0)`;
-    }
   };
-  ['paste', 'blur', 'focusout', 'click'].forEach(ev =>
-    document.addEventListener(ev, () => setTimeout(fixLayout, 60), true)
-  );
+  document.addEventListener('focusout', () => setTimeout(resetScroll, 50), true);
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', fixLayout);
-    window.visualViewport.addEventListener('scroll', fixLayout);
+    window.visualViewport.addEventListener('resize', resetScroll);
   }
 })();
 </script>
