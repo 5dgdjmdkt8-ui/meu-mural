@@ -152,7 +152,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   <button id="minus" aria-label="Diminuir zoom">−</button>
   <button id="zoom" aria-label="Zoom 100%">100%</button>
   <button id="plus" aria-label="Aumentar zoom">＋</button>
-  <button id="center">Centralizar</button>
+  <button id="center">Enquadrar</button>
 </div>
 <div class="hint">Toque no fundo vazio para ocultar/mostrar menus · Arraste o fundo para navegar · Puxe pelas pontas para inclinar · Toque duplo para editar</div>
 
@@ -1655,7 +1655,33 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     applyView();
   };
   function center() {
-    view = { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2, s: 1 };
+    const notes = current();
+    const s = 1;
+    const vw = viewport.clientWidth;
+    const vh = viewport.clientHeight;
+    if (!notes.length) {
+      view = { x: vw / 2, y: vh / 2, s };
+      applyView();
+      return;
+    }
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const n of notes) {
+      const nx = num(n.x, 0);
+      const ny = num(n.y, 0);
+      const nw = clamp(num(n.w, 200), 130, 800);
+      const nh = clamp(num(n.h, 180), 120, 700);
+      minX = Math.min(minX, nx);
+      minY = Math.min(minY, ny);
+      maxX = Math.max(maxX, nx + nw);
+      maxY = Math.max(maxY, ny + nh);
+    }
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    view = {
+      x: vw / 2 - cx * s,
+      y: vh / 2 - cy * s,
+      s
+    };
     applyView();
   }
   $('center').onclick = center;
