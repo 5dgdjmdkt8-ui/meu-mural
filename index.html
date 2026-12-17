@@ -945,7 +945,156 @@
       closeSettingsModal();
     }
   });
+  // Ajustes de responsividade do menu superior em celulares.
+  const responsiveHeaderFix = document.createElement('style');
+  responsiveHeaderFix.textContent = `
+    header {
+      left: 0;
+      right: 0;
+      width: auto;
+      max-width: 100vw;
+      min-width: 0;
+      overflow: hidden;
+    }
 
+    header select {
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
+      text-overflow: ellipsis;
+    }
+
+    header button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        gap: 6px;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      header .spacer {
+        display: none;
+      }
+
+      header select {
+        max-width: none;
+      }
+
+      header button,
+      header select {
+        font-size: 12px;
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      header {
+        gap: 4px;
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+
+      header button,
+      header select {
+        font-size: 11px;
+        padding: 7px 6px;
+      }
+    }
+  `;
+  document.head.append(responsiveHeaderFix);
+
+  // Seleciona o post-it sem redesenhar o mural.
+  // O redesenho no primeiro clique removia o elemento antes do segundo clique.
+  let noteTapCandidate = null;
+  let lastNoteTap = { id: null, time: 0, x: 0, y: 0 };
+  let lastTouchEditAt = 0;
+
+  world.addEventListener('pointerdown', e => {
+    const noteEl = e.target.closest('.note');
+    if (!noteEl || e.target.closest('button,.resize,.handle')) return;
+
+    const noteElements = [...world.querySelectorAll('.note')];
+    const noteIndex = noteElements.indexOf(noteEl);
+    const orderedNotes = current().sort(
+      (a, b) => num(a.z, 0) - num(b.z, 0)
+    );
+    const note = orderedNotes[noteIndex];
+
+    if (!note) return;
+
+    // Impede o listener antigo de chamar draw() nesse clique.
+    e.stopPropagation();
+
+    selected = note.id;
+    world.querySelectorAll('.note.selected').forEach(el => {
+      el.classList.remove('selected');
+    });
+    noteEl.classList.add('selected');
+
+    if (e.pointerType === 'touch') {
+      noteTapCandidate = {
+        id: note.id,
+        pointerId: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        time: Date.now()
+      };
+    } else {
+      noteTapCandidate = null;
+    }
+  }, true);
+
+  // Toque duplo abre o editor em dispositivos móveis.
+  world.addEventListener('pointerup', e => {
+    if (!noteTapCandidate || e.pointerType !== 'touch') return;
+
+    const tap = noteTapCandidate;
+    noteTapCandidate = null;
+
+    if (e.pointerId !== tap.pointerId) return;
+
+    const distance = Math.hypot(e.clientX - tap.x, e.clientY - tap.y);
+    const elapsed = Date.now() - tap.time;
+
+    // Desconsidera gestos que foram arrastos ou toques longos.
+    if (distance > 12 || elapsed > 500) return;
+
+    const now = Date.now();
+    const isDoubleTap =
+      lastNoteTap.id === tap.id &&
+      now - lastNoteTap.time <= 450 &&
+      Math.hypot(e.clientX - lastNoteTap.x, e.clientY - lastNoteTap.y) <= 24;
+
+    if (isDoubleTap) {
+      lastNoteTap = { id: null, time: 0, x: 0, y: 0 };
+      lastTouchEditAt = now;
+      openEdit(tap.id);
+    } else {
+      lastNoteTap = {
+        id: tap.id,
+        time: now,
+        x: e.clientX,
+        y: e.clientY
+      };
+    }
+  }, true);
+
+  world.addEventListener('pointercancel', () => {
+    noteTapCandidate = null;
+  }, true);
+
+  // Evita abrir o editor duas vezes caso o navegador também dispare dblclick
+  // depois do toque duplo.
+  world.addEventListener('dblclick', e => {
+    if (Date.now() - lastTouchEditAt < 700) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
   selectBoards();
   draw();
   center();
