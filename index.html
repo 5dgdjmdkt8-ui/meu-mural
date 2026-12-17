@@ -1073,6 +1073,9 @@
     if (!note) return;
 
     // Impede o listener antigo do post-it de chamar draw() nesse toque/clique.
+    // Impede o listener antigo do post-it de chamar draw() nesse toque/clique.
+    e.stopImmediatePropagation();
+    dragStart(e, note, noteEl, 'move');
 
     selected = note.id;
     world.querySelectorAll('.note.selected').forEach(el => {
