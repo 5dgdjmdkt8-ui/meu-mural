@@ -945,258 +945,10 @@
       closeSettingsModal();
     }
   });
-  // Ajustes de responsividade do menu superior em celulares.
-  const responsiveHeaderFix = document.createElement('style');
-  responsiveHeaderFix.textContent = `
-    header {
-      left: 0;
-      right: 0;
-      width: auto;
-      max-width: 100vw;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    header select {
-      flex: 1 1 0;
-      width: 0;
-      min-width: 0;
-      text-overflow: ellipsis;
-    }
-
-    header button {
-      flex: 0 0 auto;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        gap: 6px;
-        padding-left: 8px;
-        padding-right: 8px;
-      }
-
-      header .spacer {
-        display: none;
-      }
-
-      header select {
-        max-width: none;
-      }
-
-      header button,
-      header select {
-        font-size: 12px;
-        padding: 8px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      header {
-        gap: 4px;
-        padding-left: 6px;
-        padding-right: 6px;
-      }
-
-      header button,
-      header select {
-        font-size: 11px;
-        padding: 7px 6px;
-      }
-    }
-  `;
-  document.head.append(responsiveHeaderFix);
-
-  // Seleciona o post-it sem redesenhar o mural.
-  // O redesenho no primeiro clique removia o elemento antes do segundo clique.
-  let noteTapCandidate = null;
-  let lastNoteTap = { id: null, time: 0, x: 0, y: 0 };
-  let lastTouchEditAt = 0;
-
-  world.addEventListener('pointerdown', e => {
-    const noteEl = e.target.closest('.note');
-    if (!noteEl || e.target.closest('button,.resize,.handle')) return;
-
-    const noteElements = [...world.querySelectorAll('.note')];
-    const noteIndex = noteElements.indexOf(noteEl);
-    const orderedNotes = current().sort(
-      (a, b) => num(a.z, 0) - num(b.z, 0)
-    );
-    const note = orderedNotes[noteIndex];
-
-    if (!note) return;
-
-    // Impede o listener antigo de chamar draw() nesse clique.
-    e.stopPropagation();
-
-    selected = note.id;
-    world.querySelectorAll('.note.selected').forEach(el => {
-      el.classList.remove('selected');
-    });
-    noteEl.classList.add('selected');
-
-    if (e.pointerType === 'touch') {
-      noteTapCandidate = {
-        id: note.id,
-        pointerId: e.pointerId,
-        x: e.clientX,
-        y: e.clientY,
-        time: Date.now()
-      };
-    } else {
-      noteTapCandidate = null;
-    }
-  }, true);
-
-  // Toque duplo abre o editor em dispositivos móveis.
-  world.addEventListener('pointerup', e => {
-    if (!noteTapCandidate || e.pointerType !== 'touch') return;
-
-    const tap = noteTapCandidate;
-    noteTapCandidate = null;
-
-    if (e.pointerId !== tap.pointerId) return;
-
-    const distance = Math.hypot(e.clientX - tap.x, e.clientY - tap.y);
-    const elapsed = Date.now() - tap.time;
-
-    // Desconsidera gestos que foram arrastos ou toques longos.
-    if (distance > 12 || elapsed > 500) return;
-
-    const now = Date.now();
-    const isDoubleTap =
-      lastNoteTap.id === tap.id &&
-      now - lastNoteTap.time <= 450 &&
-      Math.hypot(e.clientX - lastNoteTap.x, e.clientY - lastNoteTap.y) <= 24;
-
-    if (isDoubleTap) {
-      lastNoteTap = { id: null, time: 0, x: 0, y: 0 };
-      lastTouchEditAt = now;
-      openEdit(tap.id);
-    } else {
-      lastNoteTap = {
-        id: tap.id,
-        time: now,
-        x: e.clientX,
-        y: e.clientY
-      };
-    }
-  }, true);
-
-  world.addEventListener('pointercancel', () => {
-    noteTapCandidate = null;
-  }, true);
-
-  // Evita abrir o editor duas vezes caso o navegador também dispare dblclick
-  // depois do toque duplo.
-  world.addEventListener('dblclick', e => {
-    if (Date.now() - lastTouchEditAt < 700) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }, true);
-    // Ajustes para manter o menu visível e responsivo em celulares.
-  const mobileLayoutFix = document.createElement('style');
-  mobileLayoutFix.textContent = `
-    header {
-      left: 0;
-      right: 0;
-      width: auto;
-      max-width: 100vw;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    header select {
-      flex: 1 1 0;
-      width: 0;
-      min-width: 0;
-      max-width: none;
-      text-overflow: ellipsis;
-    }
-
-    header button {
-      flex: 0 0 auto;
-      min-width: 0;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        gap: 6px;
-        padding-left: 8px;
-        padding-right: 8px;
-      }
-
-      header .spacer {
-        display: none;
-      }
-
-      header button,
-      header select {
-        font-size: 12px;
-        padding: 8px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      header {
-        gap: 4px;
-        padding-left: 6px;
-        padding-right: 6px;
-      }
-
-      header button,
-      header select {
-        font-size: 11px;
-        padding: 7px 6px;
-      }
-    }
-  `;
-  document.head.append(mobileLayoutFix);
-
-  // Mantém o cabeçalho sempre aberto, mesmo quando o código tenta ocultá-lo.
-  setHeaderHidden = function () {
-    document.body.classList.remove('header-hidden');
-  };
-  document.body.classList.remove('header-hidden');
-
-  // Ao girar ou redimensionar a tela, preserva o ponto que estava no centro
-  // do mural em vez de deixar o conteúdo deslocado.
-  let previousViewportWidth = viewport.clientWidth;
-  let previousViewportHeight = viewport.clientHeight;
-  let resizeFrame = 0;
-
-  function preserveBoardFramingAfterResize() {
-    cancelAnimationFrame(resizeFrame);
-
-    resizeFrame = requestAnimationFrame(() => {
-      const nextWidth = viewport.clientWidth;
-      const nextHeight = viewport.clientHeight;
-
-      if (!nextWidth || !nextHeight) return;
-
-      const worldCenterX =
-        (previousViewportWidth / 2 - view.x) / view.s;
-      const worldCenterY =
-        (previousViewportHeight / 2 - view.y) / view.s;
-
-      view.x = nextWidth / 2 - worldCenterX * view.s;
-      view.y = nextHeight / 2 - worldCenterY * view.s;
-
-      previousViewportWidth = nextWidth;
-      previousViewportHeight = nextHeight;
-
-      applyView();
-    });
-  }
-
-  window.addEventListener('resize', preserveBoardFramingAfterResize);
-  window.addEventListener('orientationchange', preserveBoardFramingAfterResize);
-    // Mantém o cabeçalho visível e dentro da tela, inclusive após criar post-its
-  // ou quando o código alterna a classe header-hidden.
-  const keepHeaderVisibleStyle = document.createElement('style');
-  keepHeaderVisibleStyle.textContent = `
+    // Correção consolidada: menu responsivo e sempre visível,
+  // enquadramento preservado ao redimensionar e edição por toque duplo.
+  const finalMobileFix = document.createElement('style');
+  finalMobileFix.textContent = `
     header,
     body.header-hidden header {
       position: fixed !important;
@@ -1210,6 +962,7 @@
       opacity: 1 !important;
       pointer-events: auto !important;
       overflow: hidden;
+      z-index: 30 !important;
     }
 
     #showMenuBtn,
@@ -1268,13 +1021,124 @@
       }
     }
   `;
-  document.head.append(keepHeaderVisibleStyle);
+  document.head.append(finalMobileFix);
 
-  // Garante que a classe de menu oculto seja removida ao adicionar um post-it.
-  $('newNote').addEventListener('click', () => {
+  // As chamadas existentes a esta função deixam de ocultar o cabeçalho.
+  setHeaderHidden = function () {
     document.body.classList.remove('header-hidden');
+  };
+  document.body.classList.remove('header-hidden');
+
+  // Mantém o ponto central do mural no mesmo lugar ao girar o celular
+  // ou quando o teclado virtual altera a área visível.
+  let previousViewportWidth = viewport.clientWidth;
+  let previousViewportHeight = viewport.clientHeight;
+  let resizeFrame = 0;
+
+  function preserveBoardFramingAfterResize() {
+    cancelAnimationFrame(resizeFrame);
+
+    resizeFrame = requestAnimationFrame(() => {
+      const nextWidth = viewport.clientWidth;
+      const nextHeight = viewport.clientHeight;
+
+      if (!nextWidth || !nextHeight || !view.s) return;
+
+      const worldCenterX =
+        (previousViewportWidth / 2 - view.x) / view.s;
+      const worldCenterY =
+        (previousViewportHeight / 2 - view.y) / view.s;
+
+      view.x = nextWidth / 2 - worldCenterX * view.s;
+      view.y = nextHeight / 2 - worldCenterY * view.s;
+
+      previousViewportWidth = nextWidth;
+      previousViewportHeight = nextHeight;
+      applyView();
+    });
+  }
+
+  window.addEventListener('resize', preserveBoardFramingAfterResize);
+  window.addEventListener('orientationchange', preserveBoardFramingAfterResize);
+
+  // Seleciona o post-it sem redesenhar o mural; desenhar aqui removia
+  // o elemento antes do segundo clique/toque.
+  let noteTapCandidate = null;
+  let lastNoteTap = { id: null, time: 0, x: 0, y: 0 };
+
+  world.addEventListener('pointerdown', e => {
+    const noteEl = e.target.closest('.note');
+    if (!noteEl || e.target.closest('button,.resize,.handle')) return;
+
+    const noteElements = [...world.querySelectorAll('.note')];
+    const noteIndex = noteElements.indexOf(noteEl);
+    const orderedNotes = current().sort(
+      (a, b) => num(a.z, 0) - num(b.z, 0)
+    );
+    const note = orderedNotes[noteIndex];
+
+    if (!note) return;
+
+    // Impede o listener antigo do post-it de chamar draw() nesse toque/clique.
+    e.stopPropagation();
+
+    selected = note.id;
+    world.querySelectorAll('.note.selected').forEach(el => {
+      el.classList.remove('selected');
+    });
+    noteEl.classList.add('selected');
+
+    if (e.pointerType === 'touch') {
+      noteTapCandidate = {
+        id: note.id,
+        pointerId: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        time: Date.now()
+      };
+    } else {
+      noteTapCandidate = null;
+    }
   }, true);
-  
+
+  // Edição com toque duplo em telas sensíveis ao toque.
+  world.addEventListener('pointerup', e => {
+    if (!noteTapCandidate || e.pointerType !== 'touch') return;
+
+    const tap = noteTapCandidate;
+    noteTapCandidate = null;
+
+    if (e.pointerId !== tap.pointerId) return;
+
+    const distance = Math.hypot(e.clientX - tap.x, e.clientY - tap.y);
+    const elapsed = Date.now() - tap.time;
+
+    // Ignora arrastos e toques longos.
+    if (distance > 12 || elapsed > 500) return;
+
+    const now = Date.now();
+    const isDoubleTap =
+      lastNoteTap.id === tap.id &&
+      now - lastNoteTap.time <= 450 &&
+      Math.hypot(e.clientX - lastNoteTap.x, e.clientY - lastNoteTap.y) <= 24;
+
+    if (isDoubleTap) {
+      lastNoteTap = { id: null, time: 0, x: 0, y: 0 };
+      openEdit(tap.id);
+    } else {
+      lastNoteTap = {
+        id: tap.id,
+        time: now,
+        x: e.clientX,
+        y: e.clientY
+      };
+    }
+  }, true);
+
+  world.addEventListener('pointercancel', () => {
+    noteTapCandidate = null;
+  }, true);
+      
   selectBoards();
   draw();
   center();
