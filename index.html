@@ -1095,6 +1095,104 @@
       e.stopPropagation();
     }
   }, true);
+    // Ajustes para manter o menu visível e responsivo em celulares.
+  const mobileLayoutFix = document.createElement('style');
+  mobileLayoutFix.textContent = `
+    header {
+      left: 0;
+      right: 0;
+      width: auto;
+      max-width: 100vw;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    header select {
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
+      max-width: none;
+      text-overflow: ellipsis;
+    }
+
+    header button {
+      flex: 0 0 auto;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        gap: 6px;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      header .spacer {
+        display: none;
+      }
+
+      header button,
+      header select {
+        font-size: 12px;
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      header {
+        gap: 4px;
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+
+      header button,
+      header select {
+        font-size: 11px;
+        padding: 7px 6px;
+      }
+    }
+  `;
+  document.head.append(mobileLayoutFix);
+
+  // Mantém o cabeçalho sempre aberto, mesmo quando o código tenta ocultá-lo.
+  setHeaderHidden = function () {
+    document.body.classList.remove('header-hidden');
+  };
+  document.body.classList.remove('header-hidden');
+
+  // Ao girar ou redimensionar a tela, preserva o ponto que estava no centro
+  // do mural em vez de deixar o conteúdo deslocado.
+  let previousViewportWidth = viewport.clientWidth;
+  let previousViewportHeight = viewport.clientHeight;
+  let resizeFrame = 0;
+
+  function preserveBoardFramingAfterResize() {
+    cancelAnimationFrame(resizeFrame);
+
+    resizeFrame = requestAnimationFrame(() => {
+      const nextWidth = viewport.clientWidth;
+      const nextHeight = viewport.clientHeight;
+
+      if (!nextWidth || !nextHeight) return;
+
+      const worldCenterX =
+        (previousViewportWidth / 2 - view.x) / view.s;
+      const worldCenterY =
+        (previousViewportHeight / 2 - view.y) / view.s;
+
+      view.x = nextWidth / 2 - worldCenterX * view.s;
+      view.y = nextHeight / 2 - worldCenterY * view.s;
+
+      previousViewportWidth = nextWidth;
+      previousViewportHeight = nextHeight;
+
+      applyView();
+    });
+  }
+
+  window.addEventListener('resize', preserveBoardFramingAfterResize);
+  window.addEventListener('orientationchange', preserveBoardFramingAfterResize);
   selectBoards();
   draw();
   center();
