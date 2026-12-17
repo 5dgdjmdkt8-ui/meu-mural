@@ -20,10 +20,10 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
 #viewport{position:fixed;inset:0;padding-top:calc(60px + env(safe-area-inset-top));overflow:hidden;touch-action:none;background-color:#eee8dc;background-image:radial-gradient(#d1c8bb 1px,transparent 1px);background-size:22px 22px}
 #viewport.corkboard{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.26) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.28) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.22) 1.6px,transparent 1.8px),radial-gradient(rgba(92,55,21,.16) .9px,transparent 1px);box-shadow:inset 0 0 28px rgba(58,34,12,.35)}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;width:1px;height:1px}
-.note{position:absolute;display:flex;flex-direction:column;border-radius:2px 2px 12px 12px / 2px 2px 3px 3px;padding:16px 14px 14px;transform-origin:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background-image:linear-gradient(180deg,rgba(0,0,0,.06) 0%,rgba(0,0,0,.02) 14%,rgba(255,255,255,0) 22%,rgba(255,255,255,.18) 88%,rgba(0,0,0,.03) 100%);box-shadow:0 1px 2px rgba(41,37,30,.14),inset 0 1px 0 rgba(255,255,255,.45)}
-.note::before,.note::after{content:"";position:absolute;bottom:6px;width:44%;height:16px;z-index:-1;background:transparent;box-shadow:0 9px 11px rgba(35,30,22,.34);pointer-events:none}
-.note::before{left:8px;transform:rotate(-3.2deg)}
-.note::after{right:8px;transform:rotate(3.2deg)}
+.note{position:absolute;display:flex;flex-direction:column;border-radius:2px 2px 14px 14px / 2px 2px 4px 4px;padding:16px 14px 14px;transform-origin:center;transform-style:preserve-3d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background-image:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.015) 14%,rgba(255,255,255,0) 24%,rgba(255,255,255,.22) 86%,rgba(0,0,0,.02) 100%);box-shadow:0 2px 4px rgba(41,37,30,.12),inset 0 1px 0 rgba(255,255,255,.5)}
+.note::before,.note::after{content:"";position:absolute;bottom:2px;width:46%;height:14px;background:radial-gradient(ellipse at center,rgba(35,30,22,.28) 0%,rgba(35,30,22,.12) 45%,transparent 75%);filter:blur(3px);pointer-events:none}
+.note::before{left:4px;transform:translateZ(-1px) rotate(-3deg)}
+.note::after{right:4px;transform:translateZ(-1px) rotate(3deg)}
 .note.selected{outline:2px dashed rgba(49,90,194,.45);outline-offset:3px}
 .note .rotate-btn{position:absolute;top:-34px;left:50%;transform:translateX(-50%);border:1px solid #8c8276;background:#fffaf1;padding:3px 9px;font-size:13px;line-height:1.1;border-radius:999px;cursor:ew-resize;touch-action:none;box-shadow:0 2px 6px #0002;opacity:0;pointer-events:none;transition:opacity .12s ease;z-index:3}
 .note.selected .rotate-btn{opacity:1;pointer-events:auto}
