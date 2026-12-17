@@ -3016,6 +3016,23 @@ Menu suspenso de zoom: Transformei os controles de zoom (−, 100%, ＋, Central
 
 Basta substituir o conteúdo do seu index.html pelo código do arquivo index-v3.html.
 
+Ainda tá ficando muito grande o texto apos a inserção do checklist. Vejo q o ajuste precisa considerar nao só o texto mas o texto e a checkbox juntos. a caixinha tá ficando gigante e o texto tá quebrando no meio por nao caber inteiro
+
+Seu arquivo HTML atualizado está pronto
+
+Ícone do app HTML
+index-v4
+ HTML 
+Ajustei o cálculo de tamanho e a exibição do checklist no index-v4.html:
+
+Checkbox e texto medidos juntos: O fitText agora calcula a largura total de cada linha somando a largura da caixinha + espaçamento (gap) + largura real do texto (sp.scrollWidth), reduzindo a fonte até que o conjunto inteiro caiba sem estourar o post-it.
+
+Sem caixinha gigante: Limitei o tamanho máximo da checkbox (entre 12px e 28px) e defini um teto proporcional para a fonte quando há checklist, mantendo tudo equilibrado visualmente.
+
+Fim da quebra no meio das palavras: Troquei word-break: break-word e overflow-wrap: anywhere por normal nas linhas de checklist, preservando as palavras inteiras.
+
+Basta substituir o conteúdo do seu index.html pelo código do index-v4.html.
+
 
 
 
@@ -3067,15 +3084,16 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .content.align-center{text-align:center}
 .note .content.align-right{text-align:right}
 .note .content .text{width:100%;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.note .content .text.has-checklist{white-space:normal;display:flex;flex-direction:column;gap:0.12em}
-.note .check-line{display:flex;align-items:flex-start;gap:0.35em;width:100%;max-width:100%;min-width:0;text-align:inherit}
-.note .content.align-center .check-line{justify-content:center}
-.note .content.align-right .check-line{justify-content:flex-end}
-.note .check-line input[type="checkbox"]{width:0.95em;height:0.95em;margin:0.14em 0 0;flex:0 0 auto;cursor:pointer;accent-color:#315ac2}
-.note .check-line span{flex:1 1 auto;min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
-.note .content.align-center .check-line span,.note .content.align-right .check-line span{flex:0 1 auto}
+.note .content .text.has-checklist{white-space:normal;display:flex;flex-direction:column;gap:0.18em;width:fit-content;max-width:100%;margin:0 auto}
+.note .content.align-left .text.has-checklist{margin-left:0;margin-right:auto}
+.note .content.align-right .text.has-checklist{margin-left:auto;margin-right:0}
+.note .check-line{display:inline-flex;align-items:center;gap:0.4em;width:max-content;max-width:100%;min-width:0;text-align:inherit}
+.note .content.align-center .check-line{justify-content:center;margin:0 auto}
+.note .content.align-right .check-line{justify-content:flex-end;margin-left:auto}
+.note .check-line input[type="checkbox"]{width:0.9em;height:0.9em;min-width:12px;min-height:12px;max-width:28px;max-height:28px;margin:0;flex:0 0 auto;cursor:pointer;accent-color:#315ac2}
+.note .check-line span{flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}
 .note .check-line.checked span{text-decoration:line-through;opacity:0.6}
-.note .plain-line{width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.note .plain-line{width:max-content;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
 .note .resize{position:absolute;touch-action:none;z-index:2;display:none}
 .note.selected .resize{display:block}
 .note .resize.right{right:-9px;top:22%;width:18px;height:56%;cursor:ew-resize}
@@ -3639,21 +3657,55 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 
   function fitText(box, text) {
     const value = text.textContent || '';
-    if (!value.trim() && !text.querySelector('input[type="checkbox"]')) {
+    const hasCheck = Boolean(text.querySelector('input[type="checkbox"]'));
+    if (!value.trim() && !hasCheck) {
       text.style.fontSize = '18px';
       return;
     }
-    const maxW = Math.max(20, box.clientWidth - 4);
-    const maxH = Math.max(20, box.clientHeight - 6);
+    const maxW = Math.max(20, box.clientWidth - 6);
+    const maxH = Math.max(20, box.clientHeight - 8);
     let lo = 7;
-    let hi = Math.max(64, Math.min(maxH, 260));
+    let hi = hasCheck ? Math.min(34, Math.max(14, Math.floor(maxH * 0.45))) : Math.max(64, Math.min(maxH, 260));
+
+    const prevWs = text.style.whiteSpace;
+    const lines = hasCheck ? Array.from(text.querySelectorAll('.check-line, .plain-line')) : [];
+
     for (let i = 0; i < 16; i++) {
       const mid = (lo + hi) / 2;
       text.style.fontSize = mid + 'px';
-      if (text.scrollHeight <= maxH && text.scrollWidth <= maxW) lo = mid;
+      let fits = text.scrollHeight <= maxH && text.scrollWidth <= maxW;
+      if (fits && hasCheck) {
+        for (const line of lines) {
+          const cb = line.querySelector('input[type="checkbox"]');
+          const sp = line.querySelector('span');
+          if (cb && sp) {
+            const cbSize = Math.min(28, Math.max(12, mid * 0.9));
+            cb.style.width = cbSize + 'px';
+            cb.style.height = cbSize + 'px';
+            const gap = mid * 0.4;
+            if (cbSize + gap + sp.scrollWidth > maxW + 1) {
+              fits = false;
+              break;
+            }
+          } else if (line.scrollWidth > maxW + 1) {
+            fits = false;
+            break;
+          }
+        }
+      }
+      if (fits) lo = mid;
       else hi = mid;
     }
-    text.style.fontSize = Math.floor(lo) + 'px';
+    const finalSize = Math.floor(lo);
+    text.style.fontSize = finalSize + 'px';
+    if (hasCheck) {
+      const finalCb = Math.min(28, Math.max(12, finalSize * 0.9));
+      text.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.style.width = finalCb + 'px';
+        cb.style.height = finalCb + 'px';
+      });
+    }
+    text.style.whiteSpace = prevWs;
   }
 
   let lastNoteTap = { id: null, time: 0, x: 0, y: 0 };
@@ -4423,5 +4475,5 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 </script>
 </body>
 </html>
-index-v3.html
-Exibindo index-v3.html.
+index-v4.html
+Exibindo index-v4.html.
