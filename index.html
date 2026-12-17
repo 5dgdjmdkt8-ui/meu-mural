@@ -30,6 +30,11 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note::before,.note::after{content:"";position:absolute;bottom:2px;width:46%;height:14px;background:radial-gradient(ellipse at center,rgba(35,30,22,.28) 0%,rgba(35,30,22,.12) 45%,transparent 75%);filter:blur(3px);pointer-events:none}
 .note::before{left:4px;transform:translateZ(-1px) rotate(-3deg)}
 .note::after{right:4px;transform:translateZ(-1px) rotate(3deg)}
+.note.paper{border-radius:3px;padding:28px 16px 16px;background-image:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 100%);box-shadow:0 3px 8px rgba(41,37,30,.14),0 1px 2px rgba(41,37,30,.1)}
+.note.paper.ruled{padding-left:24px;background-image:linear-gradient(90deg,transparent 19px,rgba(214,69,65,.28) 19px,rgba(214,69,65,.28) 20.5px,transparent 20.5px),repeating-linear-gradient(180deg,transparent 0px,transparent 21px,rgba(66,118,186,.24) 21px,rgba(66,118,186,.24) 22px),linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 100%);background-position:0 0,0 28px,0 0}
+.note.paper::before,.note.paper::after{height:8px;bottom:1px;opacity:.65}
+.note .pin{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ff7b7b 0%,var(--pin-color,#d63636) 55%,#7a1414 100%);box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.55);pointer-events:none;z-index:4}
+.note .pin::after{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:2px;height:4px;background:rgba(0,0,0,.22);border-radius:1px;filter:blur(.5px)}
 .note.selected{outline:2px dashed rgba(49,90,194,.45);outline-offset:3px}
 .note .handle{position:absolute;top:0;left:0;right:0;height:26px;cursor:grab;z-index:1}
 .note .content{white-space:pre-wrap;overflow:hidden;overflow-wrap:anywhere;font-size:14px;line-height:1.18;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
@@ -125,7 +130,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 <body>
 <header id="topHeader">
   <select id="boards" aria-label="Mural"></select>
-  <button id="newNote" class="primary">＋ Post-it</button>
+  <button id="newNote" class="primary" aria-label="Adicionar item" title="Adicionar item">＋</button>
   <div class="spacer"></div>
   <button id="settingsBtn" aria-label="Configurações" title="Configurações">⚙</button>
 </header>
@@ -252,7 +257,11 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
   <form id="form" class="dialog">
-    <h2 id="dialogTitle">Editar post-it</h2>
+    <h2 id="dialogTitle">Editar item</h2>
+    <div class="tabs" role="tablist" aria-label="Tipo de item" id="noteTypeTabs">
+      <button type="button" class="tab-btn" role="tab" data-note-type="postit" aria-selected="true">Post-it</button>
+      <button type="button" class="tab-btn" role="tab" data-note-type="paper" aria-selected="false">Papel</button>
+    </div>
     <div class="field">
       <div class="field-head">
         <label for="text" style="margin:0">Anotação</label>
@@ -322,7 +331,13 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       </div>
     </div>
     <label class="field">Fonte<select id="font" aria-label="Fonte do texto"></select></label>
-    <div class="field">Cor<div id="colors" class="colors"></div></div>
+    <div class="field"><span id="colorFieldLabel">Cor do post-it</span><div id="colors" class="colors"></div></div>
+    <div id="paperOptionsField" hidden>
+      <div class="choice-box" style="margin:10px 0">
+        <label class="choice-option"><input type="checkbox" id="paperRuledInput"> Papel pautado (estilo caderno)</label>
+      </div>
+      <div class="field" style="margin-top:8px">Cor do pin<div id="pinColors" class="colors"></div></div>
+    </div>
     <div class="row" style="margin-top:14px">
       <button type="button" id="delete" class="danger">Excluir</button>
       <button type="button" id="cancel">Cancelar</button>
@@ -342,6 +357,8 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   const CLOUD_META_KEY = 'meu-mural-sync-meta';
   const HORIZ_INERTIA_KEY = 'meu-mural-horiz-inertia';
   const colors = ['#fff2a6', '#fbc7d2', '#ccead8', '#cdddfb', '#e6d5f7', '#fad7a0'];
+  const paperColors = ['#ffffff', '#fbf6e9', '#f2e8cf', '#e8f1fa', '#fae9ed', '#e9f5ec', '#efe9fa'];
+  const pinColors = ['#d63636', '#2d6cdf', '#2f9e44', '#f08c00', '#7048e8', '#302c29'];
   const boardBgColors = ['#eee8dc', '#e4ece7', '#e3eaf4', '#f2e6e9', '#ece6f4', '#f5ede0', 'corkboard'];
   const fonts = [
     { id: 'system', label: 'Padrão', stack: 'system-ui,-apple-system,sans-serif' },
@@ -364,6 +381,9 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   let view = { x: 0, y: 0, s: 1 };
   let active = null;
   let selected = null;
+  let chosenType = 'postit';
+  let chosenRuled = false;
+  let chosenPinColor = pinColors[0];
   let chosen = colors[0];
   let chosenBoardBg = boardBgColors[0];
   let chosenAlign = 'center';
@@ -444,7 +464,10 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         boardId: n.boardId,
         title: String(n.title || '').slice(0, 120),
         text: String(n.text || '').slice(0, 100000),
-        color: colors.includes(n.color) ? n.color : colors[0],
+        type: n.type === 'paper' ? 'paper' : 'postit',
+        color: (n.type === 'paper' ? paperColors : colors).includes(n.color) ? n.color : (n.type === 'paper' ? paperColors[0] : colors[0]),
+        pinColor: pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0],
+        ruled: Boolean(n.ruled),
         x: clamp(num(n.x, 0), -1e6, 1e6),
         y: clamp(num(n.y, 0), -1e6, 1e6),
         w: clamp(num(n.w, 200), 130, 800),
@@ -812,8 +835,17 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         const al = aligns.includes(n.align) ? n.align : 'center';
         const va = valigns.includes(n.valign) ? n.valign : 'center';
         const fk = fonts.some(f => f.id === n.font) ? n.font : 'system';
-        const el = node('article', selected === n.id ? 'note selected' : 'note');
-        el.style.cssText = `left:${num(n.x, 0)}px;top:${num(n.y, 0)}px;width:${clamp(num(n.w, 200), 130, 800)}px;height:${clamp(num(n.h, 180), 120, 700)}px;background-color:${colors.includes(n.color) ? n.color : colors[0]};transform:rotate(${clamp(num(n.angle, 0), -180, 180)}deg);z-index:${num(n.z, 1)}`;
+        const isPaper = n.type === 'paper';
+        const palette = isPaper ? paperColors : colors;
+        const bgColor = palette.includes(n.color) ? n.color : palette[0];
+        const cls = ['note'];
+        if (isPaper) {
+          cls.push('paper');
+          if (n.ruled) cls.push('ruled');
+        }
+        if (selected === n.id) cls.push('selected');
+        const el = node('article', cls.join(' '));
+        el.style.cssText = `left:${num(n.x, 0)}px;top:${num(n.y, 0)}px;width:${clamp(num(n.w, 200), 130, 800)}px;height:${clamp(num(n.h, 180), 120, 700)}px;background-color:${bgColor};transform:rotate(${clamp(num(n.angle, 0), -180, 180)}deg);z-index:${num(n.z, 1)}`;
 
         el.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -870,6 +902,11 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         const right = node('div', 'resize right');
         const bottomEdge = node('div', 'resize bottom');
         const corner = node('div', 'resize corner', '◢');
+        if (isPaper) {
+          const pin = node('div', 'pin');
+          pin.style.setProperty('--pin-color', pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0]);
+          el.append(pin);
+        }
         el.append(bar, content, right, bottomEdge, corner);
 
         bar.addEventListener('pointerdown', e => dragStart(e, n, el, 'move'));
@@ -921,6 +958,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     let lastClientX = e.clientX;
     let lastClientY = e.clientY;
     let currentAngle = startAngle;
+    let pendulumVel = 0;
     let hasMoved = false;
     let overTrash = false;
     const trashZone = $('trashZone');
@@ -958,7 +996,8 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
           const distStep = Math.hypot(stepX, stepY);
 
           if (distStep > 0.2) {
-            const hFactor = getHorizInertia();
+            const isPaperNote = n.type === 'paper';
+            const hFactor = isPaperNote ? clamp(getHorizInertia() * 1.35 + 0.2, 0.2, 1.35) : getHorizInertia();
             // Modula o vetor de direção dp = (stepX, stepY) com o fator de inércia horizontal
             const effX = stepX * hFactor;
             const effY = stepY;
@@ -974,11 +1013,13 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
               diffRad = Math.atan2(Math.sin(diffRad), Math.cos(diffRad));
 
               // Inclina proporcionalmente ao deslocamento e à distância do pivô ao CG
-              const alignStrength = clamp(distStep / (cgLen * 1.4), 0, 0.45) * edgeFactor;
+              const strengthScale = isPaperNote ? 1.3 : 1.0;
+              const alignStrength = clamp(distStep / (cgLen * 1.4), 0, 0.45 * strengthScale) * edgeFactor;
               const deltaDeg = (diffRad * alignStrength * 180) / Math.PI;
+              pendulumVel = clamp(deltaDeg * (isPaperNote ? 0.65 : 0.15), -14, 14);
               currentAngle = clamp(currentAngle + deltaDeg, -75, 75);
               n.angle = Math.round(currentAngle * 10) / 10;
-              el.style.transformOrigin = `${originX}% ${originY}%`;
+              el.style.transformOrigin = isPaperNote ? '50% 6px' : `${originX}% ${originY}%`;
               el.style.transform = `rotate(${n.angle}deg)`;
             }
           }
@@ -1025,10 +1066,39 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         moveNoteToTrash(n.id);
         return;
       }
-      el.style.transformOrigin = 'center';
-      if (hasMoved) {
-        n.angle = Math.round(num(n.angle, 0));
-        persist();
+      if (mode === 'move' && n.type === 'paper' && hasMoved && (Math.abs(pendulumVel) > 0.25 || Math.abs(currentAngle - startAngle) > 0.4)) {
+        // Efeito de pêndulo ao fixar o papel com pin: continua um pouco o movimento e oscila amortecendo
+        el.style.transformOrigin = '50% 6px';
+        // Como o pin está alinhado com o centro de massa do papel, ao parar o pêndulo ele tende a 0° (vertical)
+        const restAngle = 0;
+        let angle = currentAngle;
+        let vel = pendulumVel * 1.35;
+        const stiffness = 0.085;
+        const damping = 0.86;
+        let steps = 0;
+
+        const stepPendulum = () => {
+          steps += 1;
+          const force = (restAngle - angle) * stiffness;
+          vel = (vel + force) * damping;
+          angle = clamp(angle + vel, -75, 75);
+          el.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+          if (steps < 90 && (Math.abs(vel) > 0.04 || Math.abs(angle - restAngle) > 0.08)) {
+            requestAnimationFrame(stepPendulum);
+          } else {
+            n.angle = Math.round(restAngle);
+            el.style.transformOrigin = 'center';
+            el.style.transform = `rotate(${n.angle}deg)`;
+            persist();
+          }
+        };
+        requestAnimationFrame(stepPendulum);
+      } else {
+        el.style.transformOrigin = 'center';
+        if (hasMoved) {
+          n.angle = Math.round(num(n.angle, 0));
+          persist();
+        }
       }
     };
 
@@ -1101,13 +1171,19 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     const n = data.notes.find(item => item.id === id);
     if (!n) return;
     $('text').value = n.text || '';
-    chosen = colors.includes(n.color) ? n.color : colors[0];
+    chosenType = n.type === 'paper' ? 'paper' : 'postit';
+    chosenRuled = Boolean(n.ruled);
+    chosenPinColor = pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0];
+    const palette = chosenType === 'paper' ? paperColors : colors;
+    chosen = palette.includes(n.color) ? n.color : palette[0];
     chosenAlign = aligns.includes(n.align) ? n.align : 'center';
     chosenValign = valigns.includes(n.valign) ? n.valign : 'center';
     chosenFont = fonts.some(f => f.id === n.font) ? n.font : 'system';
     $('font').value = chosenFont;
+    updateNoteTypeUI();
     updatePosButtons();
     drawColors();
+    drawPinColors();
     $('modal').classList.add('show');
     setTimeout(() => {
       const t = $('text');
@@ -1115,11 +1191,38 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     }, 30);
   }
 
+  function updateNoteTypeUI() {
+    const isPaper = chosenType === 'paper';
+    document.querySelectorAll('#noteTypeTabs .tab-btn').forEach(btn => {
+      btn.setAttribute('aria-selected', String(btn.dataset.noteType === chosenType));
+    });
+    const label = $('colorFieldLabel');
+    if (label) label.textContent = isPaper ? 'Cor do papel' : 'Cor do post-it';
+    const paperOpts = $('paperOptionsField');
+    if (paperOpts) paperOpts.hidden = !isPaper;
+    const ruledCb = $('paperRuledInput');
+    if (ruledCb) ruledCb.checked = chosenRuled;
+  }
+
+  document.querySelectorAll('#noteTypeTabs .tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      const nextType = btn.dataset.noteType === 'paper' ? 'paper' : 'postit';
+      if (nextType === chosenType) return;
+      chosenType = nextType;
+      const palette = chosenType === 'paper' ? paperColors : colors;
+      if (!palette.includes(chosen)) chosen = palette[0];
+      updateNoteTypeUI();
+      drawColors();
+      drawPinColors();
+    };
+  });
+
   function drawColors() {
     const box = $('colors');
     if (!box) return;
     box.replaceChildren();
-    colors.forEach(c => {
+    const palette = chosenType === 'paper' ? paperColors : colors;
+    palette.forEach(c => {
       const b = node('button', 'swatch');
       b.type = 'button';
       b.style.background = c;
@@ -1128,6 +1231,24 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       b.onclick = () => {
         chosen = c;
         drawColors();
+      };
+      box.append(b);
+    });
+  }
+
+  function drawPinColors() {
+    const box = $('pinColors');
+    if (!box) return;
+    box.replaceChildren();
+    pinColors.forEach(c => {
+      const b = node('button', 'swatch');
+      b.type = 'button';
+      b.style.background = c;
+      b.setAttribute('aria-label', 'Cor do pin ' + c);
+      b.setAttribute('aria-pressed', String(chosenPinColor === c));
+      b.onclick = () => {
+        chosenPinColor = c;
+        drawPinColors();
       };
       box.append(b);
     });
@@ -1427,6 +1548,10 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       close();
       return;
     }
+    const ruledCb = $('paperRuledInput');
+    n.type = chosenType;
+    n.ruled = ruledCb ? Boolean(ruledCb.checked) : chosenRuled;
+    n.pinColor = chosenPinColor;
     n.text = $('text').value;
     n.color = chosen;
     n.align = chosenAlign;
@@ -1450,6 +1575,9 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     const n = {
       id: uid(),
       boardId,
+      type: 'postit',
+      ruled: false,
+      pinColor: pinColors[0],
       title: '',
       text: '',
       color: colors[data.notes.length % colors.length],
@@ -1696,5 +1824,3 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 </script>
 </body>
 </html>
-index-v12.html
-Exibindo index-v12.html.
