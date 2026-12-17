@@ -3033,6 +3033,23 @@ Fim da quebra no meio das palavras: Troquei word-break: break-word e overflow-wr
 
 Basta substituir o conteúdo do seu index.html pelo código do index-v4.html.
 
+A parte do redimensionamento da checklist e do texto foi solucionado, mas agora causou problema nos postits q só tem texto: o texto ficou minusculo. Aproveite e adicione um botão flutuante na parte inferior central do layout para servir de lixeira: quando eu mover um postit para a parte inferior, surge um botão de lixeira q joga o postit no lixo. Nas configurações, adicione um menu de itens excluidos, para caso eu queira recuperar
+
+Seu arquivo HTML atualizado está pronto
+
+Ícone do app HTML
+index-v5
+ HTML 
+Fiz as três alterações no index-v5.html:
+
+Correção do texto nos post-its sem checklist: Separei a lógica do fitText — quando o post-it tem apenas texto, ele volta a usar o cálculo original (de 10px até 260px, preenchendo bem o espaço). A lógica de limitar checkbox + texto continua valendo apenas para post-its que têm checklist.
+
+Lixeira flutuante na parte inferior central: Ao arrastar um post-it para perto da borda inferior da tela, surge o botão flutuante Solte para excluir. Quando o post-it passa por cima dele, o botão fica vermelho/ampliado e, ao soltar, move o post-it para a lixeira. (O botão Excluir dentro do modal de edição também agora move para a lixeira em vez de apagar de vez.)
+
+Menu "Excluídos" nas Configurações: Adicionei a aba Excluídos em ⚙ Configurações, listando os post-its removidos (com prévia do texto, cor, mural de origem e data/hora). Lá você pode Recuperar cada item individualmente, excluir definitivamente (✕) ou Esvaziar lixeira. A lixeira também é salva no localStorage, nos backups JSON e na sincronização com a nuvem.
+
+Basta substituir o conteúdo do seu index.html pelo código do index-v5.html.
+
 
 
 
@@ -3076,7 +3093,7 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note::after{right:4px;transform:translateZ(-1px) rotate(3deg)}
 .note.selected{outline:2px dashed rgba(49,90,194,.45);outline-offset:3px}
 .note .handle{position:absolute;top:0;left:0;right:0;height:26px;cursor:grab;z-index:1}
-.note .content{white-space:pre-wrap;overflow:hidden;overflow-wrap:anywhere;font-size:14px;line-height:1.18;flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
+.note .content{white-space:pre-wrap;overflow:hidden;overflow-wrap:anywhere;font-size:14px;line-height:1.18;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
 .note .content.valign-top{align-items:flex-start}
 .note .content.valign-center{align-items:center}
 .note .content.valign-bottom{align-items:flex-end}
@@ -3148,6 +3165,22 @@ body.ui-hidden .hint{opacity:0}
 #status{position:fixed;top:calc(68px + env(safe-area-inset-top));right:10px;background:#fff9;border-radius:8px;padding:6px 9px;font-size:12px;pointer-events:none;z-index:20;transition:top .22s ease}
 body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 @media(max-width:650px){header{gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}header .spacer{display:none}header select{max-width:none}header button,header select{font-size:12px;padding:8px}.hint{display:none}.tools{bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}body.ui-hidden .tools{transform:translate(-50%,calc(100% + 28px))}}
+
+/* Lixeira flutuante inferior central */
+#trashZone{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);opacity:0;pointer-events:none;z-index:45;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#fff5f5f2;backdrop-filter:blur(6px);border:2px dashed #c0392b;color:#9d2424;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(157,36,36,.22);transition:transform .2s ease,opacity .2s ease,background .15s ease,color .15s ease,scale .15s ease}
+#trashZone svg{width:20px;height:20px;flex:0 0 auto}
+#trashZone.visible{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#trashZone.active{background:#c0392b;color:white;border-style:solid;border-color:#9d2424;transform:translate(-50%,0) scale(1.08)}
+
+/* Lista de itens excluídos (Lixeira) nas configurações */
+.trash-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:260px;overflow-y:auto}
+.trash-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #dfd6c7;border-radius:10px;background:#fffaf1}
+.trash-color{width:14px;height:14px;border-radius:4px;border:1px solid #999;flex:0 0 auto}
+.trash-info{flex:1;min-width:0}
+.trash-preview{font-size:13px;font-weight:600;color:#302c29;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trash-meta{font-size:11px;color:#6c6359;margin-top:2px}
+.trash-actions{display:flex;gap:4px;flex:0 0 auto}
+.trash-actions button{padding:6px 9px;font-size:12px}
 </style>
 </head>
 <body>
@@ -3160,6 +3193,16 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 <main id="viewport" aria-label="Mural de post-its">
   <div id="world"></div>
 </main>
+<div id="trashZone" aria-label="Solte aqui para mover para a lixeira">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="3 6 5 6 21 6"></polyline>
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+    <path d="M10 11v6"></path>
+    <path d="M14 11v6"></path>
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+  </svg>
+  <span>Solte para excluir</span>
+</div>
 <div id="status" aria-live="polite"></div>
 <div class="tools" aria-label="Controles de visualização">
   <button id="minus" aria-label="Diminuir zoom">−</button>
@@ -3176,6 +3219,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       <button type="button" class="tab-btn" role="tab" data-tab="boardsTab" aria-selected="true">Murais</button>
       <button type="button" class="tab-btn" role="tab" data-tab="cloudTab" aria-selected="false">Nuvem</button>
       <button type="button" class="tab-btn" role="tab" data-tab="backupTab" aria-selected="false">Backup</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="trashTab" aria-selected="false">Excluídos</button>
     </div>
     <div id="boardsTab" class="tab-panel active" role="tabpanel">
       <div class="section-card">
@@ -3209,6 +3253,16 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         <div class="row" style="margin-top:10px">
           <button type="button" id="export">↓ Exportar JSON</button>
           <button type="button" id="import">↑ Importar JSON</button>
+        </div>
+      </div>
+    </div>
+    <div id="trashTab" class="tab-panel" role="tabpanel">
+      <div class="section-card">
+        <h3>Itens excluídos</h3>
+        <p id="trashSummary" class="meta-line"></p>
+        <div id="trashList" class="trash-list"></div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" id="emptyTrashBtn" class="danger">Esvaziar lixeira</button>
         </div>
       </div>
     </div>
@@ -3441,7 +3495,29 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         valign: valigns.includes(n.valign) ? n.valign : 'center',
         font: fonts.some(f => f.id === n.font) ? n.font : 'system'
       }));
-    return { boards, notes };
+    const trash = Array.isArray(v.trash)
+      ? v.trash
+          .filter(n => n && typeof n.id === 'string' && typeof n.boardId === 'string')
+          .slice(0, 500)
+          .map(n => ({
+            id: n.id,
+            boardId: n.boardId,
+            title: String(n.title || '').slice(0, 120),
+            text: String(n.text || '').slice(0, 100000),
+            color: colors.includes(n.color) ? n.color : colors[0],
+            x: clamp(num(n.x, 0), -1e6, 1e6),
+            y: clamp(num(n.y, 0), -1e6, 1e6),
+            w: clamp(num(n.w, 200), 130, 800),
+            h: clamp(num(n.h, 180), 120, 700),
+            angle: clamp(num(n.angle, 0), -180, 180),
+            z: clamp(num(n.z, 1), 0, 1e6),
+            align: aligns.includes(n.align) ? n.align : 'center',
+            valign: valigns.includes(n.valign) ? n.valign : 'center',
+            font: fonts.some(f => f.id === n.font) ? n.font : 'system',
+            deletedAt: num(n.deletedAt, Date.now())
+          }))
+      : [];
+    return { boards, notes, trash };
   }
 
   function starter() {
@@ -3451,7 +3527,8 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         { id: uid(), name: 'Estudos', bg: boardBgColors[0] },
         { id: uid(), name: 'Pessoal', bg: boardBgColors[0] }
       ],
-      notes: []
+      notes: [],
+      trash: []
     };
   }
 
@@ -3553,6 +3630,50 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       setStatus('Modo local (nuvem indisponível)');
       return false;
     }
+  }
+
+
+  function ensureTrashArray() {
+    if (!Array.isArray(data.trash)) data.trash = [];
+  }
+
+  function moveNoteToTrash(noteId) {
+    ensureTrashArray();
+    const idx = data.notes.findIndex(item => item.id === noteId);
+    if (idx === -1) return false;
+    const [removed] = data.notes.splice(idx, 1);
+    removed.deletedAt = Date.now();
+    data.trash.unshift(removed);
+    if (data.trash.length > 500) data.trash.length = 500;
+    if (selected === noteId) selected = null;
+    persist();
+    draw();
+    setStatus('Post-it movido para a lixeira');
+    return true;
+  }
+
+  function restoreNoteFromTrash(noteId) {
+    ensureTrashArray();
+    const idx = data.trash.findIndex(item => item.id === noteId);
+    if (idx === -1) return;
+    const [item] = data.trash.splice(idx, 1);
+    delete item.deletedAt;
+    if (!data.boards.some(b => b.id === item.boardId)) {
+      item.boardId = boardId || data.boards[0].id;
+    }
+    item.z = Math.max(0, ...data.notes.map(v => num(v.z, 0))) + 1;
+    data.notes.push(item);
+    persist();
+    draw();
+    refreshSettingsInfo();
+    setStatus('Post-it recuperado');
+  }
+
+  function deleteTrashForever(noteId) {
+    ensureTrashArray();
+    data.trash = data.trash.filter(item => item.id !== noteId);
+    persist();
+    refreshSettingsInfo();
   }
 
   function current() { return data.notes.filter(n => n.boardId === boardId); }
@@ -3662,19 +3783,34 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       text.style.fontSize = '18px';
       return;
     }
-    const maxW = Math.max(20, box.clientWidth - 6);
-    const maxH = Math.max(20, box.clientHeight - 8);
-    let lo = 7;
-    let hi = hasCheck ? Math.min(34, Math.max(14, Math.floor(maxH * 0.45))) : Math.max(64, Math.min(maxH, 260));
+    const maxW = Math.max(20, box.clientWidth - 4);
+    const maxH = Math.max(20, box.clientHeight - 6);
 
+    if (!hasCheck) {
+      // Texto puro: restaura lógica original e estável para não encolher demais
+      let lo = 10;
+      let hi = Math.max(64, Math.min(box.clientHeight, 260));
+      for (let i = 0; i < 14; i++) {
+        const mid = (lo + hi) / 2;
+        text.style.fontSize = mid + 'px';
+        if (text.scrollHeight <= maxH && text.scrollWidth <= maxW) lo = mid;
+        else hi = mid;
+      }
+      text.style.fontSize = Math.floor(lo) + 'px';
+      return;
+    }
+
+    // Checklist: mantém checkbox e texto proporcionais sem quebrar palavras no meio
+    let lo = 7;
+    let hi = Math.min(34, Math.max(14, Math.floor(maxH * 0.45)));
     const prevWs = text.style.whiteSpace;
-    const lines = hasCheck ? Array.from(text.querySelectorAll('.check-line, .plain-line')) : [];
+    const lines = Array.from(text.querySelectorAll('.check-line, .plain-line'));
 
     for (let i = 0; i < 16; i++) {
       const mid = (lo + hi) / 2;
       text.style.fontSize = mid + 'px';
       let fits = text.scrollHeight <= maxH && text.scrollWidth <= maxW;
-      if (fits && hasCheck) {
+      if (fits) {
         for (const line of lines) {
           const cb = line.querySelector('input[type="checkbox"]');
           const sp = line.querySelector('span');
@@ -3698,13 +3834,11 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     }
     const finalSize = Math.floor(lo);
     text.style.fontSize = finalSize + 'px';
-    if (hasCheck) {
-      const finalCb = Math.min(28, Math.max(12, finalSize * 0.9));
-      text.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.style.width = finalCb + 'px';
-        cb.style.height = finalCb + 'px';
-      });
-    }
+    const finalCb = Math.min(28, Math.max(12, finalSize * 0.9));
+    text.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.style.width = finalCb + 'px';
+      cb.style.height = finalCb + 'px';
+    });
     text.style.whiteSpace = prevWs;
   }
 
@@ -3828,6 +3962,8 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     let lastClientY = e.clientY;
     let currentAngle = startAngle;
     let hasMoved = false;
+    let overTrash = false;
+    const trashZone = $('trashZone');
 
     const move = ev => {
       const dx = (ev.clientX - start.x) / view.s;
@@ -3851,6 +3987,19 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         }
         lastClientX = ev.clientX;
         lastClientY = ev.clientY;
+
+        if (hasMoved && trashZone) {
+          const nearBottom = ev.clientY > window.innerHeight - 170;
+          trashZone.classList.toggle('visible', nearBottom);
+          if (nearBottom) {
+            const tr = trashZone.getBoundingClientRect();
+            const pad = 28;
+            overTrash = ev.clientX >= tr.left - pad && ev.clientX <= tr.right + pad && ev.clientY >= tr.top - pad && ev.clientY <= tr.bottom + pad;
+          } else {
+            overTrash = false;
+          }
+          trashZone.classList.toggle('active', overTrash);
+        }
       } else {
         const rad = num(n.angle, 0) * Math.PI / 180;
         const localX = dx * Math.cos(rad) + dy * Math.sin(rad);
@@ -3871,6 +4020,13 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       target.removeEventListener('pointermove', move);
       target.removeEventListener('pointerup', end);
       target.removeEventListener('pointercancel', end);
+      if (trashZone) {
+        trashZone.classList.remove('visible', 'active');
+      }
+      if (mode === 'move' && overTrash) {
+        moveNoteToTrash(n.id);
+        return;
+      }
       if (hasMoved) {
         n.angle = Math.round(num(n.angle, 0));
         persist();
@@ -4021,6 +4177,60 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       : 'Status: não conectado (dados salvos apenas neste dispositivo)';
     $('cloudUrlInput').value = url;
     $('backupSummary').textContent = `Total salvo localmente: ${data.boards.length} ${data.boards.length === 1 ? 'mural' : 'murais'} e ${data.notes.length} ${data.notes.length === 1 ? 'post-it' : 'post-its'}.`;
+    renderTrashList();
+  }
+
+  function renderTrashList() {
+    ensureTrashArray();
+    const list = $('trashList');
+    const summary = $('trashSummary');
+    const emptyBtn = $('emptyTrashBtn');
+    if (!list || !summary) return;
+    list.replaceChildren();
+    const items = data.trash;
+    summary.textContent = items.length
+      ? `${items.length} ${items.length === 1 ? 'post-it na lixeira' : 'post-its na lixeira'}. Você pode recuperar ou excluir definitivamente.`
+      : 'A lixeira está vazia.';
+    if (emptyBtn) emptyBtn.disabled = items.length === 0;
+    items.forEach(item => {
+      const row = node('div', 'trash-item');
+      const dot = node('div', 'trash-color');
+      dot.style.background = colors.includes(item.color) ? item.color : colors[0];
+      const info = node('div', 'trash-info');
+      const preview = node('div', 'trash-preview', (item.text || '').trim().split('\n')[0] || '(Post-it vazio)');
+      const bObj = data.boards.find(b => b.id === item.boardId);
+      const dt = item.deletedAt ? new Date(item.deletedAt).toLocaleString('pt-BR') : '';
+      const meta = node('div', 'trash-meta', `${bObj ? bObj.name : 'Mural'} · ${dt}`);
+      info.append(preview, meta);
+
+      const actions = node('div', 'trash-actions');
+      const restoreBtn = node('button', 'primary', 'Recuperar');
+      restoreBtn.type = 'button';
+      restoreBtn.onclick = () => restoreNoteFromTrash(item.id);
+      const delBtn = node('button', 'danger', '✕');
+      delBtn.type = 'button';
+      delBtn.title = 'Excluir definitivamente';
+      delBtn.setAttribute('aria-label', 'Excluir definitivamente');
+      delBtn.onclick = () => {
+        if (!confirm('Excluir este post-it definitivamente?')) return;
+        deleteTrashForever(item.id);
+      };
+      actions.append(restoreBtn, delBtn);
+      row.append(dot, info, actions);
+      list.append(row);
+    });
+  }
+
+  const emptyTrashBtn = $('emptyTrashBtn');
+  if (emptyTrashBtn) {
+    emptyTrashBtn.onclick = () => {
+      ensureTrashArray();
+      if (!data.trash.length) return;
+      if (!confirm('Esvaziar toda a lixeira definitivamente?')) return;
+      data.trash = [];
+      persist();
+      refreshSettingsInfo();
+    };
   }
 
   function openSettingsModal(initialTab = 'boardsTab') {
@@ -4215,11 +4425,8 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 
   $('delete').onclick = e => {
     e.preventDefault();
-    if (!active || !confirm('Excluir este post-it?')) return;
-    data.notes = data.notes.filter(item => item.id !== active);
-    if (selected === active) selected = null;
-    persist();
-    draw();
+    if (!active) return;
+    moveNoteToTrash(active);
     close();
   };
 
@@ -4475,5 +4682,5 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 </script>
 </body>
 </html>
-index-v4.html
-Exibindo index-v4.html.
+index-v5.html
+Exibindo index-v5.html.
