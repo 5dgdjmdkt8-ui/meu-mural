@@ -55,6 +55,8 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .check-line span{flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}
 .note .check-line.checked span{text-decoration:line-through;opacity:0.6}
 .note .plain-line{width:max-content;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
+.note .note-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;flex:0 0 auto;justify-content:center}
+.note .note-tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(49,90,194,.12);color:#22428c;border:1px solid rgba(49,90,194,.25);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .note .resize{position:absolute;touch-action:none;z-index:2;display:none}
 .note.selected .resize{display:block}
 .note .resize.right{right:-7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ew-resize;z-index:3}
@@ -75,8 +77,8 @@ body.ui-hidden .hint{opacity:0}
 .dialog h2{margin:0 0 12px;font-size:20px}
 .dialog h3{margin:0 0 8px;font-size:15px}
 .dialog p{margin:8px 0 12px;font-size:14px;line-height:1.4}
-.tabs{display:flex;gap:6px;margin-bottom:14px;background:#f3ece0;padding:4px;border-radius:11px}
-.tab-btn{flex:1;padding:8px 6px;font-size:13px;font-weight:600;background:transparent;border:none;border-radius:8px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:#f3ece0;padding:4px;border-radius:11px;overflow-x:auto}
+.tab-btn{flex:1;padding:8px 6px;font-size:12px;font-weight:600;background:transparent;border:none;border-radius:8px;white-space:nowrap}
 .tab-btn[aria-selected=true]{background:white;box-shadow:0 1px 4px #0001;color:#315ac2}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
@@ -86,7 +88,6 @@ body.ui-hidden .hint{opacity:0}
 .field input,.field textarea,.field select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #c9c0b4;border-radius:9px;background:white;color:#302c29;font-size:16px}
 .field textarea{height:130px;resize:vertical}
 .field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-.field-actions{display:inline-flex;align-items:center;gap:6px}
 .checklist-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:8px;background:white;border:1px solid #c9c0b4;color:#302c29}
 .checklist-btn svg{width:16px;height:16px;flex:0 0 auto}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -104,6 +105,15 @@ body.ui-hidden .hint{opacity:0}
 .swatch{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #999}
 .swatch.cork-swatch{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.35) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.35) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.28) 1.5px,transparent 1.7px);background-size:9px 9px,11px 11px,14px 14px;background-position:0 0,4px 5px,2px 7px}
 .swatch[aria-pressed=true]{outline:3px solid #39312c;outline-offset:2px}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#fffaf1;border:1px solid #c9c0b4;font-size:12px;font-weight:600;color:#302c29}
+.tag-chip button{padding:0 4px;border:none;background:transparent;color:#9d2424;font-size:13px;line-height:1}
+.tag-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag-toggle{padding:6px 10px;border-radius:999px;background:white;border:1px solid #c9c0b4;font-size:12px;font-weight:600;color:#302c29}
+.tag-toggle[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
+.tag-add-row{display:flex;gap:8px;margin-top:8px}
+.tag-add-row input{flex:1;padding:9px 10px;border:1px solid #c9c0b4;border-radius:9px;background:white;color:#302c29;font-size:14px}
+.tag-add-row button{flex:0 0 auto;padding:9px 14px}
 .primary{background:#315ac2;color:white;border-color:#315ac2}
 .danger{color:#9d2424}
 .small{font-size:12px}
@@ -162,6 +172,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     <h2 id="settingsDialogTitle">Configurações</h2>
     <div class="tabs" role="tablist" aria-label="Seções de configurações">
       <button type="button" class="tab-btn" role="tab" data-tab="boardsTab" aria-selected="true">Murais</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="tagsTab" aria-selected="false">Etiquetas</button>
       <button type="button" class="tab-btn" role="tab" data-tab="cloudTab" aria-selected="false">Nuvem</button>
       <button type="button" class="tab-btn" role="tab" data-tab="backupTab" aria-selected="false">Backup</button>
       <button type="button" class="tab-btn" role="tab" data-tab="trashTab" aria-selected="false">Excluídos</button>
@@ -182,6 +193,17 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
           <input id="horizInertiaInput" type="range" min="0" max="1" step="0.05" value="0.25" style="margin-top:8px;padding:0;accent-color:#315ac2">
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
+      </div>
+    </div>
+    <div id="tagsTab" class="tab-panel" role="tabpanel">
+      <div class="section-card">
+        <h3>Gerenciar etiquetas (#)</h3>
+        <p class="meta-line">Crie etiquetas para atribuir aos seus post-its e papéis.</p>
+        <div class="tag-add-row">
+          <input id="newTagInput" type="text" maxlength="32" placeholder="Ex.: urgente, ideias, trabalho">
+          <button type="button" id="addTagBtn" class="primary">Adicionar</button>
+        </div>
+        <div id="settingsTagList" class="tag-list"></div>
       </div>
     </div>
     <div id="cloudTab" class="tab-panel" role="tabpanel">
@@ -266,21 +288,22 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     <div class="field">
       <div class="field-head">
         <label for="text" style="margin:0">Anotação</label>
-        <div class="field-actions">
-          <button type="button" id="toggleHashtagBtn" class="checklist-btn" title="Inserir ou remover # na linha do cursor" aria-label="Inserir ou remover # na linha atual">#</button>
-          <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha do cursor" aria-label="Ativar ou desativar checklist na linha atual">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
-              <path d="M5 7.5l1.5 1.5L9 6"></path>
-              <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
-              <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
-              <line x1="13" y1="17" x2="21" y2="17"></line>
-            </svg>
-            Checklist
-          </button>
-        </div>
+        <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha do cursor" aria-label="Ativar ou desativar checklist na linha atual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
+            <path d="M5 7.5l1.5 1.5L9 6"></path>
+            <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
+            <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
+            <line x1="13" y1="17" x2="21" y2="17"></line>
+          </svg>
+          Checklist
+        </button>
       </div>
       <textarea id="text" placeholder="Escreva aqui..."></textarea>
+    </div>
+    <div class="field">
+      <span>Etiquetas (#)</span>
+      <div id="noteTagPicker" class="tag-picker"></div>
     </div>
     <div class="pos-row">
       <div class="field">Posição horizontal
@@ -393,6 +416,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   let chosenAlign = 'center';
   let chosenValign = 'center';
   let chosenFont = 'system';
+  let chosenTags = [];
   let gesture = null;
   let pointers = new Map();
   let bgTap = null;
@@ -406,6 +430,11 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   const num = (n, d) => Number.isFinite(Number(n)) ? Number(n) : d;
   const getFontStack = id => (fonts.find(f => f.id === id) || fonts[0]).stack;
   const getBoardBg = b => (b && boardBgColors.includes(b.bg)) ? b.bg : boardBgColors[0];
+  const normalizeTag = t => String(t || '').trim().replace(/^#+/, '').slice(0, 32);
+
+  function ensureTagsArray() {
+    if (!Array.isArray(data.tags)) data.tags = [];
+  }
 
   function setUiHidden(hidden) {
     document.body.classList.toggle('ui-hidden', Boolean(hidden));
@@ -460,6 +489,10 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       }));
     if (!boards.length) return null;
 
+    const tags = Array.isArray(v.tags)
+      ? [...new Set(v.tags.map(normalizeTag).filter(Boolean))].slice(0, 200)
+      : [];
+
     const notes = v.notes
       .filter(n => n && typeof n.id === 'string' && typeof n.boardId === 'string')
       .slice(0, 10000)
@@ -472,6 +505,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         color: (n.type === 'paper' ? paperColors : colors).includes(n.color) ? n.color : (n.type === 'paper' ? paperColors[0] : colors[0]),
         pinColor: pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0],
         ruled: Boolean(n.ruled),
+        tags: Array.isArray(n.tags) ? [...new Set(n.tags.map(normalizeTag).filter(Boolean))].slice(0, 50) : [],
         x: clamp(num(n.x, 0), -1e6, 1e6),
         y: clamp(num(n.y, 0), -1e6, 1e6),
         w: clamp(num(n.w, 200), 130, 800),
@@ -492,6 +526,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
             title: String(n.title || '').slice(0, 120),
             text: String(n.text || '').slice(0, 100000),
             color: colors.includes(n.color) ? n.color : colors[0],
+            tags: Array.isArray(n.tags) ? [...new Set(n.tags.map(normalizeTag).filter(Boolean))].slice(0, 50) : [],
             x: clamp(num(n.x, 0), -1e6, 1e6),
             y: clamp(num(n.y, 0), -1e6, 1e6),
             w: clamp(num(n.w, 200), 130, 800),
@@ -504,7 +539,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
             deletedAt: num(n.deletedAt, Date.now())
           }))
       : [];
-    return { boards, notes, trash };
+    return { boards, notes, trash, tags };
   }
 
   function starter() {
@@ -515,7 +550,8 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         { id: uid(), name: 'Pessoal', bg: boardBgColors[0] }
       ],
       notes: [],
-      trash: []
+      trash: [],
+      tags: []
     };
   }
 
@@ -532,6 +568,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 
   data = load();
   if (!data || !Array.isArray(data.boards) || !data.boards.length) data = starter();
+  ensureTagsArray();
   boardId = data.boards[0].id;
 
   function setStatus(msg) {
@@ -908,7 +945,18 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
           pin.style.setProperty('--pin-color', pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0]);
           el.append(pin);
         }
-        el.append(bar, content, right, bottomEdge, corner);
+        el.append(bar, content);
+
+        const noteTags = Array.isArray(n.tags) ? n.tags.map(normalizeTag).filter(Boolean) : [];
+        if (noteTags.length) {
+          const tagsWrap = node('div', 'note-tags');
+          noteTags.forEach(t => {
+            tagsWrap.append(node('span', 'note-tag', '#' + t));
+          });
+          el.append(tagsWrap);
+        }
+
+        el.append(right, bottomEdge, corner);
 
         bar.addEventListener('pointerdown', e => dragStart(e, n, el, 'move'));
         right.addEventListener('pointerdown', e => dragStart(e, n, el, 'width'));
@@ -1093,41 +1141,6 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     target.addEventListener('pointercancel', end);
   }
 
-  function toggleHashtagOnCurrentLine() {
-    const ta = $('text');
-    if (!ta) return;
-    const val = ta.value;
-    const selStart = Number.isInteger(ta.selectionStart) ? ta.selectionStart : val.length;
-    const selEnd = Number.isInteger(ta.selectionEnd) ? ta.selectionEnd : val.length;
-    const lineStart = val.lastIndexOf('\n', selStart - 1) + 1;
-    let lineEnd = val.indexOf('\n', selStart);
-    if (lineEnd === -1) lineEnd = val.length;
-    const line = val.slice(lineStart, lineEnd);
-    const match = line.match(/^#\s?/);
-    let newLine;
-    let delta;
-    if (match) {
-      newLine = line.slice(match[0].length);
-      delta = -match[0].length;
-    } else {
-      newLine = '# ' + line;
-      delta = 2;
-    }
-    ta.value = val.slice(0, lineStart) + newLine + val.slice(lineEnd);
-    const newStart = Math.max(lineStart, selStart + delta);
-    const newEnd = Math.max(lineStart, selEnd + delta);
-    ta.focus();
-    ta.setSelectionRange(newStart, newEnd);
-  }
-
-  const toggleHashtagBtn = $('toggleHashtagBtn');
-  if (toggleHashtagBtn) {
-    toggleHashtagBtn.onclick = e => {
-      e.preventDefault();
-      toggleHashtagOnCurrentLine();
-    };
-  }
-
   function toggleChecklistOnCurrentLine() {
     const ta = $('text');
     if (!ta) return;
@@ -1161,6 +1174,95 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       e.preventDefault();
       toggleChecklistOnCurrentLine();
     };
+  }
+
+  function renderNoteTagPicker() {
+    ensureTagsArray();
+    const box = $('noteTagPicker');
+    if (!box) return;
+    box.replaceChildren();
+    if (!data.tags.length) {
+      const hint = node('span', 'meta-line', 'Nenhuma etiqueta criada. Crie etiquetas em Configurações → Etiquetas.');
+      hint.style.margin = '0';
+      box.append(hint);
+      return;
+    }
+    data.tags.forEach(tag => {
+      const btn = node('button', 'tag-toggle', '#' + tag);
+      btn.type = 'button';
+      const isActive = chosenTags.includes(tag);
+      btn.setAttribute('aria-pressed', String(isActive));
+      btn.onclick = () => {
+        if (chosenTags.includes(tag)) {
+          chosenTags = chosenTags.filter(t => t !== tag);
+        } else {
+          chosenTags = [...chosenTags, tag];
+        }
+        renderNoteTagPicker();
+      };
+      box.append(btn);
+    });
+  }
+
+  function renderSettingsTagList() {
+    ensureTagsArray();
+    const list = $('settingsTagList');
+    if (!list) return;
+    list.replaceChildren();
+    if (!data.tags.length) {
+      const empty = node('p', 'meta-line', 'Nenhuma etiqueta cadastrada ainda.');
+      list.append(empty);
+      return;
+    }
+    data.tags.forEach(tag => {
+      const chip = node('span', 'tag-chip');
+      const label = node('span', '', '#' + tag);
+      const del = node('button', '', '✕');
+      del.type = 'button';
+      del.title = 'Remover etiqueta';
+      del.setAttribute('aria-label', 'Remover etiqueta ' + tag);
+      del.onclick = () => {
+        data.tags = data.tags.filter(t => t !== tag);
+        data.notes.forEach(n => {
+          if (Array.isArray(n.tags)) n.tags = n.tags.filter(t => t !== tag);
+        });
+        persist();
+        draw();
+        renderSettingsTagList();
+      };
+      chip.append(label, del);
+      list.append(chip);
+    });
+  }
+
+  function addTagFromInput() {
+    const input = $('newTagInput');
+    if (!input) return;
+    const tag = normalizeTag(input.value);
+    if (!tag) {
+      input.focus();
+      return;
+    }
+    ensureTagsArray();
+    if (!data.tags.includes(tag)) {
+      data.tags.push(tag);
+      persist();
+      renderSettingsTagList();
+    }
+    input.value = '';
+    input.focus();
+  }
+
+  const addTagBtn = $('addTagBtn');
+  if (addTagBtn) addTagBtn.onclick = addTagFromInput;
+  const newTagInput = $('newTagInput');
+  if (newTagInput) {
+    newTagInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addTagFromInput();
+      }
+    });
   }
 
   function updatePosButtons() {
@@ -1200,11 +1302,13 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     chosenAlign = aligns.includes(n.align) ? n.align : 'center';
     chosenValign = valigns.includes(n.valign) ? n.valign : 'center';
     chosenFont = fonts.some(f => f.id === n.font) ? n.font : 'system';
+    chosenTags = Array.isArray(n.tags) ? [...new Set(n.tags.map(normalizeTag).filter(Boolean))] : [];
     $('font').value = chosenFont;
     updateNoteTypeUI();
     updatePosButtons();
     drawColors();
     drawPinColors();
+    renderNoteTagPicker();
     $('modal').classList.add('show');
     setTimeout(() => {
       const t = $('text');
@@ -1323,6 +1427,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     const hiVal = $('horizInertiaVal');
     if (hiInput) hiInput.value = String(hi);
     if (hiVal) hiVal.textContent = hi.toFixed(2);
+    renderSettingsTagList();
     renderTrashList();
   }
 
@@ -1578,6 +1683,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     n.align = chosenAlign;
     n.valign = chosenValign;
     n.font = $('font').value;
+    n.tags = [...new Set(chosenTags.map(normalizeTag).filter(Boolean))];
     persist();
     draw();
     close();
@@ -1599,6 +1705,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       type: 'postit',
       ruled: false,
       pinColor: pinColors[0],
+      tags: [],
       title: '',
       text: '',
       color: colors[data.notes.length % colors.length],
