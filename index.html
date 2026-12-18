@@ -19,6 +19,12 @@ body.ui-hidden header{transform:translateY(calc(-100% - 6px));opacity:0;pointer-
 header select{flex:1 1 0;width:0;min-width:0;max-width:260px;padding:8px 10px;border-radius:9px;background:white;border:1px solid #c9c0b4;text-overflow:ellipsis}
 header .spacer{flex:1}
 header button{flex:0 0 auto;min-width:0;white-space:nowrap}
+.search-wrap{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.search-wrap.open{flex:1 1 140px;max-width:260px}
+.search-input{display:none;width:100%;min-width:0;padding:8px 10px;border:1px solid #c9c0b4;border-radius:9px;background:white;color:#302c29;font-size:13px}
+.search-wrap.open .search-input{display:block}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 10px}
+.icon-btn svg{width:17px;height:17px;display:block}
 
 #viewport{position:fixed;inset:0;padding-top:calc(60px + env(safe-area-inset-top));overflow:hidden;touch-action:none;background-color:#eee8dc;background-image:radial-gradient(#d1c8bb 1px,transparent 1px);background-size:22px 22px;transition:padding-top .22s ease}
 body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
@@ -101,10 +107,14 @@ body.ui-hidden .hint{opacity:0}
 .pos-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;padding:8px;font-size:12px;border-radius:8px;background:white;color:#302c29}
 .pos-btn svg{width:18px;height:18px;display:block}
 .pos-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
-.colors{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
-.swatch{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #999}
+.colors{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.swatch{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #999;position:relative;overflow:hidden}
 .swatch.cork-swatch{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.35) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.35) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.28) 1.5px,transparent 1.7px);background-size:9px 9px,11px 11px,14px 14px;background-position:0 0,4px 5px,2px 7px}
+.swatch.custom-swatch{background:conic-gradient(from 0deg,#ff595e,#ffca3a,#8ac926,#1982c4,#6a4c93,#ff595e);display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:16px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .swatch[aria-pressed=true]{outline:3px solid #39312c;outline-offset:2px}
+.font-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.font-option{flex:1 1 calc(50% - 6px);min-width:120px;padding:9px 10px;border-radius:9px;background:white;border:1px solid #c9c0b4;color:#302c29;font-size:15px;text-align:center}
+.font-option[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tag-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#fffaf1;border:1px solid #c9c0b4;font-size:12px;font-weight:600;color:#302c29}
 .tag-chip button{padding:0 4px;border:none;background:transparent;color:#9d2424;font-size:13px;line-height:1}
@@ -119,7 +129,7 @@ body.ui-hidden .hint{opacity:0}
 .small{font-size:12px}
 #status{position:fixed;top:calc(68px + env(safe-area-inset-top));right:10px;background:#fff9;border-radius:8px;padding:6px 9px;font-size:12px;pointer-events:none;z-index:20;transition:top .22s ease}
 body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
-@media(max-width:650px){header{gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}header .spacer{display:none}header select{max-width:none}header button,header select{font-size:12px;padding:8px}.hint{display:none}.tools{bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}body.ui-hidden .tools{transform:translate(-50%,calc(100% + 28px))}}
+@media(max-width:650px){header{gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}header .spacer{display:none}header select{max-width:none}header button,header select{font-size:12px;padding:8px}.search-wrap.open{max-width:140px}.hint{display:none}.tools{bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}body.ui-hidden .tools{transform:translate(-50%,calc(100% + 28px))}}
 
 /* Lixeira flutuante inferior central */
 #trashZone{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);opacity:0;pointer-events:none;z-index:45;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#fff5f5f2;backdrop-filter:blur(6px);border:2px dashed #c0392b;color:#9d2424;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(157,36,36,.22);transition:transform .2s ease,opacity .2s ease,background .15s ease,color .15s ease,scale .15s ease}
@@ -143,6 +153,15 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   <select id="boards" aria-label="Mural"></select>
   <button id="newNote" class="primary" aria-label="Adicionar item" title="Adicionar item">＋</button>
   <div class="spacer"></div>
+  <div id="searchWrap" class="search-wrap">
+    <input id="searchInput" class="search-input" type="search" placeholder="Buscar texto ou #etiqueta" aria-label="Buscar itens">
+    <button id="searchToggle" class="icon-btn" type="button" aria-label="Buscar" title="Buscar itens">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+  </div>
   <button id="settingsBtn" aria-label="Configurações" title="Configurações">⚙</button>
 </header>
 <main id="viewport" aria-label="Mural de post-its">
@@ -357,8 +376,12 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         </div>
       </div>
     </div>
-    <label class="field">Fonte<select id="font" aria-label="Fonte do texto"></select></label>
+    <div class="field">
+      <span>Fonte</span>
+      <div id="fontPicker" class="font-picker" role="group" aria-label="Fonte do texto"></div>
+    </div>
     <div class="field"><span id="colorFieldLabel">Cor do post-it</span><div id="colors" class="colors"></div></div>
+    <input id="customColorInput" type="color" value="#fff2a6" hidden>
     <div id="paperOptionsField" hidden>
       <div class="choice-box" style="margin:10px 0">
         <label class="choice-option"><input type="checkbox" id="paperRuledInput"> Papel pautado (estilo caderno)</label>
@@ -417,6 +440,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   let chosenValign = 'center';
   let chosenFont = 'system';
   let chosenTags = [];
+  let searchQuery = '';
   let gesture = null;
   let pointers = new Map();
   let bgTap = null;
@@ -431,6 +455,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   const getFontStack = id => (fonts.find(f => f.id === id) || fonts[0]).stack;
   const getBoardBg = b => (b && boardBgColors.includes(b.bg)) ? b.bg : boardBgColors[0];
   const normalizeTag = t => String(t || '').trim().replace(/^#+/, '').slice(0, 32);
+  const isValidHex = c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c);
 
   function ensureTagsArray() {
     if (!Array.isArray(data.tags)) data.tags = [];
@@ -502,7 +527,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         title: String(n.title || '').slice(0, 120),
         text: String(n.text || '').slice(0, 100000),
         type: n.type === 'paper' ? 'paper' : 'postit',
-        color: (n.type === 'paper' ? paperColors : colors).includes(n.color) ? n.color : (n.type === 'paper' ? paperColors[0] : colors[0]),
+        color: isValidHex(n.color) ? n.color : (n.type === 'paper' ? paperColors[0] : colors[0]),
         pinColor: pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0],
         ruled: Boolean(n.ruled),
         tags: Array.isArray(n.tags) ? [...new Set(n.tags.map(normalizeTag).filter(Boolean))].slice(0, 50) : [],
@@ -525,7 +550,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
             boardId: n.boardId,
             title: String(n.title || '').slice(0, 120),
             text: String(n.text || '').slice(0, 100000),
-            color: colors.includes(n.color) ? n.color : colors[0],
+            color: isValidHex(n.color) ? n.color : colors[0],
             tags: Array.isArray(n.tags) ? [...new Set(n.tags.map(normalizeTag).filter(Boolean))].slice(0, 50) : [],
             x: clamp(num(n.x, 0), -1e6, 1e6),
             y: clamp(num(n.y, 0), -1e6, 1e6),
@@ -699,7 +724,16 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     refreshSettingsInfo();
   }
 
-  function current() { return data.notes.filter(n => n.boardId === boardId); }
+  function matchesSearch(n) {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    const txt = String(n.text || '').toLowerCase();
+    const tagsStr = Array.isArray(n.tags) ? n.tags.map(t => '#' + String(t).toLowerCase()).join(' ') : '';
+    const qNoHash = q.replace(/^#+/, '');
+    return txt.includes(q) || tagsStr.includes(q) || (qNoHash && tagsStr.includes(qNoHash));
+  }
+
+  function current() { return data.notes.filter(n => n.boardId === boardId && matchesSearch(n)); }
   function currentBoard() { return data.boards.find(b => b.id === boardId) || data.boards[0]; }
 
   function selectBoards() {
@@ -717,19 +751,22 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     sel.value = boardId;
   }
 
-  function selectFonts() {
-    const sel = $('font');
-    if (!sel) return;
-    sel.replaceChildren();
+  function drawFontPicker() {
+    const box = $('fontPicker');
+    if (!box) return;
+    box.replaceChildren();
     fonts.forEach(f => {
-      const o = document.createElement('option');
-      o.value = f.id;
-      o.textContent = f.label;
-      o.style.fontFamily = f.stack;
-      sel.append(o);
+      const b = node('button', 'font-option', f.label);
+      b.type = 'button';
+      b.style.fontFamily = f.stack;
+      b.setAttribute('aria-pressed', String(chosenFont === f.id));
+      b.onclick = () => {
+        chosenFont = f.id;
+        drawFontPicker();
+      };
+      box.append(b);
     });
   }
-  selectFonts();
 
   function applyView() {
     const b = currentBoard();
@@ -771,7 +808,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       const m = line.match(/^\[([ xX])\]\s?(.*)$/);
       if (m) {
         const checked = m[1].toLowerCase() === 'x';
-        const row = node('label', checked ? 'check-line checked' : 'check-line');
+        const row = node('div', checked ? 'check-line checked' : 'check-line');
         const cb = document.createElement('input');
         cb.type = 'checkbox';
         cb.checked = checked;
@@ -875,7 +912,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         const fk = fonts.some(f => f.id === n.font) ? n.font : 'system';
         const isPaper = n.type === 'paper';
         const palette = isPaper ? paperColors : colors;
-        const bgColor = palette.includes(n.color) ? n.color : palette[0];
+        const bgColor = isValidHex(n.color) ? n.color : palette[0];
         const cls = ['note'];
         if (isPaper) {
           cls.push('paper');
@@ -888,7 +925,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         el.addEventListener('contextmenu', e => e.preventDefault());
 
         el.addEventListener('pointerdown', e => {
-          if (e.target.closest('button,.resize,input[type="checkbox"],label.check-line')) return;
+          if (e.target.closest('button,.resize,input[type="checkbox"]')) return;
           e.stopPropagation();
 
           selected = n.id;
@@ -925,7 +962,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         });
 
         el.addEventListener('dblclick', e => {
-          if (e.target.closest('button,.resize,input[type="checkbox"],label.check-line')) return;
+          if (e.target.closest('button,.resize,input[type="checkbox"]')) return;
           e.stopPropagation();
           openEdit(n.id);
         });
@@ -1298,14 +1335,14 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     chosenRuled = Boolean(n.ruled);
     chosenPinColor = pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0];
     const palette = chosenType === 'paper' ? paperColors : colors;
-    chosen = palette.includes(n.color) ? n.color : palette[0];
+    chosen = isValidHex(n.color) ? n.color : palette[0];
     chosenAlign = aligns.includes(n.align) ? n.align : 'center';
     chosenValign = valigns.includes(n.valign) ? n.valign : 'center';
     chosenFont = fonts.some(f => f.id === n.font) ? n.font : 'system';
     chosenTags = Array.isArray(n.tags) ? [...new Set(n.tags.map(normalizeTag).filter(Boolean))] : [];
-    $('font').value = chosenFont;
     updateNoteTypeUI();
     updatePosButtons();
+    drawFontPicker();
     drawColors();
     drawPinColors();
     renderNoteTagPicker();
@@ -1335,12 +1372,22 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       if (nextType === chosenType) return;
       chosenType = nextType;
       const palette = chosenType === 'paper' ? paperColors : colors;
-      if (!palette.includes(chosen)) chosen = palette[0];
+      if (!isValidHex(chosen)) chosen = palette[0];
       updateNoteTypeUI();
       drawColors();
       drawPinColors();
     };
   });
+
+  const customColorInput = $('customColorInput');
+  if (customColorInput) {
+    customColorInput.addEventListener('input', e => {
+      if (isValidHex(e.target.value)) {
+        chosen = e.target.value;
+        drawColors();
+      }
+    });
+  }
 
   function drawColors() {
     const box = $('colors');
@@ -1352,13 +1399,29 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       b.type = 'button';
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor ' + c);
-      b.setAttribute('aria-pressed', String(chosen === c));
+      b.setAttribute('aria-pressed', String(chosen.toLowerCase() === c.toLowerCase()));
       b.onclick = () => {
         chosen = c;
         drawColors();
       };
       box.append(b);
     });
+    const isCustom = !palette.some(c => c.toLowerCase() === chosen.toLowerCase());
+    const customBtn = node('button', 'swatch custom-swatch', '+');
+    customBtn.type = 'button';
+    customBtn.title = 'Outras cores';
+    customBtn.setAttribute('aria-label', 'Escolher outra cor');
+    customBtn.setAttribute('aria-pressed', String(isCustom));
+    if (isCustom && isValidHex(chosen)) {
+      customBtn.style.background = chosen;
+    }
+    customBtn.onclick = () => {
+      if (customColorInput) {
+        if (isValidHex(chosen)) customColorInput.value = chosen;
+        customColorInput.click();
+      }
+    };
+    box.append(customBtn);
   }
 
   function drawPinColors() {
@@ -1413,7 +1476,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 
   function refreshSettingsInfo() {
     const b = currentBoard();
-    const count = current().length;
+    const count = data.notes.filter(n => n.boardId === boardId).length;
     $('currentBoardInfo').textContent = `Selecionado: "${b ? b.name : 'Mural'}" · ${count} ${count === 1 ? 'post-it neste mural' : 'post-its neste mural'} (${data.boards.length} ${data.boards.length === 1 ? 'mural' : 'murais'} no total).`;
     const url = getCloudUrl();
     const lastSync = lastUpdatedAt ? new Date(lastUpdatedAt).toLocaleString('pt-BR') : 'nunca';
@@ -1456,7 +1519,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     items.forEach(item => {
       const row = node('div', 'trash-item');
       const dot = node('div', 'trash-color');
-      dot.style.background = colors.includes(item.color) ? item.color : colors[0];
+      dot.style.background = isValidHex(item.color) ? item.color : colors[0];
       const info = node('div', 'trash-info');
       const preview = node('div', 'trash-preview', (item.text || '').trim().split('\n')[0] || '(Post-it vazio)');
       const bObj = data.boards.find(b => b.id === item.boardId);
@@ -1509,6 +1572,35 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   });
   $('settingsBtn').onclick = () => openSettingsModal('boardsTab');
   $('settingsClose').onclick = closeSettingsModal;
+
+  const searchWrap = $('searchWrap');
+  const searchInput = $('searchInput');
+  const searchToggle = $('searchToggle');
+  if (searchToggle && searchWrap && searchInput) {
+    searchToggle.onclick = () => {
+      const opening = !searchWrap.classList.contains('open');
+      searchWrap.classList.toggle('open', opening);
+      if (opening) {
+        searchInput.focus();
+      } else {
+        searchQuery = '';
+        searchInput.value = '';
+        draw();
+      }
+    };
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value || '';
+      draw();
+    });
+    searchInput.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        searchQuery = '';
+        searchInput.value = '';
+        searchWrap.classList.remove('open');
+        draw();
+      }
+    });
+  }
 
   function closeBoardModal() {
     $('boardModal').classList.remove('show');
@@ -1682,7 +1774,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     n.color = chosen;
     n.align = chosenAlign;
     n.valign = chosenValign;
-    n.font = $('font').value;
+    n.font = chosenFont;
     n.tags = [...new Set(chosenTags.map(normalizeTag).filter(Boolean))];
     persist();
     draw();
