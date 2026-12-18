@@ -16,7 +16,7 @@
 html, body {
     touch-action: manipulation;
   }
-:root{font-family:'Patrick Hand','Bradley Hand','Comic Sans MS',cursive;color:#302c29;background:#eee8dc;overscroll-behavior:none}
+:root{font-family:'Marker Felt Wide','Marker Felt','Patrick Hand','Bradley Hand','Comic Sans MS',cursive;color:#302c29;background:#eee8dc;overscroll-behavior:none}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 button,input,textarea,select{font:inherit}
@@ -138,8 +138,8 @@ body.ui-hidden .hint{opacity:0}
 .pos-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;padding:8px;font-size:12px;border-radius:8px;background:white;color:#302c29}
 .pos-btn svg{width:18px;height:18px;display:block}
 .pos-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
-.font-group{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
-.font-btn{padding:8px 10px;font-size:15px;border-radius:8px;background:white;color:#302c29;text-align:center}
+.font-group{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.font-btn{padding:8px 4px;font-size:18px;border-radius:8px;background:white;color:#302c29;text-align:center}
 .font-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .colors{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .swatch{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #999}
@@ -452,7 +452,7 @@ body.dark .trash-preview{color:#f0ebe1}
   const pinColors = ['#d63636', '#2d6cdf', '#2f9e44', '#f08c00', '#7048e8', '#302c29'];
   const boardBgColors = ['#eee8dc', '#e4ece7', '#e3eaf4', '#f2e6e9', '#ece6f4', '#f5ede0', 'corkboard'];
   const fonts = [
-    { id: 'system', label: 'Padrão (Manuscrita)', stack: '"Patrick Hand","Bradley Hand","Comic Sans MS",cursive' },
+    { id: 'system', label: 'Marker Felt Wide', stack: '"Marker Felt Wide","Marker Felt","Patrick Hand","Bradley Hand","Comic Sans MS",cursive' },
     { id: 'clean', label: 'Limpa (Sistema)', stack: 'system-ui,-apple-system,sans-serif' },
     { id: 'serif', label: 'Serifada', stack: 'Georgia,"Times New Roman",serif' },
     { id: 'mono', label: 'Monoespaçada', stack: 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' },
@@ -815,8 +815,10 @@ body.dark .trash-preview{color:#f0ebe1}
     if (!group) return;
     group.replaceChildren();
     fonts.forEach(f => {
-      const btn = node('button', 'font-btn', f.label);
+      const btn = node('button', 'font-btn', 'Aa');
       btn.type = 'button';
+      btn.title = f.label;
+      btn.setAttribute('aria-label', f.label);
       btn.style.fontFamily = f.stack;
       btn.setAttribute('aria-pressed', String(chosenFont === f.id));
       btn.onclick = () => {
