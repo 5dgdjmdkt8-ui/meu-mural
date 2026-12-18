@@ -86,6 +86,7 @@ body.ui-hidden .hint{opacity:0}
 .field input,.field textarea,.field select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #c9c0b4;border-radius:9px;background:white;color:#302c29;font-size:16px}
 .field textarea{height:130px;resize:vertical}
 .field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.field-actions{display:inline-flex;align-items:center;gap:6px}
 .checklist-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:8px;background:white;border:1px solid #c9c0b4;color:#302c29}
 .checklist-btn svg{width:16px;height:16px;flex:0 0 auto}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -265,16 +266,19 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     <div class="field">
       <div class="field-head">
         <label for="text" style="margin:0">Anotação</label>
-        <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha do cursor" aria-label="Ativar ou desativar checklist na linha atual">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
-            <path d="M5 7.5l1.5 1.5L9 6"></path>
-            <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
-            <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
-            <line x1="13" y1="17" x2="21" y2="17"></line>
-          </svg>
-          Checklist
-        </button>
+        <div class="field-actions">
+          <button type="button" id="toggleHashtagBtn" class="checklist-btn" title="Inserir ou remover # na linha do cursor" aria-label="Inserir ou remover # na linha atual">#</button>
+          <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha do cursor" aria-label="Ativar ou desativar checklist na linha atual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
+              <path d="M5 7.5l1.5 1.5L9 6"></path>
+              <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
+              <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
+              <line x1="13" y1="17" x2="21" y2="17"></line>
+            </svg>
+            Checklist
+          </button>
+        </div>
       </div>
       <textarea id="text" placeholder="Escreva aqui..."></textarea>
     </div>
@@ -615,7 +619,6 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     }
   }
 
-
   function ensureTrashArray() {
     if (!Array.isArray(data.trash)) data.trash = [];
   }
@@ -770,7 +773,6 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     const maxH = Math.max(20, box.clientHeight - 6);
 
     if (!hasCheck) {
-      // Texto puro: restaura lógica original e estável para não encolher demais
       let lo = 10;
       let hi = Math.max(64, Math.min(box.clientHeight, 260));
       for (let i = 0; i < 14; i++) {
@@ -783,7 +785,6 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       return;
     }
 
-    // Checklist: mantém checkbox e texto proporcionais sem quebrar palavras no meio
     let lo = 7;
     let hi = Math.min(34, Math.max(14, Math.floor(maxH * 0.45)));
     const prevWs = text.style.whiteSpace;
@@ -963,17 +964,9 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     let overTrash = false;
     const trashZone = $('trashZone');
 
-    // A posição do pivô acompanha o ponto onde o usuário clicou/tocou
     const originX = clamp(50 + (grabOffsetX / w) * 100, 0, 100);
     const originY = clamp(50 + (grabOffsetY / h) * 100, 0, 100);
 
-    // Mural horizontal (sem gravidade vertical puxando para baixo):
-    // Vetor r do ponto de contato (pivô) até o centro de gravidade (CG):
-    // r = (rx, ry) = (-grabOffsetX, -grabOffsetY).
-    // Para que o pivô fique mais próximo do sentido do movimento dp = (stepX, stepY)
-    // e o CG siga o pivô (ficando mais longe do sentido do movimento), o vetor
-    // pivô -> CG deve apontar na direção oposta a dp: targetRad = atan2(-effY, -effX).
-    // Usamos `currentAngle` de forma cumulativa a cada passo para o giro acompanhar continuamente.
     const rx0 = -grabOffsetX;
     const ry0 = -grabOffsetY;
     const cgLen = Math.hypot(rx0, ry0) || 1;
@@ -998,21 +991,16 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
           if (distStep > 0.2) {
             const isPaperNote = n.type === 'paper';
             const hFactor = isPaperNote ? clamp(getHorizInertia() * 1.35 + 0.2, 0.2, 1.35) : getHorizInertia();
-            // Modula o vetor de direção dp = (stepX, stepY) com o fator de inércia horizontal
             const effX = stepX * hFactor;
             const effY = stepY;
             const effMag = Math.hypot(effX, effY);
 
             if (effMag > 0.05) {
-              // Ângulo atual no mundo da reta ponto-de-contato -> CG
               const curRad = (currentAngle * Math.PI) / 180 + cgAngleRad;
-              // Direção oposta a dp: pivô fica mais próximo do sentido do movimento e CG fica atrás (mais longe)
               const targetRad = Math.atan2(-effY, -effX);
-              // Menor diferença angular entre a reta pivô->CG e a direção oposta a dp
               let diffRad = targetRad - curRad;
               diffRad = Math.atan2(Math.sin(diffRad), Math.cos(diffRad));
 
-              // Inclina proporcionalmente ao deslocamento e à distância do pivô ao CG
               const strengthScale = isPaperNote ? 1.3 : 1.0;
               const alignStrength = clamp(distStep / (cgLen * 1.4), 0, 0.45 * strengthScale) * edgeFactor;
               const deltaDeg = (diffRad * alignStrength * 180) / Math.PI;
@@ -1067,9 +1055,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
         return;
       }
       if (mode === 'move' && n.type === 'paper' && hasMoved && (Math.abs(pendulumVel) > 0.25 || Math.abs(currentAngle - startAngle) > 0.4)) {
-        // Efeito de pêndulo ao fixar o papel com pin: continua um pouco o movimento e oscila amortecendo
         el.style.transformOrigin = '50% 6px';
-        // Como o pin está alinhado com o centro de massa do papel, ao parar o pêndulo ele tende a 0° (vertical)
         const restAngle = 0;
         let angle = currentAngle;
         let vel = pendulumVel * 1.35;
@@ -1105,6 +1091,41 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
     target.addEventListener('pointermove', move);
     target.addEventListener('pointerup', end);
     target.addEventListener('pointercancel', end);
+  }
+
+  function toggleHashtagOnCurrentLine() {
+    const ta = $('text');
+    if (!ta) return;
+    const val = ta.value;
+    const selStart = Number.isInteger(ta.selectionStart) ? ta.selectionStart : val.length;
+    const selEnd = Number.isInteger(ta.selectionEnd) ? ta.selectionEnd : val.length;
+    const lineStart = val.lastIndexOf('\n', selStart - 1) + 1;
+    let lineEnd = val.indexOf('\n', selStart);
+    if (lineEnd === -1) lineEnd = val.length;
+    const line = val.slice(lineStart, lineEnd);
+    const match = line.match(/^#\s?/);
+    let newLine;
+    let delta;
+    if (match) {
+      newLine = line.slice(match[0].length);
+      delta = -match[0].length;
+    } else {
+      newLine = '# ' + line;
+      delta = 2;
+    }
+    ta.value = val.slice(0, lineStart) + newLine + val.slice(lineEnd);
+    const newStart = Math.max(lineStart, selStart + delta);
+    const newEnd = Math.max(lineStart, selEnd + delta);
+    ta.focus();
+    ta.setSelectionRange(newStart, newEnd);
+  }
+
+  const toggleHashtagBtn = $('toggleHashtagBtn');
+  if (toggleHashtagBtn) {
+    toggleHashtagBtn.onclick = e => {
+      e.preventDefault();
+      toggleHashtagOnCurrentLine();
+    };
   }
 
   function toggleChecklistOnCurrentLine() {
@@ -1656,11 +1677,10 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
   };
   function center() {
     const notes = current();
-    const s = 1;
-    const vw = viewport.clientWidth;
-    const vh = viewport.clientHeight;
+    const vw = viewport.clientWidth || window.innerWidth;
+    const vh = viewport.clientHeight || window.innerHeight;
     if (!notes.length) {
-      view = { x: vw / 2, y: vh / 2, s };
+      view = { x: vw / 2, y: vh / 2, s: 1 };
       applyView();
       return;
     }
@@ -1670,11 +1690,24 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
       const ny = num(n.y, 0);
       const nw = clamp(num(n.w, 200), 130, 800);
       const nh = clamp(num(n.h, 180), 120, 700);
-      minX = Math.min(minX, nx);
-      minY = Math.min(minY, ny);
-      maxX = Math.max(maxX, nx + nw);
-      maxY = Math.max(maxY, ny + nh);
+      const rad = (clamp(num(n.angle, 0), -180, 180) * Math.PI) / 180;
+      const cos = Math.abs(Math.cos(rad));
+      const sin = Math.abs(Math.sin(rad));
+      const rotW = nw * cos + nh * sin;
+      const rotH = nw * sin + nh * cos;
+      const cx = nx + nw / 2;
+      const cy = ny + nh / 2;
+      minX = Math.min(minX, cx - rotW / 2);
+      minY = Math.min(minY, cy - rotH / 2);
+      maxX = Math.max(maxX, cx + rotW / 2);
+      maxY = Math.max(maxY, cy + rotH / 2);
     }
+    const pad = Math.min(48, Math.max(16, Math.min(vw, vh) * 0.06));
+    const availW = Math.max(60, vw - pad * 2);
+    const availH = Math.max(60, vh - pad * 2);
+    const boxW = Math.max(1, maxX - minX);
+    const boxH = Math.max(1, maxY - minY);
+    const s = clamp(Math.min(availW / boxW, availH / boxH), 0.2, 1);
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     view = {
