@@ -222,13 +222,12 @@ body.dark .trash-preview{color:#f0ebe1}
   <div class="dialog">
     <h2 id="settingsDialogTitle">Configurações</h2>
     <div class="tabs" role="tablist" aria-label="Seções de configurações">
-      <button type="button" class="tab-btn" role="tab" data-tab="boardsTab" aria-selected="true">Murais</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="tagsTab" aria-selected="false">Etiquetas</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="cloudTab" aria-selected="false">Nuvem</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="backupTab" aria-selected="false">Backup</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="trashTab" aria-selected="false">Excluídos</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="itemsTab" aria-selected="true">Itens</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="storageTab" aria-selected="false">Armazenamento</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="appearanceTab" aria-selected="false">Aparência</button>
     </div>
-    <div id="boardsTab" class="tab-panel active" role="tabpanel">
+
+    <div id="itemsTab" class="tab-panel active" role="tabpanel">
       <div class="section-card">
         <h3>Mural atual</h3>
         <p id="currentBoardInfo" class="meta-line"></p>
@@ -237,6 +236,50 @@ body.dark .trash-preview{color:#f0ebe1}
           <button type="button" id="openEditBoardBtn">✎ Editar mural</button>
         </div>
       </div>
+      <div class="section-card">
+        <h3>Etiquetas (#)</h3>
+        <p class="meta-line">Crie etiquetas para organizar e filtrar seus post-its e papéis.</p>
+        <div class="row" style="margin-top:10px">
+          <input id="newTagInput" type="text" maxlength="30" placeholder="Ex.: urgente" style="flex:2;padding:9px;border:1px solid #c9c0b4;border-radius:9px">
+          <button type="button" id="addTagBtn" class="primary" style="flex:0 0 auto">Adicionar</button>
+        </div>
+        <div id="settingsTagList" class="tag-list"></div>
+      </div>
+      <div class="section-card">
+        <h3>Itens excluídos</h3>
+        <p id="trashSummary" class="meta-line"></p>
+        <div id="trashList" class="trash-list"></div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" id="emptyTrashBtn" class="danger">Esvaziar lixeira</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="storageTab" class="tab-panel" role="tabpanel">
+      <div class="section-card">
+        <h3>Sincronização (Google Apps Script)</h3>
+        <p id="cloudSummary" class="meta-line"></p>
+        <label class="field">URL do App da Web (/exec)<input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+        <div class="row">
+          <button type="button" id="cloudPullNow">Baixar da nuvem</button>
+          <button type="button" id="cloudPushNow">Enviar para nuvem</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button type="button" id="cloudClear" class="danger">Desconectar</button>
+          <button type="button" id="cloudSave" class="primary">Salvar URL</button>
+        </div>
+      </div>
+      <div class="section-card">
+        <h3>Exportar e importar JSON</h3>
+        <p id="backupSummary" class="meta-line"></p>
+        <div class="row" style="margin-top:10px">
+          <button type="button" id="export">↓ Exportar JSON</button>
+          <button type="button" id="import">↑ Importar JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="appearanceTab" class="tab-panel" role="tabpanel">
       <div class="section-card">
         <h3>Aparência</h3>
         <div class="row" style="margin-top:8px">
@@ -253,52 +296,7 @@ body.dark .trash-preview{color:#f0ebe1}
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
     </div>
-    <div id="tagsTab" class="tab-panel" role="tabpanel">
-      <div class="section-card">
-        <h3>Etiquetas (#)</h3>
-        <p class="meta-line">Crie etiquetas para organizar e filtrar seus post-its e papéis.</p>
-        <div class="row" style="margin-top:10px">
-          <input id="newTagInput" type="text" maxlength="30" placeholder="Ex.: urgente" style="flex:2;padding:9px;border:1px solid #c9c0b4;border-radius:9px">
-          <button type="button" id="addTagBtn" class="primary" style="flex:0 0 auto">Adicionar</button>
-        </div>
-        <div id="settingsTagList" class="tag-list"></div>
-      </div>
-    </div>
-    <div id="cloudTab" class="tab-panel" role="tabpanel">
-      <div class="section-card">
-        <h3>Sincronização (Google Apps Script)</h3>
-        <p id="cloudSummary" class="meta-line"></p>
-        <label class="field">URL do App da Web (/exec)<input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
-        <div class="row">
-          <button type="button" id="cloudPullNow">Baixar da nuvem</button>
-          <button type="button" id="cloudPushNow">Enviar para nuvem</button>
-        </div>
-        <div class="row" style="margin-top:8px">
-          <button type="button" id="cloudClear" class="danger">Desconectar</button>
-          <button type="button" id="cloudSave" class="primary">Salvar URL</button>
-        </div>
-      </div>
-    </div>
-    <div id="backupTab" class="tab-panel" role="tabpanel">
-      <div class="section-card">
-        <h3>Exportar e importar JSON</h3>
-        <p id="backupSummary" class="meta-line"></p>
-        <div class="row" style="margin-top:10px">
-          <button type="button" id="export">↓ Exportar JSON</button>
-          <button type="button" id="import">↑ Importar JSON</button>
-        </div>
-      </div>
-    </div>
-    <div id="trashTab" class="tab-panel" role="tabpanel">
-      <div class="section-card">
-        <h3>Itens excluídos</h3>
-        <p id="trashSummary" class="meta-line"></p>
-        <div id="trashList" class="trash-list"></div>
-        <div class="row" style="margin-top:10px">
-          <button type="button" id="emptyTrashBtn" class="danger">Esvaziar lixeira</button>
-        </div>
-      </div>
-    </div>
+
     <div class="row" style="margin-top:14px">
       <button type="button" id="settingsClose" class="primary">Fechar</button>
     </div>
@@ -897,12 +895,6 @@ body.dark .trash-preview{color:#f0ebe1}
     });
   }
 
-  /*
-   * Autoajuste aprimorado:
-   * 1) Usa o tamanho real disponível do post-it/papel (baseado no padrão 200x180 ou redimensionado).
-   * 2) Primeiro quebra linhas grandes por palavras inteiras (sem partir palavras ao meio).
-   * 3) Depois busca o maior tamanho de fonte em que TODAS as palavras e linhas caibam na caixa.
-   */
   function wrapTextByWords(text, maxChars) {
     const paragraphs = String(text || '').split('\n');
     const out = [];
@@ -940,7 +932,6 @@ body.dark .trash-preview{color:#f0ebe1}
     const maxH = Math.max(24, box.clientHeight - 6);
 
     if (!hasCheck) {
-      // Testa diferentes limites de quebra de linha (priorizando quebrar linhas longas primeiro)
       const longestWord = raw.split(/\s+/).reduce((m, w) => Math.max(m, w.length), 1);
       const maxLineOrig = raw.split('\n').reduce((m, l) => Math.max(m, l.length), 1);
       const candidates = new Set([raw]);
@@ -979,7 +970,6 @@ body.dark .trash-preview{color:#f0ebe1}
       return;
     }
 
-    // Checklist: mantém palavras inteiras e caixas proporcionais
     let lo = 9;
     let hi = Math.min(36, Math.max(16, Math.floor(maxH * 0.45)));
     const lines = Array.from(text.querySelectorAll('.check-line, .plain-line'));
@@ -1244,34 +1234,48 @@ body.dark .trash-preview{color:#f0ebe1}
         moveNoteToTrash(n.id);
         return;
       }
-      if (mode === 'move' && n.type === 'paper' && hasMoved && (Math.abs(pendulumVel) > 0.25 || Math.abs(currentAngle - startAngle) > 0.4)) {
-        el.style.transformOrigin = '50% 6px';
-        const restAngle = 0;
-        let angle = currentAngle;
-        let vel = pendulumVel * 1.35;
-        let steps = 0;
-        const stepPendulum = () => {
-          steps += 1;
-          const force = (restAngle - angle) * 0.085;
-          vel = (vel + force) * 0.86;
-          angle = clamp(angle + vel, -75, 75);
-          el.style.transform = `rotate(${angle.toFixed(2)}deg)`;
-          if (steps < 90 && (Math.abs(vel) > 0.04 || Math.abs(angle - restAngle) > 0.08)) {
-            requestAnimationFrame(stepPendulum);
-          } else {
-            n.angle = Math.round(restAngle);
-            el.style.transformOrigin = 'center';
-            el.style.transform = `rotate(${n.angle}deg)`;
-            persist();
-          }
-        };
-        requestAnimationFrame(stepPendulum);
-      } else {
-        el.style.transformOrigin = 'center';
-        if (hasMoved) {
+      if (mode === 'move' && hasMoved) {
+        const beforeRect = el.getBoundingClientRect();
+        const beforeCx = beforeRect.left + beforeRect.width / 2;
+        const beforeCy = beforeRect.top + beforeRect.height / 2;
+
+        if (n.type === 'paper' && (Math.abs(pendulumVel) > 0.25 || Math.abs(currentAngle - startAngle) > 0.4)) {
+          el.style.transformOrigin = '50% 6px';
+          const restAngle = 0;
+          let angle = currentAngle;
+          let vel = pendulumVel * 1.35;
+          let steps = 0;
+          const stepPendulum = () => {
+            steps += 1;
+            const force = (restAngle - angle) * 0.085;
+            vel = (vel + force) * 0.86;
+            angle = clamp(angle + vel, -75, 75);
+            el.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+            if (steps < 90 && (Math.abs(vel) > 0.04 || Math.abs(angle - restAngle) > 0.08)) {
+              requestAnimationFrame(stepPendulum);
+            } else {
+              n.angle = Math.round(restAngle);
+              el.style.transformOrigin = 'center';
+              el.style.transform = `rotate(${n.angle}deg)`;
+              persist();
+            }
+          };
+          requestAnimationFrame(stepPendulum);
+        } else {
           n.angle = Math.round(num(n.angle, 0));
+          el.style.transformOrigin = 'center';
+          el.style.transform = `rotate(${n.angle}deg)`;
+          const afterRect = el.getBoundingClientRect();
+          const afterCx = afterRect.left + afterRect.width / 2;
+          const afterCy = afterRect.top + afterRect.height / 2;
+          n.x = Math.round(n.x + (beforeCx - afterCx) / view.s);
+          n.y = Math.round(n.y + (beforeCy - afterCy) / view.s);
+          el.style.left = n.x + 'px';
+          el.style.top = n.y + 'px';
           persist();
         }
+      } else {
+        el.style.transformOrigin = 'center';
       }
     };
 
@@ -1329,7 +1333,7 @@ body.dark .trash-preview{color:#f0ebe1}
     if (!box) return;
     box.replaceChildren();
     if (!data.tags.length) {
-      const hint = node('span', 'meta-line', 'Nenhuma etiqueta criada. Crie em Configurações → Etiquetas.');
+      const hint = node('span', 'meta-line', 'Nenhuma etiqueta criada. Crie em Configurações → Itens.');
       box.append(hint);
       return;
     }
@@ -1591,7 +1595,7 @@ body.dark .trash-preview{color:#f0ebe1}
     refreshSettingsInfo();
   };
 
-  function openSettingsModal(initialTab = 'boardsTab') {
+  function openSettingsModal(initialTab = 'itemsTab') {
     setUiHidden(false);
     refreshSettingsInfo();
     selectSettingsTab(initialTab);
@@ -1602,7 +1606,7 @@ body.dark .trash-preview{color:#f0ebe1}
   document.querySelectorAll('#settingsModal .tab-btn').forEach(btn => {
     btn.onclick = () => selectSettingsTab(btn.dataset.tab);
   });
-  $('settingsBtn').onclick = () => openSettingsModal('boardsTab');
+  $('settingsBtn').onclick = () => openSettingsModal('itemsTab');
   $('settingsClose').onclick = closeSettingsModal;
 
   /* Busca com lupa */
