@@ -6,8 +6,44 @@
 <meta name="theme-color" content="#eee8dc">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Mural">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23fff2a6'/%3E%3Cpath d='M54 38h72a12 12 0 0 1 12 12v56l-36 36H54a12 12 0 0 1-12-12V50a12 12 0 0 1 12-12z' fill='none' stroke='%23302c29' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M102 142v-28a8 8 0 0 1 8-8h28' fill='none' stroke='%23302c29' stroke-width='9' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23fff2a6'/%3E%3Cpath d='M54 38h72a12 12 0 0 1 12 12v56l-36 36H54a12 12 0 0 1-12-12V50a12 12 0 0 1 12-12z' fill='none' stroke='%23302c29' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M102 142v-28a8 8 0 0 1 8-8h28' fill='none' stroke='%23302c29' stroke-width='9' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23fff2a6'/%3E%3Cpath d='M54 38h72a12 12 0 0 1 12 12v56l-36 36H54a12 12 0 0 1-12-12V50a12 12 0 0 1 12-12z' fill='none' stroke='%23302c29' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M102 142v-28a8 8 0 0 1 8-8h28' fill='none' stroke='%23302c29' stroke-width='9' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="">
+<script>
+// Gera o ícone em PNG via Canvas para compatibilidade total com iOS (Safari ignora SVG em apple-touch-icon)
+(function(){
+  try {
+    var c = document.createElement('canvas');
+    c.width = 180; c.height = 180;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff2a6';
+    ctx.fillRect(0, 0, 180, 180);
+    ctx.strokeStyle = '#302c29';
+    ctx.lineWidth = 9;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(54, 38);
+    ctx.lineTo(126, 38);
+    ctx.quadraticCurveTo(138, 38, 138, 50);
+    ctx.lineTo(138, 106);
+    ctx.lineTo(102, 142);
+    ctx.lineTo(54, 142);
+    ctx.quadraticCurveTo(42, 142, 42, 130);
+    ctx.lineTo(42, 50);
+    ctx.quadraticCurveTo(42, 38, 54, 38);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(102, 142);
+    ctx.lineTo(102, 114);
+    ctx.quadraticCurveTo(102, 106, 110, 106);
+    ctx.lineTo(138, 106);
+    ctx.stroke();
+    var pngUrl = c.toDataURL('image/png');
+    document.getElementById('apple-touch-icon').href = pngUrl;
+  } catch (e) {}
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -143,7 +179,8 @@ body.ui-hidden .hint{opacity:0}
 .font-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .colors{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .swatch{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #999}
-.swatch.custom-swatch{background:conic-gradient(#f44336,#ffeb3b,#4caf50,#2196f3,#9c27b0,#f44336);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;text-shadow:0 1px 2px #000}
+.swatch.custom-swatch{position:relative;overflow:hidden;background:conic-gradient(#f44336,#ffeb3b,#4caf50,#2196f3,#9c27b0,#f44336);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;text-shadow:0 1px 2px #000}
+.swatch.custom-swatch input[type="color"]{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;cursor:pointer;border:none;padding:0;margin:0}
 .swatch.cork-swatch{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.35) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.35) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.28) 1.5px,transparent 1.7px);background-size:9px 9px,11px 11px,14px 14px;background-position:0 0,4px 5px,2px 7px}
 .swatch[aria-pressed=true]{outline:3px solid #39312c;outline-offset:2px}
 .tag-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -290,8 +327,8 @@ body.dark .trash-preview{color:#f0ebe1}
       <div class="section-card">
         <h3>Física ao arrastar</h3>
         <label class="field" style="margin:6px 0 0">
-          Inércia horizontal: <span id="horizInertiaVal">0.25</span>
-          <input id="horizInertiaInput" type="range" min="0" max="1" step="0.05" value="0.25" style="margin-top:8px;padding:0;accent-color:#315ac2">
+          Inércia horizontal: <span id="horizInertiaVal">0.50</span>
+          <input id="horizInertiaInput" type="range" min="0" max="1" step="0.05" value="0.50" style="margin-top:8px;padding:0;accent-color:#315ac2">
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
@@ -420,7 +457,6 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="field">
       <span id="colorFieldLabel">Cor do post-it</span>
       <div id="colors" class="colors"></div>
-      <input id="customColorInput" type="color" hidden>
     </div>
     <div id="paperOptionsField" hidden>
       <div class="choice-box" style="margin:10px 0">
@@ -523,13 +559,13 @@ body.dark .trash-preview{color:#f0ebe1}
   function getHorizInertia() {
     try {
       const v = parseFloat(localStorage.getItem(HORIZ_INERTIA_KEY));
-      return Number.isFinite(v) ? clamp(v, 0, 1) : 0.25;
+      return Number.isFinite(v) ? clamp(v, 0, 1) : 0.50;
     } catch (e) {
-      return 0.25;
+      return 0.50;
     }
   }
   function setHorizInertia(v) {
-    try { localStorage.setItem(HORIZ_INERTIA_KEY, String(clamp(num(v, 0.25), 0, 1))); } catch (e) {}
+    try { localStorage.setItem(HORIZ_INERTIA_KEY, String(clamp(num(v, 0.50), 0, 1))); } catch (e) {}
   }
 
   function getCloudUrl() {
@@ -628,9 +664,7 @@ body.dark .trash-preview{color:#f0ebe1}
   function starter() {
     return {
       boards: [
-        { id: uid(), name: 'Trabalho', bg: 'corkboard' },
-        { id: uid(), name: 'Estudos', bg: boardBgColors[0] },
-        { id: uid(), name: 'Pessoal', bg: boardBgColors[0] }
+        { id: uid(), name: 'Meu mural', bg: boardBgColors[0] }
       ],
       notes: [],
       trash: [],
@@ -1415,25 +1449,25 @@ body.dark .trash-preview{color:#f0ebe1}
       b.onclick = () => { chosen = c; drawColors(); };
       box.append(b);
     });
-    const customBtn = node('button', 'swatch custom-swatch', '+');
-    customBtn.type = 'button';
-    customBtn.title = 'Outras cores';
-    customBtn.setAttribute('aria-label', 'Escolher outra cor');
+    const customLabel = node('label', 'swatch custom-swatch', '+');
+    customLabel.title = 'Outras cores';
+    customLabel.setAttribute('aria-label', 'Escolher outra cor');
     const isCustom = !palette.includes(chosen) && isHexColor(chosen);
-    customBtn.setAttribute('aria-pressed', String(isCustom));
-    if (isCustom) customBtn.style.background = chosen;
-    customBtn.onclick = () => {
-      const picker = $('customColorInput');
-      picker.value = isHexColor(chosen) ? chosen : '#ffe066';
-      picker.click();
-    };
-    box.append(customBtn);
-  }
+    customLabel.setAttribute('aria-pressed', String(isCustom));
+    if (isCustom) customLabel.style.background = chosen;
 
-  $('customColorInput').addEventListener('input', e => {
-    chosen = e.target.value;
-    drawColors();
-  });
+    const picker = document.createElement('input');
+    picker.type = 'color';
+    picker.value = isHexColor(chosen) ? chosen : '#ffe066';
+    picker.addEventListener('input', e => {
+      chosen = e.target.value;
+      customLabel.style.background = chosen;
+      box.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
+      customLabel.setAttribute('aria-pressed', 'true');
+    });
+    customLabel.append(picker);
+    box.append(customLabel);
+  }
 
   function drawPinColors() {
     const box = $('pinColors');
@@ -1705,7 +1739,7 @@ body.dark .trash-preview{color:#f0ebe1}
     } else {
       data.notes = data.notes.filter(n => n.boardId !== targetId);
     }
-    if (!data.boards.length) data.boards.push({ id: uid(), name: 'Principal', bg: boardBgColors[0] });
+    if (!data.boards.length) data.boards.push({ id: uid(), name: 'Meu mural', bg: boardBgColors[0] });
     boardId = (action === 'move' && destBoardId) ? destBoardId : data.boards[0].id;
     selected = null;
     persist();
