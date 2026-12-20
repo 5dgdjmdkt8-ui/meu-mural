@@ -328,7 +328,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.210000</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.211500</p>
     </div>
   </div>
 </div>
@@ -797,18 +797,29 @@ body.dark .trash-preview{color:#f0ebe1}
     if (!Array.isArray(data.trash)) data.trash = [];
   }
 
+  function hasMeaningfulNoteContent(item) {
+    if (!item) return false;
+    const text = String(item.text || '').replace(/\[[ xX]\]/g, '').trim();
+    const hasTags = Array.isArray(item.tags) && item.tags.length > 0;
+    return Boolean(text || hasTags);
+  }
+
   function moveNoteToTrash(noteId) {
     ensureTrashArray();
     const idx = data.notes.findIndex(item => item.id === noteId);
     if (idx === -1) return false;
     const [removed] = data.notes.splice(idx, 1);
-    removed.deletedAt = Date.now();
-    data.trash.unshift(removed);
-    if (data.trash.length > 500) data.trash.length = 500;
     if (selected === noteId) selected = null;
+    if (hasMeaningfulNoteContent(removed)) {
+      removed.deletedAt = Date.now();
+      data.trash.unshift(removed);
+      if (data.trash.length > 500) data.trash.length = 500;
+      setStatus('Post-it movido para a lixeira');
+    } else {
+      setStatus('Post-it vazio descartado');
+    }
     persist();
     draw();
-    setStatus('Post-it movido para a lixeira');
     return true;
   }
 
