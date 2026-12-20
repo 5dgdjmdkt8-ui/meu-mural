@@ -51,8 +51,8 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
 .search-bar{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,400px);display:none;align-items:center;gap:6px;padding:6px 10px;background:#fffaf1;border:1px solid #d6cdbf;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:29}
 .search-bar.show{display:flex}
 body.ui-hidden .search-bar{display:none}
-.search-bar input{flex:1;border:1px solid #c9c0b4;border-radius:8px;padding:7px 10px;background:white;color:#302c29;font-size:15px}
-.search-bar button{padding:6px 10px;font-size:13px}
+.search-bar input{flex:1;min-width:0;border:1px solid #c9c0b4;border-radius:8px;padding:7px 10px;background:white;color:#302c29;font-size:16px}
+.search-bar button{flex:0 0 auto;padding:6px 10px;font-size:13px;white-space:nowrap}
 
 #viewport{position:fixed;inset:0;padding-top:calc(60px + env(safe-area-inset-top));overflow:hidden;touch-action:none;background-color:#eee8dc;background-image:radial-gradient(#d1c8bb 1px,transparent 1px);background-size:22px 22px;transition:padding-top .22s ease}
 body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
@@ -98,15 +98,19 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .resize.corner{right:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:nwse-resize;z-index:3}
 .note .resize::before{content:"";position:absolute;inset:-8px}
 
-/* Pré-visualização ao vivo na tela de edição */
-.preview-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;margin:6px 0 12px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:175px}
+/* Pré-visualização ao vivo editável diretamente */
+.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;margin:6px 0 12px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:220px}
 body.dark .preview-wrap{background:#1b1a17;border-color:#4a453e}
-.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:default;width:210px;height:170px;flex:0 0 auto;touch-action:auto;-webkit-user-select:text;user-select:text;pointer-events:auto}
-.note.note-preview:active{cursor:default}
+.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:text;width:240px;height:195px;flex:0 0 auto;touch-action:auto;-webkit-user-select:text;user-select:text;pointer-events:auto}
+.note.note-preview:active{cursor:text}
 .note.note-preview .content{position:relative;padding:2px;pointer-events:auto;overflow:auto}
-.preview-editor-box{width:100%}
-.preview-editor-box textarea{height:92px;font-size:15px;line-height:1.35}
-.preview-placeholder{opacity:.48;font-style:italic}
+.preview-editor{width:100%;height:100%;min-height:48px;border:none;outline:none;background:transparent;color:#221f1c;resize:none;padding:0;margin:0;font-size:18px;line-height:1.25;overflow:auto;-webkit-user-select:text;user-select:text}
+.preview-editor::placeholder{color:rgba(34,31,28,.45);font-style:italic}
+.preview-checklist-editor{display:flex;flex-direction:column;gap:0.22em;width:100%}
+.preview-check-row{display:flex;align-items:center;gap:0.4em;width:100%}
+.preview-check-row input[type="checkbox"]{width:0.95em;height:0.95em;min-width:13px;min-height:13px;margin:0;flex:0 0 auto;cursor:pointer;accent-color:#315ac2}
+.preview-check-input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:#221f1c;padding:0;margin:0;font:inherit;line-height:1.2}
+.preview-check-row.checked .preview-check-input{text-decoration:line-through;opacity:.6}
 
 /* Controle retrátil de zoom e enquadramento */
 .tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;align-items:center;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform}
@@ -324,7 +328,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.201500</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.210000</p>
     </div>
   </div>
 </div>
@@ -370,7 +374,7 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="field">
       <div class="field-head">
         <span>Pré-visualização ao vivo</span>
-        <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha do cursor" aria-label="Ativar ou desativar checklist na linha atual">
+        <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha atual" aria-label="Ativar ou desativar checklist na linha atual">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
             <path d="M5 7.5l1.5 1.5L9 6"></path>
@@ -385,14 +389,10 @@ body.dark .trash-preview{color:#f0ebe1}
         <div id="editPreviewCard" class="note note-preview">
           <div id="editPreviewPin" class="pin" hidden></div>
           <div id="editPreviewContent" class="content align-center valign-center">
-            <div id="editPreviewText" class="text"></div>
+            <div id="editPreviewEditorHost" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div>
           </div>
           <div id="editPreviewTags" class="note-tags" hidden></div>
         </div>
-      </div>
-      <div class="preview-editor-box">
-        <label for="text" style="margin:0">Anotação</label>
-        <textarea id="text" placeholder="Escreva aqui..." aria-label="Anotação"></textarea>
       </div>
     </div>
     <div class="field">
@@ -509,6 +509,7 @@ body.dark .trash-preview{color:#f0ebe1}
   let deletingBoardId = null;
   let view = { x: 0, y: 0, s: 1 };
   let active = null;
+  let draftNote = null;
   let selected = null;
   let chosenType = 'postit';
   let chosenRuled = false;
@@ -519,13 +520,14 @@ body.dark .trash-preview{color:#f0ebe1}
   let chosenValign = 'center';
   let chosenFont = 'system';
   let chosenTags = [];
+  let previewTextValue = '';
+  let previewActiveLine = 0;
   let searchQuery = '';
   let gesture = null;
   let pointers = new Map();
   let bgTap = null;
   let syncTimer = null;
   let lastUpdatedAt = 0;
-  let previewDraft = { text: '' };
 
   const uid = () => (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
     ? crypto.randomUUID()
@@ -862,14 +864,13 @@ body.dark .trash-preview{color:#f0ebe1}
     sel.value = boardId;
   }
 
-  function updateEditPreview() {
+  function renderEditPreview(focusLineIdx = null) {
     const card = $('editPreviewCard');
     const pin = $('editPreviewPin');
     const content = $('editPreviewContent');
-    const ta = $('text');
+    const host = $('editPreviewEditorHost');
     const tagsEl = $('editPreviewTags');
-    const previewText = $('editPreviewText');
-    if (!card || !content || !ta || !previewText) return;
+    if (!card || !content || !host) return;
 
     const isPaper = chosenType === 'paper';
     card.classList.toggle('paper', isPaper);
@@ -883,39 +884,132 @@ body.dark .trash-preview{color:#f0ebe1}
 
     const fontStack = getFontStack(chosenFont);
     content.className = `content align-${chosenAlign} valign-${chosenValign}`;
-    previewText.className = 'text';
-    previewText.style.fontFamily = fontStack;
-    previewText.style.color = '#221f1c';
-    ta.style.fontFamily = fontStack;
+    content.style.fontFamily = fontStack;
+    content.style.color = '#221f1c';
 
-    previewDraft.text = ta.value || '';
-    if (!previewDraft.text.trim()) {
-      previewText.classList.remove('has-checklist');
-      previewText.replaceChildren(node('span', 'preview-placeholder', 'Pré-visualização do item...'));
+    const lines = String(previewTextValue || '').split('\n');
+    const hasChecklist = lines.some(line => /^\[[ xX]\]\s?/.test(line));
+    host.replaceChildren();
+
+    if (!hasChecklist) {
+      const ta = document.createElement('textarea');
+      ta.id = 'text';
+      ta.className = 'preview-editor';
+      ta.placeholder = 'Escreva aqui...';
+      ta.setAttribute('aria-label', 'Anotação');
+      ta.style.fontFamily = fontStack;
+      ta.style.textAlign = chosenAlign;
+      ta.value = previewTextValue;
+      ta.addEventListener('input', () => {
+        previewTextValue = ta.value;
+        const caret = ta.selectionStart || 0;
+        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
+        if (tagsEl) updatePreviewTags(tagsEl);
+      });
+      ta.addEventListener('click', () => {
+        const caret = ta.selectionStart || 0;
+        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
+      });
+      ta.addEventListener('keyup', () => {
+        const caret = ta.selectionStart || 0;
+        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
+      });
+      host.append(ta);
+      if (focusLineIdx !== null) {
+        requestAnimationFrame(() => ta.focus());
+      }
     } else {
-      renderNoteText(previewText, previewDraft, {
-        onToggle: (idx, checked) => {
-          const lines = String(ta.value || '').split('\n');
-          const cm = lines[idx] && lines[idx].match(/^\[([ xX])\](\s?)(.*)$/);
-          if (cm) {
-            lines[idx] = (checked ? '[x]' : '[ ]') + (cm[2] || ' ') + cm[3];
-            ta.value = lines.join('\n');
-            updateEditPreview();
-          }
+      const listEl = document.createElement('div');
+      listEl.className = 'preview-checklist-editor';
+      listEl.style.fontFamily = fontStack;
+
+      const inputs = [];
+      lines.forEach((line, idx) => {
+        const m = line.match(/^\[([ xX])\]\s?(.*)$/);
+        if (m) {
+          const checked = m[1].toLowerCase() === 'x';
+          const row = node('div', checked ? 'preview-check-row checked' : 'preview-check-row');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.addEventListener('change', () => {
+            const cur = previewTextValue.split('\n');
+            cur[idx] = (cb.checked ? '[x]' : '[ ]') + ' ' + (inp.value || '');
+            previewTextValue = cur.join('\n');
+            renderEditPreview(null);
+          });
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'preview-check-input';
+          inp.value = m[2] || '';
+          inp.placeholder = 'Item...';
+          inp.style.textAlign = chosenAlign;
+          inp.addEventListener('focus', () => { previewActiveLine = idx; });
+          inp.addEventListener('input', () => {
+            const cur = previewTextValue.split('\n');
+            const cm = cur[idx] && cur[idx].match(/^\[([ xX])\]\s?/);
+            const prefix = cm ? cm[0] : '[ ] ';
+            cur[idx] = prefix + inp.value;
+            previewTextValue = cur.join('\n');
+          });
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const cur = previewTextValue.split('\n');
+              cur.splice(idx + 1, 0, '[ ] ');
+              previewTextValue = cur.join('\n');
+              previewActiveLine = idx + 1;
+              renderEditPreview(idx + 1);
+            }
+          });
+          row.append(cb, inp);
+          listEl.append(row);
+          inputs.push({ idx, inp });
+        } else {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'preview-check-input';
+          inp.value = line;
+          inp.placeholder = 'Linha...';
+          inp.style.textAlign = chosenAlign;
+          inp.addEventListener('focus', () => { previewActiveLine = idx; });
+          inp.addEventListener('input', () => {
+            const cur = previewTextValue.split('\n');
+            cur[idx] = inp.value;
+            previewTextValue = cur.join('\n');
+          });
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const cur = previewTextValue.split('\n');
+              cur.splice(idx + 1, 0, '');
+              previewTextValue = cur.join('\n');
+              previewActiveLine = idx + 1;
+              renderEditPreview(idx + 1);
+            }
+          });
+          listEl.append(inp);
+          inputs.push({ idx, inp });
         }
       });
+
+      host.append(listEl);
+      if (focusLineIdx !== null) {
+        const target = inputs.find(x => x.idx === focusLineIdx) || inputs[0];
+        if (target) requestAnimationFrame(() => target.inp.focus());
+      }
     }
 
-    fitText(content, previewText, previewDraft);
+    if (tagsEl) updatePreviewTags(tagsEl);
+  }
 
-    if (tagsEl) {
-      tagsEl.replaceChildren();
-      if (chosenTags.length) {
-        tagsEl.hidden = false;
-        chosenTags.forEach(t => tagsEl.append(node('span', 'tag-chip', '#' + t)));
-      } else {
-        tagsEl.hidden = true;
-      }
+  function updatePreviewTags(tagsEl) {
+    tagsEl.replaceChildren();
+    if (chosenTags.length) {
+      tagsEl.hidden = false;
+      chosenTags.forEach(t => tagsEl.append(node('span', 'tag-chip', '#' + t)));
+    } else {
+      tagsEl.hidden = true;
     }
   }
 
@@ -933,7 +1027,7 @@ body.dark .trash-preview{color:#f0ebe1}
       btn.onclick = () => {
         chosenFont = f.id;
         drawFontButtons();
-        updateEditPreview();
+        renderEditPreview(null);
       };
       group.append(btn);
     });
@@ -965,7 +1059,7 @@ body.dark .trash-preview{color:#f0ebe1}
     return e;
   }
 
-  function renderNoteText(container, noteData, opts = {}) {
+  function renderNoteText(container, noteData) {
     container.replaceChildren();
     const raw = String(noteData.text || '');
     const lines = raw.split('\n');
@@ -988,10 +1082,6 @@ body.dark .trash-preview{color:#f0ebe1}
         cb.addEventListener('dblclick', e => e.stopPropagation());
         cb.addEventListener('change', e => {
           e.stopPropagation();
-          if (typeof opts.onToggle === 'function') {
-            opts.onToggle(idx, cb.checked);
-            return;
-          }
           const currentLines = String(noteData.text || '').split('\n');
           const cm = currentLines[idx] && currentLines[idx].match(/^\[([ xX])\](\s?)(.*)$/);
           if (cm) {
@@ -1401,28 +1491,17 @@ body.dark .trash-preview{color:#f0ebe1}
   }
 
   function toggleChecklistOnCurrentLine() {
-    const ta = $('text');
-    if (!ta) return;
-    const val = ta.value;
-    const selStart = Number.isInteger(ta.selectionStart) ? ta.selectionStart : val.length;
-    const selEnd = Number.isInteger(ta.selectionEnd) ? ta.selectionEnd : val.length;
-    const lineStart = val.lastIndexOf('\n', selStart - 1) + 1;
-    let lineEnd = val.indexOf('\n', selStart);
-    if (lineEnd === -1) lineEnd = val.length;
-    const line = val.slice(lineStart, lineEnd);
+    const lines = String(previewTextValue || '').split('\n');
+    const idx = clamp(previewActiveLine, 0, Math.max(0, lines.length - 1));
+    const line = lines[idx] || '';
     const match = line.match(/^\[([ xX])\]\s?/);
-    let newLine, delta;
     if (match) {
-      newLine = line.slice(match[0].length);
-      delta = -match[0].length;
+      lines[idx] = line.slice(match[0].length);
     } else {
-      newLine = '[ ] ' + line;
-      delta = 4;
+      lines[idx] = '[ ] ' + line;
     }
-    ta.value = val.slice(0, lineStart) + newLine + val.slice(lineEnd);
-    ta.focus();
-    ta.setSelectionRange(Math.max(lineStart, selStart + delta), Math.max(lineStart, selEnd + delta));
-    updateEditPreview();
+    previewTextValue = lines.join('\n');
+    renderEditPreview(idx);
   }
 
   $('toggleChecklistBtn').onclick = e => {
@@ -1430,10 +1509,9 @@ body.dark .trash-preview{color:#f0ebe1}
     toggleChecklistOnCurrentLine();
   };
 
-  $('text').addEventListener('input', updateEditPreview);
   $('paperRuledInput').addEventListener('change', e => {
     chosenRuled = Boolean(e.target.checked);
-    updateEditPreview();
+    renderEditPreview(null);
   });
 
   function updatePosButtons() {
@@ -1445,10 +1523,10 @@ body.dark .trash-preview{color:#f0ebe1}
     });
   }
   document.querySelectorAll('#alignGroup .pos-btn').forEach(b => {
-    b.onclick = () => { chosenAlign = b.dataset.align; updatePosButtons(); updateEditPreview(); };
+    b.onclick = () => { chosenAlign = b.dataset.align; updatePosButtons(); renderEditPreview(null); };
   });
   document.querySelectorAll('#valignGroup .pos-btn').forEach(b => {
-    b.onclick = () => { chosenValign = b.dataset.valign; updatePosButtons(); updateEditPreview(); };
+    b.onclick = () => { chosenValign = b.dataset.valign; updatePosButtons(); renderEditPreview(null); };
   });
 
   function drawNoteTagPicker() {
@@ -1469,7 +1547,7 @@ body.dark .trash-preview{color:#f0ebe1}
         if (chosenTags.includes(tag)) chosenTags = chosenTags.filter(t => t !== tag);
         else chosenTags.push(tag);
         drawNoteTagPicker();
-        updateEditPreview();
+        renderEditPreview(null);
       };
       box.append(btn);
     });
@@ -1477,10 +1555,14 @@ body.dark .trash-preview{color:#f0ebe1}
 
   function openEdit(id) {
     setUiHidden(false);
+    draftNote = null;
     active = id;
     const n = data.notes.find(item => item.id === id);
     if (!n) return;
-    $('text').value = n.text || '';
+    $('dialogTitle').textContent = 'Editar item';
+    $('delete').hidden = false;
+    previewTextValue = n.text || '';
+    previewActiveLine = 0;
     chosenType = n.type === 'paper' ? 'paper' : 'postit';
     chosenRuled = Boolean(n.ruled);
     chosenPinColor = pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0];
@@ -1497,11 +1579,53 @@ body.dark .trash-preview{color:#f0ebe1}
     drawPinColors();
     drawNoteTagPicker();
     $('modal').classList.add('show');
-    requestAnimationFrame(() => {
-      updateEditPreview();
-      const t = $('text');
-      if (t) t.focus();
-    });
+    renderEditPreview(0);
+  }
+
+  function openNewItemModal() {
+    setUiHidden(false);
+    active = null;
+    const rect = viewport.getBoundingClientRect();
+    draftNote = {
+      id: uid(),
+      boardId,
+      type: 'postit',
+      ruled: false,
+      pinColor: pinColors[0],
+      title: '',
+      text: '',
+      tags: [],
+      color: colors[data.notes.length % colors.length],
+      align: 'center',
+      valign: 'center',
+      font: 'system',
+      x: Math.round((rect.width / 2 - view.x) / view.s - 100),
+      y: Math.round((rect.height / 2 - view.y) / view.s - 90),
+      w: 200,
+      h: 180,
+      angle: Math.round(Math.random() * 10 - 5),
+      z: data.notes.length + 1
+    };
+    $('dialogTitle').textContent = 'Novo item';
+    $('delete').hidden = true;
+    previewTextValue = '';
+    previewActiveLine = 0;
+    chosenType = draftNote.type;
+    chosenRuled = false;
+    chosenPinColor = draftNote.pinColor;
+    chosen = draftNote.color;
+    chosenAlign = draftNote.align;
+    chosenValign = draftNote.valign;
+    chosenFont = draftNote.font;
+    chosenTags = [];
+    updateNoteTypeUI();
+    updatePosButtons();
+    drawFontButtons();
+    drawColors();
+    drawPinColors();
+    drawNoteTagPicker();
+    $('modal').classList.add('show');
+    renderEditPreview(0);
   }
 
   function updateNoteTypeUI() {
@@ -1512,7 +1636,6 @@ body.dark .trash-preview{color:#f0ebe1}
     $('colorFieldLabel').textContent = isPaper ? 'Cor do papel' : 'Cor do post-it';
     $('paperOptionsField').hidden = !isPaper;
     $('paperRuledInput').checked = chosenRuled;
-    updateEditPreview();
   }
 
   document.querySelectorAll('#noteTypeTabs .tab-btn').forEach(btn => {
@@ -1525,7 +1648,7 @@ body.dark .trash-preview{color:#f0ebe1}
       updateNoteTypeUI();
       drawColors();
       drawPinColors();
-      updateEditPreview();
+      renderEditPreview(null);
     };
   });
 
@@ -1540,7 +1663,7 @@ body.dark .trash-preview{color:#f0ebe1}
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor ' + c);
       b.setAttribute('aria-pressed', String(chosen === c));
-      b.onclick = () => { chosen = c; drawColors(); updateEditPreview(); };
+      b.onclick = () => { chosen = c; drawColors(); renderEditPreview(null); };
       box.append(b);
     });
     const customLabel = node('label', 'swatch custom-swatch', '+');
@@ -1558,7 +1681,7 @@ body.dark .trash-preview{color:#f0ebe1}
       customLabel.style.background = chosen;
       box.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
       customLabel.setAttribute('aria-pressed', 'true');
-      updateEditPreview();
+      renderEditPreview(null);
     });
     customLabel.append(picker);
     box.append(customLabel);
@@ -1574,7 +1697,7 @@ body.dark .trash-preview{color:#f0ebe1}
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor do pin ' + c);
       b.setAttribute('aria-pressed', String(chosenPinColor === c));
-      b.onclick = () => { chosenPinColor = c; drawPinColors(); updateEditPreview(); };
+      b.onclick = () => { chosenPinColor = c; drawPinColors(); renderEditPreview(null); };
       box.append(b);
     });
   }
@@ -1746,11 +1869,32 @@ body.dark .trash-preview{color:#f0ebe1}
   $('settingsClose').onclick = closeSettingsModal;
 
   /* Busca com lupa */
+  function syncSafariFraming() {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    if (window.visualViewport) {
+      const vv = window.visualViewport;
+      const offsetTop = Math.max(0, vv.offsetTop || 0);
+      const topHeader = $('topHeader');
+      const searchBar = $('searchBar');
+      const statusEl = $('status');
+      if (topHeader) topHeader.style.top = offsetTop + 'px';
+      if (searchBar) searchBar.style.top = `calc(${64 + offsetTop}px + env(safe-area-inset-top))`;
+      if (statusEl) statusEl.style.top = `calc(${68 + offsetTop}px + env(safe-area-inset-top))`;
+    }
+  }
+
   $('searchToggleBtn').onclick = () => {
     const bar = $('searchBar');
     const isOpen = bar.classList.toggle('show');
-    if (isOpen) $('searchInput').focus();
-    else {
+    syncSafariFraming();
+    if (isOpen) {
+      requestAnimationFrame(() => {
+        $('searchInput').focus({ preventScroll: true });
+        syncSafariFraming();
+      });
+    } else {
       searchQuery = '';
       $('searchInput').value = '';
       draw();
@@ -1764,6 +1908,7 @@ body.dark .trash-preview{color:#f0ebe1}
     searchQuery = '';
     $('searchInput').value = '';
     $('searchBar').classList.remove('show');
+    syncSafariFraming();
     draw();
   };
 
@@ -1917,18 +2062,36 @@ body.dark .trash-preview{color:#f0ebe1}
     finishDeleteBoard(idToDelete, action, destBoardId);
   };
 
-  function close() { $('modal').classList.remove('show'); active = null; setUiHidden(false); }
+  function close() { $('modal').classList.remove('show'); active = null; draftNote = null; setUiHidden(false); }
   $('cancel').onclick = e => { e.preventDefault(); close(); };
 
   $('save').onclick = e => {
     e.preventDefault();
+    if (draftNote) {
+      draftNote.type = chosenType;
+      draftNote.ruled = Boolean($('paperRuledInput').checked);
+      draftNote.pinColor = chosenPinColor;
+      draftNote.text = previewTextValue;
+      draftNote.color = chosen;
+      draftNote.align = chosenAlign;
+      draftNote.valign = chosenValign;
+      draftNote.font = chosenFont;
+      draftNote.tags = [...chosenTags];
+      draftNote.z = Math.max(0, ...data.notes.map(v => num(v.z, 0))) + 1;
+      data.notes.push(draftNote);
+      selected = draftNote.id;
+      persist();
+      draw();
+      close();
+      return;
+    }
     if (!active) { close(); return; }
     const n = data.notes.find(item => item.id === active);
     if (!n) { close(); return; }
     n.type = chosenType;
     n.ruled = Boolean($('paperRuledInput').checked);
     n.pinColor = chosenPinColor;
-    n.text = $('text').value;
+    n.text = previewTextValue;
     n.color = chosen;
     n.align = chosenAlign;
     n.valign = chosenValign;
@@ -1946,35 +2109,7 @@ body.dark .trash-preview{color:#f0ebe1}
     close();
   };
 
-  $('newNote').onclick = () => {
-    setUiHidden(false);
-    const rect = viewport.getBoundingClientRect();
-    const n = {
-      id: uid(),
-      boardId,
-      type: 'postit',
-      ruled: false,
-      pinColor: pinColors[0],
-      title: '',
-      text: '',
-      tags: [],
-      color: colors[data.notes.length % colors.length],
-      align: 'center',
-      valign: 'center',
-      font: 'system',
-      x: Math.round((rect.width / 2 - view.x) / view.s - 100),
-      y: Math.round((rect.height / 2 - view.y) / view.s - 90),
-      w: 200,
-      h: 180,
-      angle: Math.round(Math.random() * 10 - 5),
-      z: data.notes.length + 1
-    };
-    selected = n.id;
-    data.notes.push(n);
-    persist();
-    draw();
-    openEdit(n.id);
-  };
+  $('newNote').onclick = openNewItemModal;
 
   $('boards').onchange = e => { boardId = e.target.value; selected = null; draw(); center(); };
   $('openNewBoardBtn').onclick = openNewBoardModal;
@@ -2182,12 +2317,13 @@ body.dark .trash-preview{color:#f0ebe1}
   window.addEventListener('orientationchange', preserveBoardFramingAfterResize);
 
   const resetScroll = () => {
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    syncSafariFraming();
   };
   document.addEventListener('focusout', () => setTimeout(resetScroll, 50), true);
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', resetScroll);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', resetScroll);
+    window.visualViewport.addEventListener('scroll', resetScroll);
+  }
 
   selectBoards();
   draw();
