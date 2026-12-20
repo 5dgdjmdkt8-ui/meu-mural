@@ -99,24 +99,14 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .resize::before{content:"";position:absolute;inset:-8px}
 
 /* Pré-visualização ao vivo na tela de edição */
-.preview-wrap{display:flex;justify-content:center;align-items:center;padding:14px 10px;margin:6px 0 12px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:175px}
+.preview-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;margin:6px 0 12px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:175px}
 body.dark .preview-wrap{background:#1b1a17;border-color:#4a453e}
-.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:text;width:210px;height:170px;flex:0 0 auto;touch-action:auto;-webkit-user-select:text;user-select:text;pointer-events:auto}
-.note.note-preview:active{cursor:text}
-.note.note-preview .content{position:relative;padding:2px;pointer-events:auto}
-.note.note-preview textarea.live-editor{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:4px 6px;border:none;border-radius:0;background:transparent;color:inherit;resize:none;outline:none;font-size:18px;line-height:1.15;box-shadow:none;overflow:auto}
-.note.note-preview textarea.live-editor:focus-visible{outline:none}
-.note.note-preview textarea.live-editor.align-left{text-align:left}
-.note.note-preview textarea.live-editor.align-center{text-align:center}
-.note.note-preview textarea.live-editor.align-right{text-align:right}
-.note.note-preview .live-preview-text{width:100%;height:100%;display:flex;pointer-events:none}
-.note.note-preview .live-preview-text.valign-top{align-items:flex-start}
-.note.note-preview .live-preview-text.valign-center{align-items:center}
-.note.note-preview .live-preview-text.valign-bottom{align-items:flex-end}
-.note.note-preview .live-preview-text.align-left{justify-content:flex-start;text-align:left}
-.note.note-preview .live-preview-text.align-center{justify-content:center;text-align:center}
-.note.note-preview .live-preview-text.align-right{justify-content:flex-end;text-align:right}
-.note.note-preview .preview-placeholder{opacity:.42;font-style:italic}
+.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:default;width:210px;height:170px;flex:0 0 auto;touch-action:auto;-webkit-user-select:text;user-select:text;pointer-events:auto}
+.note.note-preview:active{cursor:default}
+.note.note-preview .content{position:relative;padding:2px;pointer-events:auto;overflow:auto}
+.preview-editor-box{width:100%}
+.preview-editor-box textarea{height:92px;font-size:15px;line-height:1.35}
+.preview-placeholder{opacity:.48;font-style:italic}
 
 /* Controle retrátil de zoom e enquadramento */
 .tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;align-items:center;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform}
@@ -334,7 +324,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.195500</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.201500</p>
     </div>
   </div>
 </div>
@@ -379,7 +369,7 @@ body.dark .trash-preview{color:#f0ebe1}
     </div>
     <div class="field">
       <div class="field-head">
-        <label for="text" style="margin:0">Anotação (pré-visualização ao vivo)</label>
+        <span>Pré-visualização ao vivo</span>
         <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha do cursor" aria-label="Ativar ou desativar checklist na linha atual">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
@@ -395,11 +385,14 @@ body.dark .trash-preview{color:#f0ebe1}
         <div id="editPreviewCard" class="note note-preview">
           <div id="editPreviewPin" class="pin" hidden></div>
           <div id="editPreviewContent" class="content align-center valign-center">
-            <div id="editPreviewText" class="text live-preview-text align-center valign-center"></div>
-            <textarea id="text" class="live-editor align-center" placeholder="Escreva aqui..." aria-label="Anotação"></textarea>
+            <div id="editPreviewText" class="text"></div>
           </div>
           <div id="editPreviewTags" class="note-tags" hidden></div>
         </div>
+      </div>
+      <div class="preview-editor-box">
+        <label for="text" style="margin:0">Anotação</label>
+        <textarea id="text" placeholder="Escreva aqui..." aria-label="Anotação"></textarea>
       </div>
     </div>
     <div class="field">
@@ -532,6 +525,7 @@ body.dark .trash-preview{color:#f0ebe1}
   let bgTap = null;
   let syncTimer = null;
   let lastUpdatedAt = 0;
+  let previewDraft = { text: '' };
 
   const uid = () => (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
     ? crypto.randomUUID()
@@ -875,7 +869,7 @@ body.dark .trash-preview{color:#f0ebe1}
     const ta = $('text');
     const tagsEl = $('editPreviewTags');
     const previewText = $('editPreviewText');
-    if (!card || !content || !ta) return;
+    if (!card || !content || !ta || !previewText) return;
 
     const isPaper = chosenType === 'paper';
     card.classList.toggle('paper', isPaper);
@@ -889,33 +883,30 @@ body.dark .trash-preview{color:#f0ebe1}
 
     const fontStack = getFontStack(chosenFont);
     content.className = `content align-${chosenAlign} valign-${chosenValign}`;
-    ta.className = `live-editor align-${chosenAlign}`;
+    previewText.className = 'text';
+    previewText.style.fontFamily = fontStack;
+    previewText.style.color = '#221f1c';
     ta.style.fontFamily = fontStack;
-    ta.style.color = '#221f1c';
 
-    const textVal = ta.value || '';
-    if (previewText) {
-      previewText.className = `text live-preview-text align-${chosenAlign} valign-${chosenValign}`;
-      previewText.style.fontFamily = fontStack;
-      previewText.style.opacity = '0';
-      previewText.textContent = textVal;
-    }
-
-    const h = content.clientHeight || 140;
-    const lines = textVal ? textVal.split('\n').length : 1;
-    const approxTextH = Math.min(h, lines * 22);
-    if (chosenValign === 'top') {
-      ta.style.paddingTop = '4px';
-      ta.style.paddingBottom = '4px';
-    } else if (chosenValign === 'bottom') {
-      const padTop = Math.max(4, h - approxTextH - 8);
-      ta.style.paddingTop = padTop + 'px';
-      ta.style.paddingBottom = '4px';
+    previewDraft.text = ta.value || '';
+    if (!previewDraft.text.trim()) {
+      previewText.classList.remove('has-checklist');
+      previewText.replaceChildren(node('span', 'preview-placeholder', 'Pré-visualização do item...'));
     } else {
-      const padTop = Math.max(4, (h - approxTextH) / 2 - 2);
-      ta.style.paddingTop = padTop + 'px';
-      ta.style.paddingBottom = '4px';
+      renderNoteText(previewText, previewDraft, {
+        onToggle: (idx, checked) => {
+          const lines = String(ta.value || '').split('\n');
+          const cm = lines[idx] && lines[idx].match(/^\[([ xX])\](\s?)(.*)$/);
+          if (cm) {
+            lines[idx] = (checked ? '[x]' : '[ ]') + (cm[2] || ' ') + cm[3];
+            ta.value = lines.join('\n');
+            updateEditPreview();
+          }
+        }
+      });
     }
+
+    fitText(content, previewText, previewDraft);
 
     if (tagsEl) {
       tagsEl.replaceChildren();
@@ -974,7 +965,7 @@ body.dark .trash-preview{color:#f0ebe1}
     return e;
   }
 
-  function renderNoteText(container, noteData) {
+  function renderNoteText(container, noteData, opts = {}) {
     container.replaceChildren();
     const raw = String(noteData.text || '');
     const lines = raw.split('\n');
@@ -997,6 +988,10 @@ body.dark .trash-preview{color:#f0ebe1}
         cb.addEventListener('dblclick', e => e.stopPropagation());
         cb.addEventListener('change', e => {
           e.stopPropagation();
+          if (typeof opts.onToggle === 'function') {
+            opts.onToggle(idx, cb.checked);
+            return;
+          }
           const currentLines = String(noteData.text || '').split('\n');
           const cm = currentLines[idx] && currentLines[idx].match(/^\[([ xX])\](\s?)(.*)$/);
           if (cm) {
