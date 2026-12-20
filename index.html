@@ -131,9 +131,16 @@ body.ui-hidden .hint{opacity:0}
 .modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:center;z-index:50;padding:calc(16px + env(safe-area-inset-top)) 14px 14px;overflow-y:auto;font-family:system-ui,-apple-system,sans-serif}
 .modal.show{display:flex}
 .dialog{background:#fffaf1;border-radius:16px;padding:18px;width:min(100%,460px);max-height:90dvh;overflow:auto;box-shadow:0 12px 35px #0003}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dialog-head h2{margin:0;font-size:20px}
+.dialog-close-btn{flex:0 0 auto;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px;line-height:1}
 .dialog h2{margin:0 0 12px;font-size:20px}
 .dialog h3{margin:0 0 8px;font-size:15px}
 .dialog p{margin:8px 0 12px;font-size:14px;line-height:1.4}
+.cloud-url-row{display:flex;align-items:center;gap:8px;margin-top:5px}
+.cloud-url-row input[type="url"]{flex:1;margin-top:0}
+.cloud-sync-check{display:inline-flex;align-items:center;gap:6px;padding:0 4px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+.cloud-sync-check input[type="checkbox"]{width:20px;height:20px;margin:0;cursor:pointer;accent-color:#315ac2}
 .tabs{display:flex;gap:4px;margin-bottom:14px;background:#f3ece0;padding:4px;border-radius:11px;overflow-x:auto}
 .tab-btn{flex:1;padding:8px 6px;font-size:12px;font-weight:600;background:transparent;border:none;border-radius:8px;white-space:nowrap}
 .tab-btn[aria-selected=true]{background:white;box-shadow:0 1px 4px #0001;color:#315ac2}
@@ -241,7 +248,10 @@ body.dark .trash-preview{color:#f0ebe1}
 
 <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle">
   <div class="dialog">
-    <h2 id="settingsDialogTitle">Configurações</h2>
+    <div class="dialog-head">
+      <h2 id="settingsDialogTitle">Configurações</h2>
+      <button type="button" id="settingsClose" class="dialog-close-btn" aria-label="Fechar configurações" title="Fechar">×</button>
+    </div>
     <div class="tabs" role="tablist" aria-label="Seções de configurações">
       <button type="button" class="tab-btn" role="tab" data-tab="itemsTab" aria-selected="true">Itens</button>
       <button type="button" class="tab-btn" role="tab" data-tab="storageTab" aria-selected="false">Armazenamento</button>
@@ -280,13 +290,21 @@ body.dark .trash-preview{color:#f0ebe1}
       <div class="section-card">
         <h3>Sincronização (Google Apps Script)</h3>
         <p id="cloudSummary" class="meta-line"></p>
-        <label class="field">URL do App da Web (/exec)<input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+        <div class="field">
+          <label for="cloudUrlInput">URL do App da Web (/exec)</label>
+          <div class="cloud-url-row">
+            <input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+            <label class="cloud-sync-check" title="Ativar ou pausar sincronização com a nuvem">
+              <input type="checkbox" id="cloudSyncEnabled" aria-label="Sincronizar com a nuvem">
+              <span>Ativa</span>
+            </label>
+          </div>
+        </div>
         <div class="row">
           <button type="button" id="cloudPullNow">Baixar da nuvem</button>
           <button type="button" id="cloudPushNow">Enviar para nuvem</button>
         </div>
         <div class="row" style="margin-top:8px">
-          <button type="button" id="cloudClear" class="danger">Desconectar</button>
           <button type="button" id="cloudSave" class="primary">Salvar URL</button>
         </div>
       </div>
@@ -316,11 +334,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.191600</p>
-    </div>
-
-    <div class="row" style="margin-top:14px">
-      <button type="button" id="settingsClose" class="primary">Fechar</button>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.193000</p>
     </div>
   </div>
 </div>
@@ -474,6 +488,7 @@ body.dark .trash-preview{color:#f0ebe1}
 
   const KEY = 'meu-mural-v1';
   const CLOUD_URL_KEY = 'meu-mural-apps-script-url';
+  const CLOUD_SYNC_ENABLED_KEY = 'meu-mural-cloud-sync-enabled';
   const CLOUD_META_KEY = 'meu-mural-sync-meta';
   const HORIZ_INERTIA_KEY = 'meu-mural-horiz-inertia';
   const THEME_KEY = 'meu-mural-theme';
@@ -570,6 +585,21 @@ body.dark .trash-preview{color:#f0ebe1}
       if (u) localStorage.setItem(CLOUD_URL_KEY, u);
       else localStorage.removeItem(CLOUD_URL_KEY);
     } catch (e) {}
+  }
+  function isCloudSyncEnabled() {
+    try {
+      const v = localStorage.getItem(CLOUD_SYNC_ENABLED_KEY);
+      if (v === null) return Boolean(getCloudUrl());
+      return v === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+  function setCloudSyncEnabled(enabled) {
+    try { localStorage.setItem(CLOUD_SYNC_ENABLED_KEY, enabled ? '1' : '0'); } catch (e) {}
+  }
+  function isCloudActive() {
+    return Boolean(getCloudUrl()) && isCloudSyncEnabled();
   }
   function saveSyncMeta(ts) {
     lastUpdatedAt = num(ts, 0);
@@ -695,7 +725,7 @@ body.dark .trash-preview{color:#f0ebe1}
 
   async function pushToCloud(force = false) {
     const url = getCloudUrl();
-    if (!url) return;
+    if (!url || (!force && !isCloudSyncEnabled())) return;
     setStatus('Enviando para nuvem...');
     try {
       const ts = lastUpdatedAt || Date.now();
@@ -714,7 +744,7 @@ body.dark .trash-preview{color:#f0ebe1}
   }
 
   function scheduleCloudSync() {
-    if (!getCloudUrl()) return;
+    if (!isCloudActive()) return;
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => pushToCloud(false), 700);
   }
@@ -724,7 +754,7 @@ body.dark .trash-preview{color:#f0ebe1}
     saveSyncMeta(ts);
     try {
       localStorage.setItem(KEY, JSON.stringify(data));
-      setStatus(getCloudUrl() ? 'Salvo neste dispositivo · sincronizando...' : 'Salvo neste dispositivo');
+      setStatus(isCloudActive() ? 'Salvo neste dispositivo · sincronizando...' : 'Salvo neste dispositivo');
     } catch (e) {
       setStatus('Armazenamento indisponível: exporte um backup');
     }
@@ -733,7 +763,7 @@ body.dark .trash-preview{color:#f0ebe1}
 
   async function pullFromCloud(applyEvenIfOlder = false) {
     const url = getCloudUrl();
-    if (!url) return false;
+    if (!url || (!applyEvenIfOlder && !isCloudSyncEnabled())) return false;
     setStatus('Verificando nuvem...');
     try {
       const sep = url.includes('?') ? '&' : '?';
@@ -1637,11 +1667,16 @@ body.dark .trash-preview{color:#f0ebe1}
     const count = data.notes.filter(n => n.boardId === boardId).length;
     $('currentBoardInfo').textContent = `Selecionado: "${b ? b.name : 'Mural'}" · ${count} ${count === 1 ? 'item neste mural' : 'itens neste mural'} (${data.boards.length} ${data.boards.length === 1 ? 'mural' : 'murais'} no total).`;
     const url = getCloudUrl();
+    const enabled = isCloudSyncEnabled();
     const lastSync = lastUpdatedAt ? new Date(lastUpdatedAt).toLocaleString('pt-BR') : 'nunca';
-    $('cloudSummary').textContent = url
-      ? `Status: conectado · Última atualização: ${lastSync}`
-      : 'Status: não conectado (dados salvos apenas neste dispositivo)';
+    $('cloudSummary').textContent = !url
+      ? 'Status: sem link configurado (dados salvos apenas neste dispositivo)'
+      : (enabled
+          ? `Status: sincronizando · Última atualização: ${lastSync}`
+          : `Status: sincronização pausada (link salvo) · Última atualização: ${lastSync}`);
     $('cloudUrlInput').value = url;
+    const syncCb = $('cloudSyncEnabled');
+    if (syncCb) syncCb.checked = enabled;
     $('backupSummary').textContent = `Total salvo localmente: ${data.boards.length} ${data.boards.length === 1 ? 'mural' : 'murais'} e ${data.notes.length} ${data.notes.length === 1 ? 'item' : 'itens'}.`;
     const hi = getHorizInertia();
     $('horizInertiaInput').value = String(hi);
@@ -1749,18 +1784,36 @@ body.dark .trash-preview{color:#f0ebe1}
   function closeBoardModal() { $('boardModal').classList.remove('show'); editingBoardId = null; }
   function closeDeleteBoardModal() { $('deleteBoardModal').classList.remove('show'); deletingBoardId = null; }
 
+  $('cloudSyncEnabled').addEventListener('change', e => {
+    const url = $('cloudUrlInput').value.trim();
+    if (url) setCloudUrl(url);
+    const enabled = Boolean(e.target.checked);
+    setCloudSyncEnabled(enabled);
+    if (enabled && getCloudUrl()) {
+      setStatus('Sincronização ativada · verificando nuvem...');
+      pullFromCloud(false).then(pulled => { if (!pulled) pushToCloud(false); });
+    } else {
+      clearTimeout(syncTimer);
+      setStatus('Sincronização pausada · modo local ativo');
+    }
+    refreshSettingsInfo();
+  });
+
   $('cloudSave').onclick = () => {
     const url = $('cloudUrlInput').value.trim();
     setCloudUrl(url);
-    closeSettingsModal();
-    if (url) { pullFromCloud(false).then(pulled => { if (!pulled) pushToCloud(true); }); }
-    else setStatus('Salvo neste dispositivo');
-  };
-  $('cloudClear').onclick = () => {
-    setCloudUrl('');
-    $('cloudUrlInput').value = '';
+    const enabled = Boolean($('cloudSyncEnabled').checked);
+    setCloudSyncEnabled(enabled);
     refreshSettingsInfo();
-    setStatus('Nuvem desconectada · modo local ativo');
+    if (url && enabled) {
+      pullFromCloud(false).then(pulled => { if (!pulled) pushToCloud(true); });
+    } else if (url) {
+      clearTimeout(syncTimer);
+      setStatus('URL salva · sincronização pausada');
+    } else {
+      clearTimeout(syncTimer);
+      setStatus('Salvo neste dispositivo');
+    }
   };
   $('cloudPullNow').onclick = () => {
     const url = $('cloudUrlInput').value.trim();
@@ -2146,7 +2199,7 @@ body.dark .trash-preview{color:#f0ebe1}
   selectBoards();
   draw();
   center();
-  if (getCloudUrl()) pullFromCloud(false);
+  if (isCloudActive()) pullFromCloud(false);
   else setStatus('Salvo neste dispositivo');
 })();
 </script>
