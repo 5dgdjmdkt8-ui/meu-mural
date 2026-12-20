@@ -7,16 +7,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Mural">
 <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23fff2a6'/%3E%3Cpath d='M54 38h72a12 12 0 0 1 12 12v56l-36 36H54a12 12 0 0 1-12-12V50a12 12 0 0 1 12-12z' fill='none' stroke='%23302c29' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M102 142v-28a8 8 0 0 1 8-8h28' fill='none' stroke='%23302c29' stroke-width='9' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="">
+<link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
 <script>
-// Gera o ícone em PNG via Canvas para compatibilidade total com iOS (Safari ignora SVG em apple-touch-icon)
-(function(){
+// Gera o ícone em PNG opaco (sem canal alpha) via Canvas para compatibilidade total com iOS
+(() => {
   try {
-    var c = document.createElement('canvas');
-    c.width = 180; c.height = 180;
-    var ctx = c.getContext('2d');
+    const c = document.createElement('canvas');
+    c.width = 180;
+    c.height = 180;
+    const ctx = c.getContext('2d', { alpha: false });
     ctx.fillStyle = '#fff2a6';
     ctx.fillRect(0, 0, 180, 180);
+
     ctx.strokeStyle = '#302c29';
     ctx.lineWidth = 9;
     ctx.lineJoin = 'round';
@@ -33,14 +35,16 @@
     ctx.quadraticCurveTo(42, 38, 54, 38);
     ctx.closePath();
     ctx.stroke();
+
     ctx.beginPath();
     ctx.moveTo(102, 142);
     ctx.lineTo(102, 114);
     ctx.quadraticCurveTo(102, 106, 110, 106);
     ctx.lineTo(138, 106);
     ctx.stroke();
-    var pngUrl = c.toDataURL('image/png');
-    document.getElementById('apple-touch-icon').href = pngUrl;
+
+    const link = document.getElementById('appleTouchIcon');
+    if (link) link.href = c.toDataURL('image/png');
   } catch (e) {}
 })();
 </script>
