@@ -138,6 +138,26 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .resize.corner{right:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:nwse-resize;z-index:3}
 .note .resize::before{content:"";position:absolute;inset:-8px}
 
+/* Pré-visualização ao vivo na tela de edição */
+.preview-wrap{display:flex;justify-content:center;align-items:center;padding:14px 10px;margin:6px 0 12px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:175px}
+body.dark .preview-wrap{background:#1b1a17;border-color:#4a453e}
+.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:text;width:210px;height:170px;flex:0 0 auto;touch-action:auto;-webkit-user-select:text;user-select:text;pointer-events:auto}
+.note.note-preview:active{cursor:text}
+.note.note-preview .content{position:relative;padding:2px;pointer-events:auto}
+.note.note-preview textarea.live-editor{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:4px 6px;border:none;border-radius:0;background:transparent;color:inherit;resize:none;outline:none;font-size:18px;line-height:1.15;box-shadow:none;overflow:auto}
+.note.note-preview textarea.live-editor:focus-visible{outline:none}
+.note.note-preview textarea.live-editor.align-left{text-align:left}
+.note.note-preview textarea.live-editor.align-center{text-align:center}
+.note.note-preview textarea.live-editor.align-right{text-align:right}
+.note.note-preview .live-preview-text{width:100%;height:100%;display:flex;pointer-events:none}
+.note.note-preview .live-preview-text.valign-top{align-items:flex-start}
+.note.note-preview .live-preview-text.valign-center{align-items:center}
+.note.note-preview .live-preview-text.valign-bottom{align-items:flex-end}
+.note.note-preview .live-preview-text.align-left{justify-content:flex-start;text-align:left}
+.note.note-preview .live-preview-text.align-center{justify-content:center;text-align:center}
+.note.note-preview .live-preview-text.align-right{justify-content:flex-end;text-align:right}
+.note.note-preview .preview-placeholder{opacity:.42;font-style:italic}
+
 /* Controle retrátil de zoom e enquadramento */
 .tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;align-items:center;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform}
 body.ui-hidden .tools{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
@@ -336,7 +356,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.184900</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.185300</p>
     </div>
 
     <div class="row" style="margin-top:14px">
@@ -385,7 +405,7 @@ body.dark .trash-preview{color:#f0ebe1}
     </div>
     <div class="field">
       <div class="field-head">
-        <label for="text" style="margin:0">Anotação</label>
+        <label for="text" style="margin:0">Anotação (pré-visualização ao vivo)</label>
         <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha do cursor" aria-label="Ativar ou desativar checklist na linha atual">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
@@ -397,7 +417,16 @@ body.dark .trash-preview{color:#f0ebe1}
           Checklist
         </button>
       </div>
-      <textarea id="text" placeholder="Escreva aqui..."></textarea>
+      <div class="preview-wrap">
+        <div id="editPreviewCard" class="note note-preview">
+          <div id="editPreviewPin" class="pin" hidden></div>
+          <div id="editPreviewContent" class="content align-center valign-center">
+            <div id="editPreviewText" class="text live-preview-text align-center valign-center"></div>
+            <textarea id="text" class="live-editor align-center" placeholder="Escreva aqui..." aria-label="Anotação"></textarea>
+          </div>
+          <div id="editPreviewTags" class="note-tags" hidden></div>
+        </div>
+      </div>
     </div>
     <div class="field">
       <span>Etiquetas</span>
@@ -849,6 +878,68 @@ body.dark .trash-preview{color:#f0ebe1}
     sel.value = boardId;
   }
 
+  function updateEditPreview() {
+    const card = $('editPreviewCard');
+    const pin = $('editPreviewPin');
+    const content = $('editPreviewContent');
+    const ta = $('text');
+    const tagsEl = $('editPreviewTags');
+    const previewText = $('editPreviewText');
+    if (!card || !content || !ta) return;
+
+    const isPaper = chosenType === 'paper';
+    card.classList.toggle('paper', isPaper);
+    card.classList.toggle('ruled', isPaper && Boolean(chosenRuled));
+    card.style.backgroundColor = chosen;
+
+    if (pin) {
+      pin.hidden = !isPaper;
+      pin.style.setProperty('--pin-color', chosenPinColor);
+    }
+
+    const fontStack = getFontStack(chosenFont);
+    content.className = `content align-${chosenAlign} valign-${chosenValign}`;
+    ta.className = `live-editor align-${chosenAlign}`;
+    ta.style.fontFamily = fontStack;
+    ta.style.color = '#221f1c';
+
+    // Alinha o texto do textarea verticalmente usando padding dinâmico na prévia
+    const textVal = ta.value || '';
+    if (previewText) {
+      previewText.className = `text live-preview-text align-${chosenAlign} valign-${chosenValign}`;
+      previewText.style.fontFamily = fontStack;
+      previewText.style.opacity = '0';
+      previewText.textContent = textVal;
+    }
+
+    // Ajuste simples de alinhamento vertical no editor ao vivo
+    const h = content.clientHeight || 140;
+    const lines = textVal ? textVal.split('\n').length : 1;
+    const approxTextH = Math.min(h, lines * 22);
+    if (chosenValign === 'top') {
+      ta.style.paddingTop = '4px';
+      ta.style.paddingBottom = '4px';
+    } else if (chosenValign === 'bottom') {
+      const padTop = Math.max(4, h - approxTextH - 8);
+      ta.style.paddingTop = padTop + 'px';
+      ta.style.paddingBottom = '4px';
+    } else {
+      const padTop = Math.max(4, (h - approxTextH) / 2 - 2);
+      ta.style.paddingTop = padTop + 'px';
+      ta.style.paddingBottom = '4px';
+    }
+
+    if (tagsEl) {
+      tagsEl.replaceChildren();
+      if (chosenTags.length) {
+        tagsEl.hidden = false;
+        chosenTags.forEach(t => tagsEl.append(node('span', 'tag-chip', '#' + t)));
+      } else {
+        tagsEl.hidden = true;
+      }
+    }
+  }
+
   function drawFontButtons() {
     const group = $('fontGroup');
     if (!group) return;
@@ -863,6 +954,7 @@ body.dark .trash-preview{color:#f0ebe1}
       btn.onclick = () => {
         chosenFont = f.id;
         drawFontButtons();
+        updateEditPreview();
       };
       group.append(btn);
     });
@@ -1347,12 +1439,19 @@ body.dark .trash-preview{color:#f0ebe1}
     ta.value = val.slice(0, lineStart) + newLine + val.slice(lineEnd);
     ta.focus();
     ta.setSelectionRange(Math.max(lineStart, selStart + delta), Math.max(lineStart, selEnd + delta));
+    updateEditPreview();
   }
 
   $('toggleChecklistBtn').onclick = e => {
     e.preventDefault();
     toggleChecklistOnCurrentLine();
   };
+
+  $('text').addEventListener('input', updateEditPreview);
+  $('paperRuledInput').addEventListener('change', e => {
+    chosenRuled = Boolean(e.target.checked);
+    updateEditPreview();
+  });
 
   function updatePosButtons() {
     document.querySelectorAll('#alignGroup .pos-btn').forEach(b => {
@@ -1363,10 +1462,10 @@ body.dark .trash-preview{color:#f0ebe1}
     });
   }
   document.querySelectorAll('#alignGroup .pos-btn').forEach(b => {
-    b.onclick = () => { chosenAlign = b.dataset.align; updatePosButtons(); };
+    b.onclick = () => { chosenAlign = b.dataset.align; updatePosButtons(); updateEditPreview(); };
   });
   document.querySelectorAll('#valignGroup .pos-btn').forEach(b => {
-    b.onclick = () => { chosenValign = b.dataset.valign; updatePosButtons(); };
+    b.onclick = () => { chosenValign = b.dataset.valign; updatePosButtons(); updateEditPreview(); };
   });
 
   function drawNoteTagPicker() {
@@ -1387,6 +1486,7 @@ body.dark .trash-preview{color:#f0ebe1}
         if (chosenTags.includes(tag)) chosenTags = chosenTags.filter(t => t !== tag);
         else chosenTags.push(tag);
         drawNoteTagPicker();
+        updateEditPreview();
       };
       box.append(btn);
     });
@@ -1414,7 +1514,11 @@ body.dark .trash-preview{color:#f0ebe1}
     drawPinColors();
     drawNoteTagPicker();
     $('modal').classList.add('show');
-    setTimeout(() => { const t = $('text'); if (t) t.focus(); }, 30);
+    requestAnimationFrame(() => {
+      updateEditPreview();
+      const t = $('text');
+      if (t) t.focus();
+    });
   }
 
   function updateNoteTypeUI() {
@@ -1425,6 +1529,7 @@ body.dark .trash-preview{color:#f0ebe1}
     $('colorFieldLabel').textContent = isPaper ? 'Cor do papel' : 'Cor do post-it';
     $('paperOptionsField').hidden = !isPaper;
     $('paperRuledInput').checked = chosenRuled;
+    updateEditPreview();
   }
 
   document.querySelectorAll('#noteTypeTabs .tab-btn').forEach(btn => {
@@ -1437,6 +1542,7 @@ body.dark .trash-preview{color:#f0ebe1}
       updateNoteTypeUI();
       drawColors();
       drawPinColors();
+      updateEditPreview();
     };
   });
 
@@ -1451,7 +1557,7 @@ body.dark .trash-preview{color:#f0ebe1}
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor ' + c);
       b.setAttribute('aria-pressed', String(chosen === c));
-      b.onclick = () => { chosen = c; drawColors(); };
+      b.onclick = () => { chosen = c; drawColors(); updateEditPreview(); };
       box.append(b);
     });
     const customLabel = node('label', 'swatch custom-swatch', '+');
@@ -1469,6 +1575,7 @@ body.dark .trash-preview{color:#f0ebe1}
       customLabel.style.background = chosen;
       box.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
       customLabel.setAttribute('aria-pressed', 'true');
+      updateEditPreview();
     });
     customLabel.append(picker);
     box.append(customLabel);
@@ -1484,7 +1591,7 @@ body.dark .trash-preview{color:#f0ebe1}
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor do pin ' + c);
       b.setAttribute('aria-pressed', String(chosenPinColor === c));
-      b.onclick = () => { chosenPinColor = c; drawPinColors(); };
+      b.onclick = () => { chosenPinColor = c; drawPinColors(); updateEditPreview(); };
       box.append(b);
     });
   }
