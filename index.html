@@ -20,7 +20,7 @@ html, body {
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:1px solid #c9c0b4;background:#fffaf1;color:#302c29;border-radius:10px;padding:9px 12px}
+button{cursor:pointer;border:1px solid #c9c0b4;background:#fffaf1;color:#302c29;border-radius:10px;padding:9px 12px;font-size:12px}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #326bc1}
 
 /* Tema escuro */
@@ -44,7 +44,7 @@ body.dark #status,body.dark .hint{background:#252320dd;color:#f0ebe1}
 /* Menu superior fixo e estável */
 header{position:fixed;top:0;left:0;right:0;height:calc(60px + env(safe-area-inset-top));padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;align-items:center;gap:8px;background:#fffaf1;border-bottom:1px solid #d6cdbf;z-index:30;transition:transform .22s ease,opacity .22s ease;will-change:transform}
 body.ui-hidden header{transform:translateY(calc(-100% - 6px));opacity:0;pointer-events:none}
-header select{flex:1 1 0;width:0;min-width:0;max-width:260px;padding:8px 10px;border-radius:9px;background:white;border:1px solid #c9c0b4;text-overflow:ellipsis}
+header select{flex:1 1 0;width:0;min-width:0;max-width:260px;padding:8px 10px;border-radius:9px;background:white;border:1px solid #c9c0b4;text-overflow:ellipsis;font-size:12px}
 header .spacer{flex:1}
 header button{flex:0 0 auto;min-width:0;white-space:nowrap}
 
@@ -53,7 +53,7 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
 .search-bar.show{display:flex}
 body.ui-hidden .search-bar{display:none}
 .search-bar input{flex:1;min-width:0;border:1px solid #c9c0b4;border-radius:8px;padding:7px 10px;background:white;color:#302c29;font-size:16px}
-.search-bar button{flex:0 0 auto;padding:6px 10px;font-size:13px;white-space:nowrap}
+.search-bar button{flex:0 0 auto;padding:6px 10px;font-size:12px;white-space:nowrap}
 
 #viewport{position:fixed;inset:0;padding-top:calc(60px + env(safe-area-inset-top));overflow:hidden;touch-action:none;background-color:#eee8dc;background-image:radial-gradient(#d1c8bb 1px,transparent 1px);background-size:22px 22px;transition:padding-top .22s ease}
 body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
@@ -103,7 +103,7 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note-actions{position:fixed;right:12px;bottom:calc(15px + env(safe-area-inset-bottom));display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);z-index:26;font-family:system-ui,-apple-system,sans-serif;transition:transform .22s ease,opacity .22s ease;will-change:transform}
 .note-actions.show{display:flex}
 body.ui-hidden .note-actions{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.note-actions button{background:white;border:1px solid #d6cdbf;height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.note-actions button{background:white;border:1px solid #d6cdbf;height:36px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .note-actions .resize-icon{width:17px;height:17px;display:block}
 
@@ -123,12 +123,12 @@ body.dark .preview-wrap{background:#1b1a17;border-top-color:#4a453e}
 body.ui-hidden .tools{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
 .tools-bar{display:flex;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14)}
 body.dark .tools-bar{background:#252320eb;border-color:#3a3631}
-.tools-bar button{background:white;border:1px solid #d6cdbf;height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;line-height:1;white-space:nowrap}
+.tools-bar button{background:white;border:1px solid #d6cdbf;height:36px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
 body.dark .tools-bar button{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
 .tools-bar button[aria-pressed=true],.tools-bar button[aria-expanded=true]{background:#315ac2;color:white;border-color:#315ac2}
 .zoom-panel{display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14)}
 .zoom-panel.open{display:flex}
-.zoom-panel button{background:white;border:1px solid #d6cdbf;padding:7px 11px;border-radius:9px;font-size:13px}
+.zoom-panel button{background:white;border:1px solid #d6cdbf;padding:7px 11px;border-radius:9px;font-size:12px}
 .hint{position:fixed;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:12px;background:#fff9;padding:6px 8px;border-radius:6px;pointer-events:none;transition:opacity .22s ease;font-family:system-ui,-apple-system,sans-serif}
 body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 
@@ -137,7 +137,7 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .dialog{background:#fffaf1;border-radius:16px;padding:18px;width:min(100%,460px);max-height:90dvh;overflow:auto;box-shadow:0 12px 35px #0003}
 .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .dialog-head h2{margin:0;font-size:20px}
-.dialog-close-btn{flex:0 0 auto;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px;line-height:1}
+.dialog-close-btn{flex:0 0 auto;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:12px;line-height:1}
 .dialog h2{margin:0 0 12px;font-size:20px}
 .dialog h3{margin:0 0 8px;font-size:15px}
 .dialog p{margin:8px 0 12px;font-size:14px;line-height:1.4}
@@ -170,11 +170,11 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .pos-btn svg{width:18px;height:18px;display:block}
 .pos-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .font-group{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
-.font-btn{padding:8px 4px;font-size:18px;border-radius:8px;background:white;color:#302c29;text-align:center}
+.font-btn{padding:8px 4px;font-size:12px;border-radius:8px;background:white;color:#302c29;text-align:center}
 .font-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .colors{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .swatch{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #999}
-.swatch.custom-swatch{position:relative;overflow:hidden;background:conic-gradient(#f44336,#ffeb3b,#4caf50,#2196f3,#9c27b0,#f44336);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;text-shadow:0 1px 2px #000}
+.swatch.custom-swatch{position:relative;overflow:hidden;background:conic-gradient(#f44336,#ffeb3b,#4caf50,#2196f3,#9c27b0,#f44336);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
 .swatch.custom-swatch input[type="color"]{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;cursor:pointer;border:none;padding:0;margin:0}
 .swatch.cork-swatch{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.35) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.35) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.28) 1.5px,transparent 1.7px);background-size:9px 9px,11px 11px,14px 14px;background-position:0 0,4px 5px,2px 7px}
 .swatch[aria-pressed=true]{outline:3px solid #39312c;outline-offset:2px}
@@ -354,7 +354,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.212500</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.213300</p>
     </div>
   </div>
 </div>
