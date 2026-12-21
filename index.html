@@ -295,7 +295,7 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="dialog-head">
       <div>
         <h2 id="settingsDialogTitle">Configurações</h2>
-        <p class="dialog-version">V.20261221.000300</p>
+        <p class="dialog-version">V.20261221.000310</p>
       </div>
       <button type="button" id="settingsClose" class="dialog-close-btn" aria-label="Fechar configurações" title="Fechar">×</button>
     </div>
@@ -476,7 +476,7 @@ body.dark .trash-preview{color:#f0ebe1}
       </div>
     </div>
 
-    <details id="textDetails" class="section-details">
+    <details id="textDetails" class="section-details" open>
       <summary class="section-summary">Texto</summary>
       <div class="section-body">
         <div class="field-head">
@@ -494,6 +494,66 @@ body.dark .trash-preview{color:#f0ebe1}
         </div>
         <div class="field" style="margin:6px 0 0">
           <textarea id="text" placeholder="Escreva aqui..."></textarea>
+        </div>
+        <div class="pos-row">
+          <div class="field">Posição horizontal
+            <div id="alignGroup" class="pos-group" role="group" aria-label="Posição horizontal">
+              <button type="button" class="pos-btn" data-align="left" title="Alinhar à esquerda" aria-label="Alinhar à esquerda">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="4" y1="12" x2="14" y2="12"></line>
+                  <line x1="4" y1="18" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" class="pos-btn" data-align="center" title="Centralizar horizontalmente" aria-label="Centralizar horizontalmente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="7" y1="12" x2="17" y2="12"></line>
+                  <line x1="5" y1="18" x2="19" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" class="pos-btn" data-align="right" title="Alinhar à direita" aria-label="Alinhar à direita">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="10" y1="12" x2="20" y2="12"></line>
+                  <line x1="6" y1="18" x2="20" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="field">Posição vertical
+            <div id="valignGroup" class="pos-group" role="group" aria-label="Posição vertical">
+              <button type="button" class="pos-btn" data-valign="top" title="Alinhar no topo" aria-label="Alinhar no topo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="4" y1="5" x2="20" y2="5"></line>
+                  <line x1="7" y1="10" x2="17" y2="10"></line>
+                  <line x1="9" y1="15" x2="15" y2="15"></line>
+                </svg>
+              </button>
+              <button type="button" class="pos-btn" data-valign="center" title="Centralizar verticalmente" aria-label="Centralizar verticalmente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="7" y1="7" x2="17" y2="7"></line>
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                  <line x1="7" y1="17" x2="17" y2="17"></line>
+                </svg>
+              </button>
+              <button type="button" class="pos-btn" data-valign="bottom" title="Alinhar na base" aria-label="Alinhar na base">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="9" y1="9" x2="15" y2="9"></line>
+                  <line x1="7" y1="14" x2="17" y2="14"></line>
+                  <line x1="4" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <span>Fonte</span>
+          <div id="fontGroup" class="font-group" role="group" aria-label="Fonte do texto"></div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <span id="colorFieldLabel">Cor do post-it</span>
+          <div id="colors" class="colors"></div>
         </div>
       </div>
     </details>
@@ -524,70 +584,13 @@ body.dark .trash-preview{color:#f0ebe1}
       </div>
     </details>
 
-    <div class="field">
-      <span>Etiquetas</span>
-      <div id="noteTagPicker" class="tag-picker"></div>
-    </div>
-    <div class="pos-row">
-      <div class="field">Posição horizontal
-        <div id="alignGroup" class="pos-group" role="group" aria-label="Posição horizontal">
-          <button type="button" class="pos-btn" data-align="left" title="Alinhar à esquerda" aria-label="Alinhar à esquerda">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6"></line>
-              <line x1="4" y1="12" x2="14" y2="12"></line>
-              <line x1="4" y1="18" x2="18" y2="18"></line>
-            </svg>
-          </button>
-          <button type="button" class="pos-btn" data-align="center" title="Centralizar horizontalmente" aria-label="Centralizar horizontalmente">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6"></line>
-              <line x1="7" y1="12" x2="17" y2="12"></line>
-              <line x1="5" y1="18" x2="19" y2="18"></line>
-            </svg>
-          </button>
-          <button type="button" class="pos-btn" data-align="right" title="Alinhar à direita" aria-label="Alinhar à direita">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6"></line>
-              <line x1="10" y1="12" x2="20" y2="12"></line>
-              <line x1="6" y1="18" x2="20" y2="18"></line>
-            </svg>
-          </button>
-        </div>
+    <details id="tagsDetails" class="section-details">
+      <summary class="section-summary">Etiquetas</summary>
+      <div class="section-body">
+        <div id="noteTagPicker" class="tag-picker" style="margin-top:0"></div>
       </div>
-      <div class="field">Posição vertical
-        <div id="valignGroup" class="pos-group" role="group" aria-label="Posição vertical">
-          <button type="button" class="pos-btn" data-valign="top" title="Alinhar no topo" aria-label="Alinhar no topo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="5" x2="20" y2="5"></line>
-              <line x1="7" y1="10" x2="17" y2="10"></line>
-              <line x1="9" y1="15" x2="15" y2="15"></line>
-            </svg>
-          </button>
-          <button type="button" class="pos-btn" data-valign="center" title="Centralizar verticalmente" aria-label="Centralizar verticalmente">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="7" y1="7" x2="17" y2="7"></line>
-              <line x1="4" y1="12" x2="20" y2="12"></line>
-              <line x1="7" y1="17" x2="17" y2="17"></line>
-            </svg>
-          </button>
-          <button type="button" class="pos-btn" data-valign="bottom" title="Alinhar na base" aria-label="Alinhar na base">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="9" y1="9" x2="15" y2="9"></line>
-              <line x1="7" y1="14" x2="17" y2="14"></line>
-              <line x1="4" y1="19" x2="20" y2="19"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="field">
-      <span>Fonte</span>
-      <div id="fontGroup" class="font-group" role="group" aria-label="Fonte do texto"></div>
-    </div>
-    <div class="field">
-      <span id="colorFieldLabel">Cor do post-it</span>
-      <div id="colors" class="colors"></div>
-    </div>
+    </details>
+
     <div id="paperOptionsField" hidden>
       <div class="choice-box" style="margin:10px 0">
         <label class="choice-option"><input type="checkbox" id="paperRuledInput"> Papel pautado (estilo caderno)</label>
@@ -2101,6 +2104,7 @@ body.dark .trash-preview{color:#f0ebe1}
     chosenPhoto = sanitizePhoto(n.photo || '');
     chosenPhotoWallpaper = Boolean(n.photoWallpaper && chosenPhoto);
     collapseAllDetailsIn($('form'));
+    $('textDetails').open = true;
     updatePhotoPreviewUI();
     previewSize = { w: clamp(num(n.w, 200), 130, 800), h: clamp(num(n.h, 180), 120, 700) };
     chosenType = n.type === 'paper' ? 'paper' : 'postit';
@@ -2158,6 +2162,7 @@ body.dark .trash-preview{color:#f0ebe1}
     chosenPhoto = '';
     chosenPhotoWallpaper = false;
     collapseAllDetailsIn($('form'));
+    $('textDetails').open = true;
     updatePhotoPreviewUI();
     previewSize = { w: draftNote.w, h: draftNote.h };
     chosenType = draftNote.type;
