@@ -30,7 +30,7 @@ body.dark header select,body.dark button{background:#2e2b27;color:#f0ebe1;border
 body.dark #viewport{background-color:#1c1b19;background-image:radial-gradient(#38342f 1px,transparent 1px)}
 body.dark .tools,body.dark .zoom-panel,body.dark .note-actions{background:#252320eb;border-color:#3a3631}
 body.dark .tools button,body.dark .zoom-panel button,body.dark .note-actions button{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
-body.dark .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
+body.dark .tools button[aria-pressed=true],body.dark .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 body.dark .dialog{background:#252320;color:#f0ebe1}
 body.dark .tabs{background:#1b1a17}
 body.dark .tab-btn[aria-selected=true]{background:#2e2b27;color:#8cb4ff}
@@ -70,7 +70,7 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note.paper::before,.note.paper::after{height:8px;bottom:1px;opacity:.65}
 .note .pin{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ff7b7b 0%,var(--pin-color,#d63636) 55%,#7a1414 100%);box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.55);pointer-events:none;z-index:4}
 .note .pin::after{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:2px;height:4px;background:rgba(0,0,0,.22);border-radius:1px;filter:blur(.5px)}
-.note.selected{outline:2px dashed rgba(49,90,194,.45);outline-offset:3px}
+.note.selected{outline:3px solid #315ac2;outline-offset:4px;box-shadow:0 0 0 6px rgba(49,90,194,.18),0 10px 24px rgba(41,37,30,.2)}
 .note .handle{position:absolute;top:0;left:0;right:0;height:24px;cursor:grab;z-index:1}
 .note .content{overflow:hidden;font-size:18px;line-height:1.12;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
 .note .content.valign-top{align-items:flex-start}
@@ -103,27 +103,21 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note-actions{position:fixed;right:12px;bottom:calc(15px + env(safe-area-inset-bottom));display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);z-index:26;font-family:system-ui,-apple-system,sans-serif;transition:transform .22s ease,opacity .22s ease;will-change:transform}
 .note-actions.show{display:flex}
 body.ui-hidden .note-actions{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.note-actions button{background:white;border:1px solid #d6cdbf;padding:7px 11px;border-radius:10px;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.note-actions button{background:white;border:1px solid #d6cdbf;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
+.note-actions .resize-icon{width:22px;height:22px;display:block}
 
-/* Pré-visualização ao vivo editável diretamente */
-.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;margin:6px 0 12px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:220px}
+/* Pré-visualização ao vivo compacta e separada do campo de texto */
+.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;margin:6px 0 10px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:148px}
 body.dark .preview-wrap{background:#1b1a17;border-color:#4a453e}
-.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:text;width:240px;height:195px;flex:0 0 auto;touch-action:auto;-webkit-user-select:text;user-select:text;pointer-events:auto}
-.note.note-preview:active{cursor:text}
-.note.note-preview .content{position:relative;padding:2px;pointer-events:auto;overflow:auto}
-.preview-editor{width:100%;height:100%;min-height:48px;border:none;outline:none;background:transparent;color:#221f1c;resize:none;padding:0;margin:0;font-size:18px;line-height:1.25;overflow:auto;-webkit-user-select:text;user-select:text}
-.preview-editor::placeholder{color:rgba(34,31,28,.45);font-style:italic}
-.preview-checklist-editor{display:flex;flex-direction:column;gap:0.22em;width:100%}
-.preview-check-row{display:flex;align-items:center;gap:0.4em;width:100%}
-.preview-check-row input[type="checkbox"]{width:0.95em;height:0.95em;min-width:13px;min-height:13px;margin:0;flex:0 0 auto;cursor:pointer;accent-color:#315ac2}
-.preview-check-input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:#221f1c;padding:0;margin:0;font:inherit;line-height:1.2}
-.preview-check-row.checked .preview-check-input{text-decoration:line-through;opacity:.6}
+.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:default;width:176px;height:132px;flex:0 0 auto;touch-action:auto;pointer-events:none}
+.note.note-preview .content{position:relative;padding:2px;overflow:hidden}
 
-/* Controle retrátil de zoom e enquadramento */
-.tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;align-items:center;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform}
+/* Controle retrátil de zoom, seleção múltipla e enquadramento */
+.tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;align-items:center;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform;font-family:system-ui,-apple-system,sans-serif}
 body.ui-hidden .tools{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.zoom-toggle{background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:9px 13px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(41,37,30,.14)}
+.zoom-toggle,.multi-toggle{background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:9px 13px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(41,37,30,.14)}
+.multi-toggle[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .zoom-panel{display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14)}
 .zoom-panel.open{display:flex}
 .zoom-panel button{background:white;border:1px solid #d6cdbf;padding:7px 11px;border-radius:9px;font-size:13px}
@@ -152,7 +146,7 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .meta-line{font-size:12px;color:#5d554c;margin:6px 0 0;line-height:1.4}
 .field{display:block;margin:12px 0;font-size:13px;font-weight:600}
 .field input,.field textarea,.field select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #c9c0b4;border-radius:9px;background:white;color:#302c29;font-size:16px}
-.field textarea{height:130px;resize:vertical}
+.field textarea{height:104px;resize:vertical}
 .field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
 .checklist-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:8px;background:white;border:1px solid #c9c0b4;color:#302c29}
 .checklist-btn svg{width:16px;height:16px;flex:0 0 auto}
@@ -239,6 +233,7 @@ body.dark .trash-preview{color:#f0ebe1}
 
 <div class="tools" aria-label="Controles de visualização">
   <button id="zoomToggleBtn" class="zoom-toggle" type="button" aria-expanded="false">Zoom</button>
+  <button id="multiSelectBtn" class="multi-toggle" type="button" aria-pressed="false" title="Seleção múltipla">Seleção</button>
   <div id="zoomPanel" class="zoom-panel">
     <button id="minus" type="button" aria-label="Diminuir zoom">−</button>
     <button id="zoom" type="button" aria-label="Zoom 100%">100%</button>
@@ -248,8 +243,15 @@ body.dark .trash-preview{color:#f0ebe1}
 </div>
 
 <div id="noteActions" class="note-actions" role="group" aria-label="Ações do item selecionado">
-  <button id="editSelectedBtn" type="button" title="Editar item" aria-label="Editar item">✏️</button>
-  <button id="resizeSelectedBtn" type="button" title="Redimensionar item" aria-label="Redimensionar item" aria-pressed="false">⤢</button>
+  <button id="editSelectedBtn" type="button" title="Editar item" aria-label="Editar item">Editar</button>
+  <button id="resizeSelectedBtn" type="button" title="Redimensionar item" aria-label="Redimensionar item" aria-pressed="false">
+    <svg class="resize-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <polyline points="9 21 3 21 3 15"></polyline>
+      <line x1="21" y1="3" x2="14" y2="10"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+  </button>
 </div>
 
 <div class="hint">Toque no fundo vazio para ocultar/mostrar menus · Arraste o fundo para navegar · Puxe pelas pontas para inclinar · Clique no item para ações</div>
@@ -342,7 +344,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.205600</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.211200</p>
     </div>
   </div>
 </div>
@@ -387,7 +389,7 @@ body.dark .trash-preview{color:#f0ebe1}
     </div>
     <div class="field">
       <div class="field-head">
-        <span>Pré-visualização ao vivo</span>
+        <label for="text" style="margin:0">Texto</label>
         <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha atual" aria-label="Ativar ou desativar checklist na linha atual">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
@@ -399,11 +401,15 @@ body.dark .trash-preview{color:#f0ebe1}
           Checklist
         </button>
       </div>
+      <textarea id="text" placeholder="Escreva aqui..."></textarea>
+    </div>
+    <div class="field">
+      <span>Pré-visualização ao vivo</span>
       <div class="preview-wrap">
         <div id="editPreviewCard" class="note note-preview">
           <div id="editPreviewPin" class="pin" hidden></div>
           <div id="editPreviewContent" class="content align-center valign-center">
-            <div id="editPreviewEditorHost" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div>
+            <div id="editPreviewText" class="text"></div>
           </div>
           <div id="editPreviewTags" class="note-tags" hidden></div>
         </div>
@@ -525,6 +531,8 @@ body.dark .trash-preview{color:#f0ebe1}
   let active = null;
   let draftNote = null;
   let selected = null;
+  let selectedIds = new Set();
+  let multiSelectMode = false;
   let resizeModeActive = false;
   let chosenType = 'postit';
   let chosenRuled = false;
@@ -535,8 +543,6 @@ body.dark .trash-preview{color:#f0ebe1}
   let chosenValign = 'center';
   let chosenFont = 'system';
   let chosenTags = [];
-  let previewTextValue = '';
-  let previewActiveLine = 0;
   let searchQuery = '';
   let gesture = null;
   let pointers = new Map();
@@ -556,20 +562,43 @@ body.dark .trash-preview{color:#f0ebe1}
   function updateNoteActionsUI() {
     const bar = $('noteActions');
     const resizeBtn = $('resizeSelectedBtn');
-    const hasSelection = Boolean(selected);
-    if (bar) bar.classList.toggle('show', hasSelection);
-    document.body.classList.toggle('has-note-actions', hasSelection);
-    if (resizeBtn) resizeBtn.setAttribute('aria-pressed', String(resizeModeActive && hasSelection));
+    const multiBtn = $('multiSelectBtn');
+    const hasSingleSelection = !multiSelectMode && Boolean(selected);
+    if (bar) bar.classList.toggle('show', hasSingleSelection);
+    document.body.classList.toggle('has-note-actions', hasSingleSelection);
+    if (resizeBtn) resizeBtn.setAttribute('aria-pressed', String(resizeModeActive && hasSingleSelection));
+    if (multiBtn) {
+      multiBtn.setAttribute('aria-pressed', String(multiSelectMode));
+      multiBtn.textContent = multiSelectMode ? `Seleção (${selectedIds.size})` : 'Seleção';
+    }
     world.querySelectorAll('.note').forEach(el => {
-      const isSel = el.dataset.noteId === selected;
+      const id = el.dataset.noteId;
+      const isSel = multiSelectMode ? selectedIds.has(id) : (id === selected);
       el.classList.toggle('selected', isSel);
-      el.classList.toggle('resizing', isSel && resizeModeActive);
+      el.classList.toggle('resizing', !multiSelectMode && id === selected && resizeModeActive);
     });
   }
 
   function setSelectedNote(id) {
+    if (multiSelectMode) {
+      if (!id) return;
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      selected = selectedIds.size ? [...selectedIds][selectedIds.size - 1] : null;
+      resizeModeActive = false;
+      updateNoteActionsUI();
+      return;
+    }
     if (selected !== id) resizeModeActive = false;
     selected = id;
+    selectedIds = id ? new Set([id]) : new Set();
+    updateNoteActionsUI();
+  }
+
+  function clearSelection() {
+    selected = null;
+    selectedIds.clear();
+    resizeModeActive = false;
     updateNoteActionsUI();
   }
 
@@ -811,7 +840,7 @@ body.dark .trash-preview{color:#f0ebe1}
       if (applyEvenIfOlder || remoteTs > lastUpdatedAt) {
         data = clean;
         if (!data.boards.some(b => b.id === boardId)) boardId = data.boards[0].id;
-        setSelectedNote(null);
+        clearSelection();
         try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
         saveSyncMeta(remoteTs || Date.now());
         selectBoards();
@@ -839,23 +868,43 @@ body.dark .trash-preview{color:#f0ebe1}
     return Boolean(text || hasTags);
   }
 
-  function moveNoteToTrash(noteId) {
+  function moveNotesToTrash(noteIds) {
     ensureTrashArray();
-    const idx = data.notes.findIndex(item => item.id === noteId);
-    if (idx === -1) return false;
-    const [removed] = data.notes.splice(idx, 1);
-    if (selected === noteId) setSelectedNote(null);
-    if (hasMeaningfulNoteContent(removed)) {
-      removed.deletedAt = Date.now();
-      data.trash.unshift(removed);
-      if (data.trash.length > 500) data.trash.length = 500;
-      setStatus('Post-it movido para a lixeira');
+    const ids = [...new Set(noteIds)].filter(id => data.notes.some(item => item.id === id));
+    if (!ids.length) return false;
+    let movedToTrashCount = 0;
+    let discardedEmptyCount = 0;
+    const now = Date.now();
+    ids.forEach(noteId => {
+      const idx = data.notes.findIndex(item => item.id === noteId);
+      if (idx === -1) return;
+      const [removed] = data.notes.splice(idx, 1);
+      selectedIds.delete(noteId);
+      if (selected === noteId) selected = null;
+      if (hasMeaningfulNoteContent(removed)) {
+        removed.deletedAt = now;
+        data.trash.unshift(removed);
+        movedToTrashCount += 1;
+      } else {
+        discardedEmptyCount += 1;
+      }
+    });
+    if (data.trash.length > 500) data.trash.length = 500;
+    if (movedToTrashCount && discardedEmptyCount) {
+      setStatus(`${movedToTrashCount} movido(s) para a lixeira · ${discardedEmptyCount} vazio(s) descartado(s)`);
+    } else if (movedToTrashCount) {
+      setStatus(movedToTrashCount === 1 ? 'Post-it movido para a lixeira' : `${movedToTrashCount} itens movidos para a lixeira`);
     } else {
-      setStatus('Post-it vazio descartado');
+      setStatus(discardedEmptyCount === 1 ? 'Post-it vazio descartado' : `${discardedEmptyCount} itens vazios descartados`);
     }
+    updateNoteActionsUI();
     persist();
     draw();
     return true;
+  }
+
+  function moveNoteToTrash(noteId) {
+    return moveNotesToTrash([noteId]);
   }
 
   function restoreNoteFromTrash(noteId) {
@@ -910,13 +959,14 @@ body.dark .trash-preview{color:#f0ebe1}
     sel.value = boardId;
   }
 
-  function renderEditPreview(focusLineIdx = null) {
+  function renderEditPreview() {
     const card = $('editPreviewCard');
     const pin = $('editPreviewPin');
     const content = $('editPreviewContent');
-    const host = $('editPreviewEditorHost');
+    const textNode = $('editPreviewText');
     const tagsEl = $('editPreviewTags');
-    if (!card || !content || !host) return;
+    const ta = $('text');
+    if (!card || !content || !textNode) return;
 
     const isPaper = chosenType === 'paper';
     card.classList.toggle('paper', isPaper);
@@ -930,132 +980,20 @@ body.dark .trash-preview{color:#f0ebe1}
 
     const fontStack = getFontStack(chosenFont);
     content.className = `content align-${chosenAlign} valign-${chosenValign}`;
-    content.style.fontFamily = fontStack;
     content.style.color = '#221f1c';
+    textNode.style.fontFamily = fontStack;
+    const sampleNote = { text: ta ? ta.value : '' };
+    renderNoteText(textNode, sampleNote);
+    fitText(content, textNode, sampleNote);
 
-    const lines = String(previewTextValue || '').split('\n');
-    const hasChecklist = lines.some(line => /^\[[ xX]\]\s?/.test(line));
-    host.replaceChildren();
-
-    if (!hasChecklist) {
-      const ta = document.createElement('textarea');
-      ta.id = 'text';
-      ta.className = 'preview-editor';
-      ta.placeholder = 'Escreva aqui...';
-      ta.setAttribute('aria-label', 'Anotação');
-      ta.style.fontFamily = fontStack;
-      ta.style.textAlign = chosenAlign;
-      ta.value = previewTextValue;
-      ta.addEventListener('input', () => {
-        previewTextValue = ta.value;
-        const caret = ta.selectionStart || 0;
-        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
-        if (tagsEl) updatePreviewTags(tagsEl);
-      });
-      ta.addEventListener('click', () => {
-        const caret = ta.selectionStart || 0;
-        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
-      });
-      ta.addEventListener('keyup', () => {
-        const caret = ta.selectionStart || 0;
-        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
-      });
-      host.append(ta);
-      if (focusLineIdx !== null) {
-        requestAnimationFrame(() => ta.focus());
+    if (tagsEl) {
+      tagsEl.replaceChildren();
+      if (chosenTags.length) {
+        tagsEl.hidden = false;
+        chosenTags.forEach(t => tagsEl.append(node('span', 'tag-chip', '#' + t)));
+      } else {
+        tagsEl.hidden = true;
       }
-    } else {
-      const listEl = document.createElement('div');
-      listEl.className = 'preview-checklist-editor';
-      listEl.style.fontFamily = fontStack;
-
-      const inputs = [];
-      lines.forEach((line, idx) => {
-        const m = line.match(/^\[([ xX])\]\s?(.*)$/);
-        if (m) {
-          const checked = m[1].toLowerCase() === 'x';
-          const row = node('div', checked ? 'preview-check-row checked' : 'preview-check-row');
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = checked;
-          cb.addEventListener('change', () => {
-            const cur = previewTextValue.split('\n');
-            cur[idx] = (cb.checked ? '[x]' : '[ ]') + ' ' + (inp.value || '');
-            previewTextValue = cur.join('\n');
-            renderEditPreview(null);
-          });
-          const inp = document.createElement('input');
-          inp.type = 'text';
-          inp.className = 'preview-check-input';
-          inp.value = m[2] || '';
-          inp.placeholder = 'Item...';
-          inp.style.textAlign = chosenAlign;
-          inp.addEventListener('focus', () => { previewActiveLine = idx; });
-          inp.addEventListener('input', () => {
-            const cur = previewTextValue.split('\n');
-            const cm = cur[idx] && cur[idx].match(/^\[([ xX])\]\s?/);
-            const prefix = cm ? cm[0] : '[ ] ';
-            cur[idx] = prefix + inp.value;
-            previewTextValue = cur.join('\n');
-          });
-          inp.addEventListener('keydown', e => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              const cur = previewTextValue.split('\n');
-              cur.splice(idx + 1, 0, '[ ] ');
-              previewTextValue = cur.join('\n');
-              previewActiveLine = idx + 1;
-              renderEditPreview(idx + 1);
-            }
-          });
-          row.append(cb, inp);
-          listEl.append(row);
-          inputs.push({ idx, inp });
-        } else {
-          const inp = document.createElement('input');
-          inp.type = 'text';
-          inp.className = 'preview-check-input';
-          inp.value = line;
-          inp.placeholder = 'Linha...';
-          inp.style.textAlign = chosenAlign;
-          inp.addEventListener('focus', () => { previewActiveLine = idx; });
-          inp.addEventListener('input', () => {
-            const cur = previewTextValue.split('\n');
-            cur[idx] = inp.value;
-            previewTextValue = cur.join('\n');
-          });
-          inp.addEventListener('keydown', e => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              const cur = previewTextValue.split('\n');
-              cur.splice(idx + 1, 0, '');
-              previewTextValue = cur.join('\n');
-              previewActiveLine = idx + 1;
-              renderEditPreview(idx + 1);
-            }
-          });
-          listEl.append(inp);
-          inputs.push({ idx, inp });
-        }
-      });
-
-      host.append(listEl);
-      if (focusLineIdx !== null) {
-        const target = inputs.find(x => x.idx === focusLineIdx) || inputs[0];
-        if (target) requestAnimationFrame(() => target.inp.focus());
-      }
-    }
-
-    if (tagsEl) updatePreviewTags(tagsEl);
-  }
-
-  function updatePreviewTags(tagsEl) {
-    tagsEl.replaceChildren();
-    if (chosenTags.length) {
-      tagsEl.hidden = false;
-      chosenTags.forEach(t => tagsEl.append(node('span', 'tag-chip', '#' + t)));
-    } else {
-      tagsEl.hidden = true;
     }
   }
 
@@ -1073,7 +1011,7 @@ body.dark .trash-preview{color:#f0ebe1}
       btn.onclick = () => {
         chosenFont = f.id;
         drawFontButtons();
-        renderEditPreview(null);
+        renderEditPreview();
       };
       group.append(btn);
     });
@@ -1275,9 +1213,10 @@ body.dark .trash-preview{color:#f0ebe1}
           cls.push('paper');
           if (n.ruled) cls.push('ruled');
         }
-        if (selected === n.id) {
+        const isSel = multiSelectMode ? selectedIds.has(n.id) : (selected === n.id);
+        if (isSel) {
           cls.push('selected');
-          if (resizeModeActive) cls.push('resizing');
+          if (!multiSelectMode && resizeModeActive) cls.push('resizing');
         }
         const el = node('article', cls.join(' '));
         el.dataset.noteId = n.id;
@@ -1288,8 +1227,38 @@ body.dark .trash-preview{color:#f0ebe1}
         el.addEventListener('pointerdown', e => {
           if (e.target.closest('button,.resize,input[type="checkbox"]')) return;
           e.stopPropagation();
+          if (multiSelectMode) {
+            const wasSelected = selectedIds.has(n.id);
+            const startX = e.clientX;
+            const startY = e.clientY;
+            let moved = false;
+            const onMove = ev => {
+              if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > 6) moved = true;
+            };
+            const onUp = () => {
+              el.removeEventListener('pointermove', onMove);
+              el.removeEventListener('pointerup', onUp);
+              el.removeEventListener('pointercancel', onUp);
+              if (!moved) {
+                if (wasSelected) selectedIds.delete(n.id);
+                else selectedIds.add(n.id);
+                selected = selectedIds.size ? [...selectedIds][selectedIds.size - 1] : null;
+                updateNoteActionsUI();
+              }
+            };
+            if (!wasSelected) {
+              selectedIds.add(n.id);
+              selected = n.id;
+              updateNoteActionsUI();
+            }
+            el.addEventListener('pointermove', onMove);
+            el.addEventListener('pointerup', onUp);
+            el.addEventListener('pointercancel', onUp);
+            dragStart(e, n, el, 'move', true);
+            return;
+          }
           setSelectedNote(n.id);
-          dragStart(e, n, el, 'move');
+          dragStart(e, n, el, 'move', false);
         });
 
         const bar = node('div', 'handle');
@@ -1317,10 +1286,10 @@ body.dark .trash-preview{color:#f0ebe1}
 
         el.append(right, bottomEdge, corner);
 
-        bar.addEventListener('pointerdown', e => dragStart(e, n, el, 'move'));
-        right.addEventListener('pointerdown', e => dragStart(e, n, el, 'width'));
-        bottomEdge.addEventListener('pointerdown', e => dragStart(e, n, el, 'height'));
-        corner.addEventListener('pointerdown', e => dragStart(e, n, el, 'resize'));
+        bar.addEventListener('pointerdown', e => dragStart(e, n, el, 'move', multiSelectMode));
+        right.addEventListener('pointerdown', e => dragStart(e, n, el, 'width', false));
+        bottomEdge.addEventListener('pointerdown', e => dragStart(e, n, el, 'height', false));
+        corner.addEventListener('pointerdown', e => dragStart(e, n, el, 'resize', false));
 
         world.append(el);
         fitText(content, textNode, n);
@@ -1329,12 +1298,29 @@ body.dark .trash-preview{color:#f0ebe1}
     updateNoteActionsUI();
   }
 
-  function dragStart(e, n, el, mode) {
+  function dragStart(e, n, el, mode, isGroupMove = false) {
     if (e.target.closest('button')) return;
     e.preventDefault();
     e.stopPropagation();
-    n.z = Math.max(0, ...data.notes.map(v => num(v.z, 0))) + 1;
-    el.style.zIndex = n.z;
+
+    const groupNotes = (isGroupMove && mode === 'move' && selectedIds.size > 1)
+      ? data.notes.filter(item => selectedIds.has(item.id))
+      : [n];
+
+    const maxZ = Math.max(0, ...data.notes.map(v => num(v.z, 0)));
+    groupNotes.forEach((item, idx) => {
+      item.z = maxZ + 1 + idx;
+      const itemEl = world.querySelector(`.note[data-note-id="${item.id}"]`);
+      if (itemEl) itemEl.style.zIndex = item.z;
+    });
+
+    const groupStarts = groupNotes.map(item => ({
+      note: item,
+      el: world.querySelector(`.note[data-note-id="${item.id}"]`),
+      nx: num(item.x, 0),
+      ny: num(item.y, 0),
+      angle: num(item.angle, 0)
+    }));
 
     const w = num(n.w, 200);
     const h = num(n.h, 180);
@@ -1378,12 +1364,18 @@ body.dark .trash-preview{color:#f0ebe1}
       if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 3) hasMoved = true;
 
       if (mode === 'move') {
-        n.x = Math.round(start.nx + dx);
-        n.y = Math.round(start.ny + dy);
-        el.style.left = n.x + 'px';
-        el.style.top = n.y + 'px';
+        const rdx = Math.round(dx);
+        const rdy = Math.round(dy);
+        groupStarts.forEach(gs => {
+          gs.note.x = gs.nx + rdx;
+          gs.note.y = gs.ny + rdy;
+          if (gs.el) {
+            gs.el.style.left = gs.note.x + 'px';
+            gs.el.style.top = gs.note.y + 'px';
+          }
+        });
 
-        if (edgeFactor > 0.12) {
+        if (groupStarts.length === 1 && edgeFactor > 0.12) {
           const stepX = (ev.clientX - lastClientX) / view.s;
           const stepY = (ev.clientY - lastClientY) / view.s;
           const distStep = Math.hypot(stepX, stepY);
@@ -1449,10 +1441,14 @@ body.dark .trash-preview{color:#f0ebe1}
       target.removeEventListener('pointercancel', end);
       if (trashZone) trashZone.classList.remove('visible', 'active');
       if (mode === 'move' && overTrash) {
-        moveNoteToTrash(n.id);
+        moveNotesToTrash(groupNotes.map(item => item.id));
         return;
       }
       if (mode === 'move' && hasMoved) {
+        if (groupStarts.length > 1) {
+          persist();
+          return;
+        }
         const beforeRect = el.getBoundingClientRect();
         const beforeCx = beforeRect.left + beforeRect.width / 2;
         const beforeCy = beforeRect.top + beforeRect.height / 2;
@@ -1503,29 +1499,46 @@ body.dark .trash-preview{color:#f0ebe1}
     target.addEventListener('pointercancel', end);
   }
 
+  $('multiSelectBtn').onclick = () => {
+    multiSelectMode = !multiSelectMode;
+    resizeModeActive = false;
+    if (multiSelectMode) {
+      selectedIds = selected ? new Set([selected]) : new Set();
+    } else {
+      selected = selectedIds.size ? [...selectedIds][selectedIds.size - 1] : null;
+      selectedIds = selected ? new Set([selected]) : new Set();
+    }
+    updateNoteActionsUI();
+  };
+
   $('editSelectedBtn').onclick = () => {
-    if (!selected) return;
+    if (!selected || multiSelectMode) return;
     openEdit(selected);
   };
 
   $('resizeSelectedBtn').onclick = () => {
-    if (!selected) return;
+    if (!selected || multiSelectMode) return;
     resizeModeActive = !resizeModeActive;
     updateNoteActionsUI();
   };
 
   function toggleChecklistOnCurrentLine() {
-    const lines = String(previewTextValue || '').split('\n');
-    const idx = clamp(previewActiveLine, 0, Math.max(0, lines.length - 1));
-    const line = lines[idx] || '';
+    const ta = $('text');
+    if (!ta) return;
+    const val = ta.value || '';
+    const caret = ta.selectionStart || 0;
+    const lines = val.split('\n');
+    const lineIdx = val.slice(0, caret).split('\n').length - 1;
+    const line = lines[lineIdx] || '';
     const match = line.match(/^\[([ xX])\]\s?/);
     if (match) {
-      lines[idx] = line.slice(match[0].length);
+      lines[lineIdx] = line.slice(match[0].length);
     } else {
-      lines[idx] = '[ ] ' + line;
+      lines[lineIdx] = '[ ] ' + line;
     }
-    previewTextValue = lines.join('\n');
-    renderEditPreview(idx);
+    ta.value = lines.join('\n');
+    renderEditPreview();
+    ta.focus();
   }
 
   $('toggleChecklistBtn').onclick = e => {
@@ -1533,9 +1546,11 @@ body.dark .trash-preview{color:#f0ebe1}
     toggleChecklistOnCurrentLine();
   };
 
+  $('text').addEventListener('input', () => renderEditPreview());
+
   $('paperRuledInput').addEventListener('change', e => {
     chosenRuled = Boolean(e.target.checked);
-    renderEditPreview(null);
+    renderEditPreview();
   });
 
   function updatePosButtons() {
@@ -1547,10 +1562,10 @@ body.dark .trash-preview{color:#f0ebe1}
     });
   }
   document.querySelectorAll('#alignGroup .pos-btn').forEach(b => {
-    b.onclick = () => { chosenAlign = b.dataset.align; updatePosButtons(); renderEditPreview(null); };
+    b.onclick = () => { chosenAlign = b.dataset.align; updatePosButtons(); renderEditPreview(); };
   });
   document.querySelectorAll('#valignGroup .pos-btn').forEach(b => {
-    b.onclick = () => { chosenValign = b.dataset.valign; updatePosButtons(); renderEditPreview(null); };
+    b.onclick = () => { chosenValign = b.dataset.valign; updatePosButtons(); renderEditPreview(); };
   });
 
   function drawNoteTagPicker() {
@@ -1571,7 +1586,7 @@ body.dark .trash-preview{color:#f0ebe1}
         if (chosenTags.includes(tag)) chosenTags = chosenTags.filter(t => t !== tag);
         else chosenTags.push(tag);
         drawNoteTagPicker();
-        renderEditPreview(null);
+        renderEditPreview();
       };
       box.append(btn);
     });
@@ -1585,8 +1600,7 @@ body.dark .trash-preview{color:#f0ebe1}
     if (!n) return;
     $('dialogTitle').textContent = 'Editar item';
     $('delete').hidden = false;
-    previewTextValue = n.text || '';
-    previewActiveLine = 0;
+    $('text').value = n.text || '';
     chosenType = n.type === 'paper' ? 'paper' : 'postit';
     chosenRuled = Boolean(n.ruled);
     chosenPinColor = pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0];
@@ -1603,7 +1617,8 @@ body.dark .trash-preview{color:#f0ebe1}
     drawPinColors();
     drawNoteTagPicker();
     $('modal').classList.add('show');
-    renderEditPreview(0);
+    renderEditPreview();
+    $('text').focus();
   }
 
   function openNewItemModal() {
@@ -1632,8 +1647,7 @@ body.dark .trash-preview{color:#f0ebe1}
     };
     $('dialogTitle').textContent = 'Novo item';
     $('delete').hidden = true;
-    previewTextValue = '';
-    previewActiveLine = 0;
+    $('text').value = '';
     chosenType = draftNote.type;
     chosenRuled = false;
     chosenPinColor = draftNote.pinColor;
@@ -1649,7 +1663,8 @@ body.dark .trash-preview{color:#f0ebe1}
     drawPinColors();
     drawNoteTagPicker();
     $('modal').classList.add('show');
-    renderEditPreview(0);
+    renderEditPreview();
+    $('text').focus();
   }
 
   function updateNoteTypeUI() {
@@ -1672,7 +1687,7 @@ body.dark .trash-preview{color:#f0ebe1}
       updateNoteTypeUI();
       drawColors();
       drawPinColors();
-      renderEditPreview(null);
+      renderEditPreview();
     };
   });
 
@@ -1687,7 +1702,7 @@ body.dark .trash-preview{color:#f0ebe1}
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor ' + c);
       b.setAttribute('aria-pressed', String(chosen === c));
-      b.onclick = () => { chosen = c; drawColors(); renderEditPreview(null); };
+      b.onclick = () => { chosen = c; drawColors(); renderEditPreview(); };
       box.append(b);
     });
     const customLabel = node('label', 'swatch custom-swatch', '+');
@@ -1705,7 +1720,7 @@ body.dark .trash-preview{color:#f0ebe1}
       customLabel.style.background = chosen;
       box.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
       customLabel.setAttribute('aria-pressed', 'true');
-      renderEditPreview(null);
+      renderEditPreview();
     });
     customLabel.append(picker);
     box.append(customLabel);
@@ -1721,7 +1736,7 @@ body.dark .trash-preview{color:#f0ebe1}
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor do pin ' + c);
       b.setAttribute('aria-pressed', String(chosenPinColor === c));
-      b.onclick = () => { chosenPinColor = c; drawPinColors(); renderEditPreview(null); };
+      b.onclick = () => { chosenPinColor = c; drawPinColors(); renderEditPreview(); };
       box.append(b);
     });
   }
@@ -2028,7 +2043,7 @@ body.dark .trash-preview{color:#f0ebe1}
     }
     if (!data.boards.length) data.boards.push({ id: uid(), name: 'Meu mural', bg: boardBgColors[0] });
     boardId = (action === 'move' && destBoardId) ? destBoardId : data.boards[0].id;
-    setSelectedNote(null);
+    clearSelection();
     persist();
     selectBoards();
     draw();
@@ -2091,11 +2106,12 @@ body.dark .trash-preview{color:#f0ebe1}
 
   $('save').onclick = e => {
     e.preventDefault();
+    const textVal = $('text').value;
     if (draftNote) {
       draftNote.type = chosenType;
       draftNote.ruled = Boolean($('paperRuledInput').checked);
       draftNote.pinColor = chosenPinColor;
-      draftNote.text = previewTextValue;
+      draftNote.text = textVal;
       draftNote.color = chosen;
       draftNote.align = chosenAlign;
       draftNote.valign = chosenValign;
@@ -2115,7 +2131,7 @@ body.dark .trash-preview{color:#f0ebe1}
     n.type = chosenType;
     n.ruled = Boolean($('paperRuledInput').checked);
     n.pinColor = chosenPinColor;
-    n.text = previewTextValue;
+    n.text = textVal;
     n.color = chosen;
     n.align = chosenAlign;
     n.valign = chosenValign;
@@ -2135,7 +2151,7 @@ body.dark .trash-preview{color:#f0ebe1}
 
   $('newNote').onclick = openNewItemModal;
 
-  $('boards').onchange = e => { boardId = e.target.value; setSelectedNote(null); draw(); center(); };
+  $('boards').onchange = e => { boardId = e.target.value; clearSelection(); draw(); center(); };
   $('openNewBoardBtn').onclick = openNewBoardModal;
   $('openEditBoardBtn').onclick = openEditBoardModal;
   $('boardCancel').onclick = closeBoardModal;
@@ -2156,7 +2172,7 @@ body.dark .trash-preview{color:#f0ebe1}
       const b = { id: uid(), name: name.slice(0, 80), bg: chosenBoardBg };
       data.boards.push(b);
       boardId = b.id;
-      setSelectedNote(null);
+      clearSelection();
       persist();
       selectBoards();
       draw();
@@ -2234,11 +2250,11 @@ body.dark .trash-preview{color:#f0ebe1}
   viewport.addEventListener('pointerdown', e => {
     if (document.querySelector('.modal.show')) return;
     if (e.target.closest('.note') || e.target.closest('button')) return;
-    const hadSelected = selected !== null;
+    const hadSelected = selected !== null || selectedIds.size > 0;
     if (pointers.size === 0) {
       bgTap = { id: e.pointerId, x: e.clientX, y: e.clientY, time: Date.now(), hadSelected, moved: false };
     } else bgTap = null;
-    if (selected !== null) { setSelectedNote(null); }
+    if (hadSelected && !multiSelectMode) clearSelection();
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     viewport.setPointerCapture(e.pointerId);
     gesture = null;
@@ -2301,7 +2317,7 @@ body.dark .trash-preview{color:#f0ebe1}
       if (!confirm('Substituir todos os murais locais pelos dados do backup?')) return;
       data = clean;
       boardId = data.boards[0].id;
-      setSelectedNote(null);
+      clearSelection();
       closeSettingsModal();
       persist();
       selectBoards();
