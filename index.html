@@ -34,9 +34,9 @@ body.dark .tools button[aria-pressed=true],body.dark .note-actions button[aria-p
 body.dark .dialog{background:#252320;color:#f0ebe1}
 body.dark .tabs{background:#1b1a17}
 body.dark .tab-btn[aria-selected=true]{background:#2e2b27;color:#8cb4ff}
-body.dark .section-card,body.dark .choice-box,body.dark .trash-item,body.dark .search-bar,body.dark .preview-details,body.dark .section-details{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
+body.dark .section-card,body.dark .choice-box,body.dark .trash-item,body.dark .search-bar,body.dark .preview-card,body.dark .section-details{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
 body.dark .field input,body.dark .field textarea,body.dark .field select,body.dark .search-bar input{background:#1f1d1a;color:#f0ebe1;border-color:#4a453e}
-body.dark .meta-line,body.dark .trash-meta{color:#b5ada3}
+body.dark .meta-line,body.dark .trash-meta,body.dark .dialog-version{color:#b5ada3}
 body.dark .checklist-btn,body.dark .pos-btn,body.dark .font-btn{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
 body.dark .pos-btn[aria-pressed=true],body.dark .font-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 body.dark #status,body.dark .hint{background:#252320dd;color:#f0ebe1}
@@ -120,24 +120,25 @@ body.ui-hidden .note-actions{transform:translateY(calc(100% + 28px));opacity:0;p
 .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .note-actions .resize-icon{width:14px;height:14px;display:block}
 
-/* Dropdowns internos do modal (pré-visualização, hiperlink e foto) */
-.preview-details,.section-details{margin:10px 0 12px;border:1px solid #d6cdbf;border-radius:12px;background:#f5efe5;overflow:hidden}
-.preview-summary,.section-summary{list-style:none;cursor:pointer;padding:10px 12px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;user-select:none}
-.preview-summary::-webkit-details-marker,.section-summary::-webkit-details-marker{display:none}
-.preview-summary::after,.section-summary::after{content:"▾";font-size:14px;opacity:.75}
-.preview-details[open] .preview-summary::after,.section-details[open] .section-summary::after{content:"▴"}
+/* Pré-visualização fixa e dropdowns internos do modal */
+.preview-card{margin:10px 0 12px;border:1px solid #d6cdbf;border-radius:12px;background:#f5efe5;overflow:hidden}
+.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;min-height:186px}
+.section-details{margin:10px 0;border:1px solid #d6cdbf;border-radius:12px;background:#f5efe5;overflow:hidden}
+.section-summary{list-style:none;cursor:pointer;padding:10px 12px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.section-summary::-webkit-details-marker{display:none}
+.section-summary::after{content:"▾";font-size:14px;opacity:.75}
+.section-details[open] .section-summary::after{content:"▴"}
 .section-body{padding:10px 12px 12px;border-top:1px dashed #c9c0b4}
 .photo-preview-box{margin-top:8px;border-radius:10px;overflow:hidden;border:1px solid #c9c0b4;background:#fff;max-height:150px;display:flex;align-items:center;justify-content:center}
 .photo-preview-box img{display:block;max-width:100%;max-height:150px;object-fit:contain}
-.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;border-top:1px dashed #c9c0b4;min-height:168px}
 body.dark .preview-wrap,body.dark .section-body{background:#1b1a17;border-top-color:#4a453e}
 .note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:default;flex:0 0 auto;touch-action:auto;pointer-events:none}
 .note.note-preview .content{position:relative;padding:2px;overflow:hidden}
 
-/* Modal de recorte de foto */
-.crop-stage{position:relative;width:100%;height:280px;border-radius:12px;overflow:hidden;background:#141312;touch-action:none;user-select:none;border:1px solid #4a453e}
+/* Modal de recorte de foto com proporção fiel */
+.crop-stage{position:relative;width:100%;height:280px;border-radius:12px;overflow:hidden;background:#141312;touch-action:none;user-select:none;border:1px solid #4a453e;display:flex;align-items:center;justify-content:center}
 .crop-stage img{position:absolute;left:50%;top:50%;transform-origin:center;max-width:none;user-select:none;pointer-events:none}
-.crop-frame{position:absolute;inset:18px;border:2px dashed #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.52);border-radius:8px;pointer-events:none}
+.crop-mask{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px dashed #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.58);border-radius:8px;pointer-events:none}
 
 /* Controle retrátil de zoom, seleção múltipla e enquadramento */
 .tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;flex-direction:row;align-items:center;gap:6px;max-width:calc(100vw - 24px);z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform;font-family:system-ui,-apple-system,sans-serif}
@@ -157,8 +158,9 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .modal.show{display:flex}
 #cropModal{z-index:65}
 .dialog{background:#fffaf1;border-radius:16px;padding:18px;width:min(100%,460px);max-height:90dvh;overflow:auto;box-shadow:0 12px 35px #0003}
-.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
 .dialog-head h2{margin:0;font-size:20px}
+.dialog-version{margin:2px 0 0;font-size:11px;color:#6c6359;font-weight:500}
 .dialog-close-btn{flex:0 0 auto;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:12px;line-height:1}
 .dialog h2{margin:0 0 12px;font-size:20px}
 .dialog h3{margin:0 0 8px;font-size:15px}
@@ -291,7 +293,10 @@ body.dark .trash-preview{color:#f0ebe1}
 <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle">
   <div class="dialog">
     <div class="dialog-head">
-      <h2 id="settingsDialogTitle">Configurações</h2>
+      <div>
+        <h2 id="settingsDialogTitle">Configurações</h2>
+        <p class="dialog-version">V.20261220.225100</p>
+      </div>
       <button type="button" id="settingsClose" class="dialog-close-btn" aria-label="Fechar configurações" title="Fechar">×</button>
     </div>
     <div class="tabs" role="tablist" aria-label="Seções de configurações">
@@ -376,7 +381,6 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.224000</p>
     </div>
   </div>
 </div>
@@ -420,12 +424,12 @@ body.dark .trash-preview{color:#f0ebe1}
     </div>
     <div id="cropStage" class="crop-stage">
       <img id="cropImg" alt="Área de recorte">
-      <div class="crop-frame"></div>
+      <div id="cropMask" class="crop-mask"></div>
     </div>
     <label class="field">Zoom do recorte: <span id="cropZoomVal">1.0x</span>
       <input id="cropZoomInput" type="range" min="1" max="3" step="0.05" value="1" style="margin-top:8px;padding:0;accent-color:#315ac2">
     </label>
-    <p class="meta-line">Arraste a foto para posicionar dentro do quadro tracejado.</p>
+    <p class="meta-line">O quadro acompanha a proporção do item. Arraste a foto para enquadrar.</p>
     <div class="row" style="margin-top:12px">
       <button type="button" id="cropCancel">Cancelar</button>
       <button type="button" id="cropApply" class="primary">Aplicar recorte</button>
@@ -440,22 +444,45 @@ body.dark .trash-preview{color:#f0ebe1}
       <button type="button" class="tab-btn" role="tab" data-note-type="postit" aria-selected="true">Post-it</button>
       <button type="button" class="tab-btn" role="tab" data-note-type="paper" aria-selected="false">Papel</button>
     </div>
-    <div class="field">
-      <div class="field-head">
-        <label for="text" style="margin:0">Texto</label>
-        <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha atual" aria-label="Ativar ou desativar checklist na linha atual">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
-            <path d="M5 7.5l1.5 1.5L9 6"></path>
-            <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
-            <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
-            <line x1="13" y1="17" x2="21" y2="17"></line>
-          </svg>
-          Checklist
-        </button>
+
+    <div class="preview-card" aria-label="Pré-visualização ao vivo">
+      <div class="preview-wrap">
+        <div id="editPreviewCard" class="note note-preview">
+          <img id="editPreviewWallpaper" class="note-wallpaper" alt="" hidden>
+          <div id="editPreviewPin" class="pin" hidden></div>
+          <div id="editPreviewPhotoWrap" class="note-photo-wrap" hidden>
+            <img id="editPreviewPhoto" class="note-photo" alt="Foto do item">
+          </div>
+          <div id="editPreviewContent" class="content align-center valign-center">
+            <div id="editPreviewText" class="text"></div>
+          </div>
+          <div id="editPreviewLinkWrap" class="note-link-wrap" hidden></div>
+          <div id="editPreviewTags" class="note-tags" hidden></div>
+        </div>
       </div>
-      <textarea id="text" placeholder="Escreva aqui..."></textarea>
     </div>
+
+    <details id="textDetails" class="section-details" open>
+      <summary class="section-summary">Texto</summary>
+      <div class="section-body">
+        <div class="field-head">
+          <label for="text" style="margin:0;font-size:13px;font-weight:600">Conteúdo</label>
+          <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha atual" aria-label="Ativar ou desativar checklist na linha atual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
+              <path d="M5 7.5l1.5 1.5L9 6"></path>
+              <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
+              <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
+              <line x1="13" y1="17" x2="21" y2="17"></line>
+            </svg>
+            Checklist
+          </button>
+        </div>
+        <div class="field" style="margin:6px 0 0">
+          <textarea id="text" placeholder="Escreva aqui..."></textarea>
+        </div>
+      </div>
+    </details>
 
     <details id="linkDetails" class="section-details">
       <summary class="section-summary">Hiperlink</summary>
@@ -473,7 +500,7 @@ body.dark .trash-preview{color:#f0ebe1}
           <button type="button" id="photoCropBtn">Recortar foto</button>
           <button type="button" id="photoRemoveBtn" class="danger">Remover foto</button>
         </div>
-        <div class="choice-box" style="margin:10px 0">
+        <div id="photoWallpaperBox" class="choice-box" style="margin:10px 0" hidden>
           <label class="choice-option"><input type="checkbox" id="photoWallpaperInput"> Usar como papel de parede do item inteiro</label>
         </div>
         <div id="photoPreviewBox" class="photo-preview-box" hidden>
@@ -483,23 +510,6 @@ body.dark .trash-preview{color:#f0ebe1}
       </div>
     </details>
 
-    <details id="previewDetails" class="preview-details">
-      <summary class="preview-summary">Pré-visualização ao vivo</summary>
-      <div class="preview-wrap">
-        <div id="editPreviewCard" class="note note-preview">
-          <img id="editPreviewWallpaper" class="note-wallpaper" alt="" hidden>
-          <div id="editPreviewPin" class="pin" hidden></div>
-          <div id="editPreviewPhotoWrap" class="note-photo-wrap" hidden>
-            <img id="editPreviewPhoto" class="note-photo" alt="Foto do item">
-          </div>
-          <div id="editPreviewContent" class="content align-center valign-center">
-            <div id="editPreviewText" class="text"></div>
-          </div>
-          <div id="editPreviewLinkWrap" class="note-link-wrap" hidden></div>
-          <div id="editPreviewTags" class="note-tags" hidden></div>
-        </div>
-      </div>
-    </details>
     <div class="field">
       <span>Etiquetas</span>
       <div id="noteTagPicker" class="tag-picker"></div>
@@ -640,7 +650,7 @@ body.dark .trash-preview{color:#f0ebe1}
   let syncTimer = null;
   let lastUpdatedAt = 0;
 
-  let cropState = { active: false, src: '', panX: 0, panY: 0, zoom: 1, dragStart: null };
+  let cropState = { active: false, src: '', panX: 0, panY: 0, zoom: 1, dragStart: null, frameW: 200, frameH: 180, imgW: 1, imgH: 1 };
 
   const uid = () => (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
     ? crypto.randomUUID()
@@ -669,7 +679,7 @@ body.dark .trash-preview{color:#f0ebe1}
     return sanitizeUrl(s);
   }
 
-  function compressImageFile(file, maxDim = 900, quality = 0.8) {
+  function compressImageFile(file, maxDim = 1200, quality = 0.85) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -702,21 +712,71 @@ body.dark .trash-preview{color:#f0ebe1}
     });
   }
 
+  function computeCropFrameSize() {
+    const stage = $('cropStage');
+    const stageW = stage ? (stage.clientWidth || 340) : 340;
+    const stageH = stage ? (stage.clientHeight || 280) : 280;
+    const maxW = Math.max(80, stageW - 32);
+    const maxH = Math.max(80, stageH - 32);
+
+    let targetRatio;
+    if (chosenPhotoWallpaper) {
+      targetRatio = Math.max(130, previewSize.w) / Math.max(120, previewSize.h);
+    } else {
+      const cardW = Math.max(130, previewSize.w);
+      const cardH = Math.max(120, previewSize.h);
+      const slotW = Math.max(80, cardW - 24);
+      const slotH = Math.max(50, Math.min(140, cardH * 0.48));
+      targetRatio = slotW / slotH;
+    }
+
+    let fw = maxW;
+    let fh = fw / targetRatio;
+    if (fh > maxH) {
+      fh = maxH;
+      fw = fh * targetRatio;
+    }
+    cropState.frameW = Math.round(fw);
+    cropState.frameH = Math.round(fh);
+    const mask = $('cropMask');
+    if (mask) {
+      mask.style.width = cropState.frameW + 'px';
+      mask.style.height = cropState.frameH + 'px';
+    }
+  }
+
   function applyCropTransform() {
     const img = $('cropImg');
     if (!img) return;
-    img.style.transform = `translate(calc(-50% + ${cropState.panX}px), calc(-50% + ${cropState.panY}px)) scale(${cropState.zoom})`;
+    const baseScale = Math.max(cropState.frameW / cropState.imgW, cropState.frameH / cropState.imgH);
+    const dispW = cropState.imgW * baseScale * cropState.zoom;
+    const dispH = cropState.imgH * baseScale * cropState.zoom;
+    img.style.width = dispW + 'px';
+    img.style.height = dispH + 'px';
+    img.style.transform = `translate(calc(-50% + ${cropState.panX}px), calc(-50% + ${cropState.panY}px))`;
   }
 
   function openCropModal(src) {
     if (!src) return;
-    cropState = { active: true, src, panX: 0, panY: 0, zoom: 1, dragStart: null };
+    cropState = { active: true, src, panX: 0, panY: 0, zoom: 1, dragStart: null, frameW: 200, frameH: 180, imgW: 1, imgH: 1 };
     const img = $('cropImg');
-    img.src = src;
     $('cropZoomInput').value = '1';
     $('cropZoomVal').textContent = '1.0x';
-    applyCropTransform();
     $('cropModal').classList.add('show');
+    requestAnimationFrame(() => {
+      computeCropFrameSize();
+      img.onload = () => {
+        cropState.imgW = img.naturalWidth || 1;
+        cropState.imgH = img.naturalHeight || 1;
+        applyCropTransform();
+      };
+      img.src = src;
+      if (img.complete && img.naturalWidth) {
+        cropState.imgW = img.naturalWidth;
+        cropState.imgH = img.naturalHeight;
+        applyCropTransform();
+      }
+    });
   }
 
   function closeCropModal() {
@@ -1157,6 +1217,7 @@ body.dark .trash-preview{color:#f0ebe1}
     const img = $('photoPreviewImg');
     const remBtn = $('photoRemoveBtn');
     const cropBtn = $('photoCropBtn');
+    const wpBox = $('photoWallpaperBox');
     const wpCb = $('photoWallpaperInput');
     if (!box || !img) return;
     if (chosenPhoto) {
@@ -1164,12 +1225,14 @@ body.dark .trash-preview{color:#f0ebe1}
       box.hidden = false;
       if (remBtn) remBtn.disabled = false;
       if (cropBtn) cropBtn.disabled = false;
+      if (wpBox) wpBox.hidden = false;
       if (wpCb) { wpCb.disabled = false; wpCb.checked = Boolean(chosenPhotoWallpaper); }
     } else {
       img.removeAttribute('src');
       box.hidden = true;
       if (remBtn) remBtn.disabled = true;
       if (cropBtn) cropBtn.disabled = true;
+      if (wpBox) wpBox.hidden = true;
       if (wpCb) { wpCb.disabled = true; wpCb.checked = false; }
     }
   }
@@ -1869,7 +1932,7 @@ body.dark .trash-preview{color:#f0ebe1}
     renderEditPreview();
   });
 
-  /* Recorte interativo */
+  /* Recorte interativo com proporção fiel */
   $('cropStage').addEventListener('pointerdown', e => {
     if (!cropState.active) return;
     e.preventDefault();
@@ -1895,32 +1958,33 @@ body.dark .trash-preview{color:#f0ebe1}
   $('cropApply').onclick = () => {
     const img = $('cropImg');
     const stage = $('cropStage');
-    if (!img || !stage || !img.naturalWidth || !img.naturalHeight) { closeCropModal(); return; }
+    if (!img || !stage || !cropState.imgW || !cropState.imgH) { closeCropModal(); return; }
     const stageRect = stage.getBoundingClientRect();
-    const frameInset = 18;
-    const frameW = Math.max(40, stageRect.width - frameInset * 2);
-    const frameH = Math.max(40, stageRect.height - frameInset * 2);
+    const frameLeft = (stageRect.width - cropState.frameW) / 2;
+    const frameTop = (stageRect.height - cropState.frameH) / 2;
 
-    const baseScale = Math.max(frameW / img.naturalWidth, frameH / img.naturalHeight);
-    const dispW = img.naturalWidth * baseScale * cropState.zoom;
-    const dispH = img.naturalHeight * baseScale * cropState.zoom;
+    const baseScale = Math.max(cropState.frameW / cropState.imgW, cropState.frameH / cropState.imgH);
+    const dispW = cropState.imgW * baseScale * cropState.zoom;
+    const dispH = cropState.imgH * baseScale * cropState.zoom;
     const imgLeft = stageRect.width / 2 + cropState.panX - dispW / 2;
     const imgTop = stageRect.height / 2 + cropState.panY - dispH / 2;
 
-    const sx = clamp((frameInset - imgLeft) / (dispW / img.naturalWidth), 0, img.naturalWidth);
-    const sy = clamp((frameInset - imgTop) / (dispH / img.naturalHeight), 0, img.naturalHeight);
-    const sw = clamp(frameW / (dispW / img.naturalWidth), 1, img.naturalWidth - sx);
-    const sh = clamp(frameH / (dispH / img.naturalHeight), 1, img.naturalHeight - sy);
+    const scaleX = dispW / cropState.imgW;
+    const scaleY = dispH / cropState.imgH;
+    const sx = clamp((frameLeft - imgLeft) / scaleX, 0, cropState.imgW);
+    const sy = clamp((frameTop - imgTop) / scaleY, 0, cropState.imgH);
+    const sw = clamp(cropState.frameW / scaleX, 1, cropState.imgW - sx);
+    const sh = clamp(cropState.frameH / scaleY, 1, cropState.imgH - sy);
 
-    const outW = Math.min(900, Math.max(1, Math.round(sw)));
-    const outH = Math.min(900, Math.max(1, Math.round(sh)));
+    const outW = Math.min(1200, Math.max(1, Math.round(cropState.frameW * 3)));
+    const outH = Math.min(1200, Math.max(1, Math.round(cropState.frameH * 3)));
     const canvas = document.createElement('canvas');
     canvas.width = outW;
     canvas.height = outH;
     const ctx = canvas.getContext('2d');
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
     try {
-      chosenPhoto = canvas.toDataURL('image/jpeg', 0.84);
+      chosenPhoto = canvas.toDataURL('image/jpeg', 0.86);
       updatePhotoPreviewUI();
       renderEditPreview();
     } catch (e) {}
@@ -1930,9 +1994,6 @@ body.dark .trash-preview{color:#f0ebe1}
   $('text').addEventListener('input', () => renderEditPreview());
   $('linkUrlInput').addEventListener('input', () => renderEditPreview());
   $('linkLabelInput').addEventListener('input', () => renderEditPreview());
-  $('previewDetails').addEventListener('toggle', e => {
-    if (e.target.open) renderEditPreview();
-  });
 
   $('paperRuledInput').addEventListener('change', e => {
     chosenRuled = Boolean(e.target.checked);
@@ -1991,6 +2052,7 @@ body.dark .trash-preview{color:#f0ebe1}
     $('linkLabelInput').value = n.linkLabel || '';
     chosenPhoto = sanitizePhoto(n.photo || '');
     chosenPhotoWallpaper = Boolean(n.photoWallpaper && chosenPhoto);
+    $('textDetails').open = true;
     $('linkDetails').open = Boolean(n.linkUrl || n.linkLabel);
     $('photoDetails').open = Boolean(chosenPhoto);
     updatePhotoPreviewUI();
@@ -2004,7 +2066,6 @@ body.dark .trash-preview{color:#f0ebe1}
     chosenValign = valigns.includes(n.valign) ? n.valign : 'center';
     chosenFont = fonts.some(f => f.id === n.font) ? n.font : 'system';
     chosenTags = Array.isArray(n.tags) ? [...n.tags] : [];
-    $('previewDetails').open = false;
     updateNoteTypeUI();
     updatePosButtons();
     drawFontButtons();
@@ -2051,6 +2112,7 @@ body.dark .trash-preview{color:#f0ebe1}
     $('linkLabelInput').value = '';
     chosenPhoto = '';
     chosenPhotoWallpaper = false;
+    $('textDetails').open = true;
     $('linkDetails').open = false;
     $('photoDetails').open = false;
     updatePhotoPreviewUI();
@@ -2063,7 +2125,6 @@ body.dark .trash-preview{color:#f0ebe1}
     chosenValign = draftNote.valign;
     chosenFont = draftNote.font;
     chosenTags = [];
-    $('previewDetails').open = false;
     updateNoteTypeUI();
     updatePosButtons();
     drawFontButtons();
