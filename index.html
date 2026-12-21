@@ -66,28 +66,28 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note::before{left:4px;transform:translateZ(-1px) rotate(-3deg)}
 .note::after{right:4px;transform:translateZ(-1px) rotate(3deg)}
 .note.paper{border-radius:3px;padding:28px 16px 14px;background-image:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 100%);box-shadow:0 3px 8px rgba(41,37,30,.14),0 1px 2px rgba(41,37,30,.1)}
-.note.paper.ruled{padding-left:24px;background-image:linear-gradient(90deg,transparent 19px,rgba(214,69,65,.28) 19px,rgba(214,69,65,.28) 20.5px,transparent 20.5px),repeating-linear-gradient(180deg,transparent 0px,transparent 21px,rgba(66,118,186,.24) 21px,rgba(66,118,186,.24) 22px),linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 100%);background-position:0 0,0 28px,0 0}
+.note.paper.ruled{padding-left:24px;background-image:linear-gradient(90deg,transparent 19px,rgba(214,69,65,.28) 19px,rgba(214,69,65,.28) 20.5px,transparent 20.5px),repeating-linear-gradient(180deg,transparent 0px,transparent 22px,rgba(66,118,186,.24) 22px,rgba(66,118,186,.24) 23px),linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 100%);background-size:100% 100%,100% 23px,100% 100%;background-repeat:no-repeat,repeat-y,no-repeat;background-position:0 0,0 28px,0 0}
 .note.paper::before,.note.paper::after{height:8px;bottom:1px;opacity:.65}
 .note .pin{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ff7b7b 0%,var(--pin-color,#d63636) 55%,#7a1414 100%);box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.55);pointer-events:none;z-index:4}
 .note .pin::after{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:2px;height:4px;background:rgba(0,0,0,.22);border-radius:1px;filter:blur(.5px)}
 .note.selected{outline:3px solid #315ac2;outline-offset:4px;box-shadow:0 0 0 6px rgba(49,90,194,.18),0 10px 24px rgba(41,37,30,.2)}
 .note .handle{position:absolute;top:0;left:0;right:0;height:24px;cursor:grab;z-index:3}
-.note .note-photo-wrap{position:relative;flex:0 0 auto;margin-bottom:6px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.06);max-height:52%;display:flex;align-items:center;justify-content:center;z-index:1}
-.note .note-photo{display:block;width:100%;height:100%;max-height:140px;object-fit:cover;pointer-events:none}
+.note .note-photo-wrap{position:relative;flex:0 1 auto;min-height:0;margin-bottom:6px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.06);max-height:46%;display:flex;align-items:center;justify-content:center;z-index:1}
+.note .note-photo{display:block;width:100%;height:100%;max-height:100%;object-fit:cover;pointer-events:none}
 .note.has-wallpaper .note-photo-wrap{display:none}
 .note .note-wallpaper{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
 .note.has-wallpaper .content,.note.has-wallpaper .note-link-wrap,.note.has-wallpaper .note-tags{position:relative;z-index:2}
 .note.has-wallpaper .content{text-shadow:0 1px 3px rgba(255,255,255,.85)}
 .note.has-wallpaper .note-link{background:rgba(255,255,255,.88)}
 .note.has-wallpaper .tag-chip{background:rgba(255,255,255,.85)}
-.note .content{position:relative;z-index:1;overflow:hidden;font-size:18px;line-height:1.12;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
+.note .content{position:relative;z-index:1;overflow:hidden;font-size:18px;line-height:1.12;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
 .note .content.valign-top{align-items:flex-start}
 .note .content.valign-center{align-items:center}
 .note .content.valign-bottom{align-items:flex-end}
 .note .content.align-left{text-align:left;justify-content:flex-start}
 .note .content.align-center{text-align:center;justify-content:center}
 .note .content.align-right{text-align:right;justify-content:flex-end}
-.note .content .text{max-width:100%;min-width:0;white-space:pre-wrap;word-break:normal;overflow-wrap:normal}
+.note .content .text{max-width:100%;max-height:100%;min-width:0;white-space:pre-wrap;word-break:normal;overflow-wrap:normal}
 .note .content .text.has-checklist{white-space:normal;display:flex;flex-direction:column;gap:0.18em;width:fit-content;max-width:100%;margin:0 auto}
 .note .content.align-left .text.has-checklist{margin-left:0;margin-right:auto}
 .note .content.align-right .text.has-checklist{margin-left:auto;margin-right:0}
@@ -98,12 +98,12 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .check-line span{flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}
 .note .check-line.checked span{text-decoration:line-through;opacity:0.6}
 .note .plain-line{width:max-content;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
-.note .note-link-wrap{position:relative;z-index:2;margin-top:6px;display:flex;justify-content:center}
+.note .note-link-wrap{position:relative;z-index:2;flex:0 0 auto;margin-top:6px;display:flex;justify-content:center}
 .note .content.align-left .note-link-wrap{justify-content:flex-start}
 .note .content.align-right .note-link-wrap{justify-content:flex-end}
 .note .note-link{font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:700;color:#1d4ed8;background:rgba(255,255,255,.72);border:1px solid rgba(29,78,216,.28);border-radius:999px;padding:2px 8px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto}
 .note .note-link:hover{background:rgba(255,255,255,.95);text-decoration:underline}
-.note .note-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;justify-content:center}
+.note .note-tags{position:relative;z-index:2;flex:0 0 auto;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;justify-content:center}
 .note .tag-chip{font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.09);color:#2c2623;line-height:1.2}
 .note .resize{position:absolute;touch-action:none;z-index:4;display:none}
 .note.selected.resizing .resize{display:block}
@@ -295,7 +295,7 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="dialog-head">
       <div>
         <h2 id="settingsDialogTitle">Configurações</h2>
-        <p class="dialog-version">V.20261221.000310</p>
+        <p class="dialog-version">V.20261221.003200</p>
       </div>
       <button type="button" id="settingsClose" class="dialog-close-btn" aria-label="Fechar configurações" title="Fechar">×</button>
     </div>
@@ -768,7 +768,7 @@ body.dark .trash-preview{color:#f0ebe1}
       const cardW = Math.max(130, previewSize.w);
       const cardH = Math.max(120, previewSize.h);
       const slotW = Math.max(80, cardW - 24);
-      const slotH = Math.max(50, Math.min(140, cardH * 0.48));
+      const slotH = Math.max(50, Math.min(140, cardH * 0.46));
       targetRatio = slotW / slotH;
     }
 
@@ -1347,7 +1347,6 @@ body.dark .trash-preview{color:#f0ebe1}
     textNode.style.fontFamily = fontStack;
     const sampleNote = { text: ta ? ta.value : '' };
     renderNoteText(textNode, sampleNote);
-    fitText(content, textNode, sampleNote);
 
     if (linkWrap) {
       linkWrap.replaceChildren();
@@ -1372,6 +1371,12 @@ body.dark .trash-preview{color:#f0ebe1}
         tagsEl.hidden = true;
       }
     }
+
+    fitText(content, textNode, sampleNote);
+    if (photoImg && hasPhoto && !isWallpaper && !photoImg.complete) {
+      photoImg.onload = () => fitText(content, textNode, sampleNote);
+    }
+    requestAnimationFrame(() => fitText(content, textNode, sampleNote));
   }
 
   function drawFontButtons() {
@@ -1494,7 +1499,7 @@ body.dark .trash-preview{color:#f0ebe1}
     }
 
     const maxW = Math.max(24, box.clientWidth - 6);
-    const maxH = Math.max(24, box.clientHeight - 6);
+    const maxH = Math.max(16, box.clientHeight - 4);
 
     if (!hasCheck) {
       const longestWord = raw.split(/\s+/).reduce((m, w) => Math.max(m, w.length), 1);
@@ -1507,13 +1512,13 @@ body.dark .trash-preview{color:#f0ebe1}
         candidates.add(wrapTextByWords(raw, cols));
       }
 
-      let bestFont = 10;
+      let bestFont = 8;
       let bestText = raw;
 
       for (const candidate of candidates) {
         text.textContent = candidate;
-        let lo = 10;
-        let hi = Math.min(72, Math.max(36, Math.floor(maxH * 0.6)));
+        let lo = 8;
+        let hi = Math.min(72, Math.max(24, Math.floor(maxH * 0.72)));
         for (let i = 0; i < 12; i++) {
           const mid = (lo + hi) / 2;
           text.style.fontSize = mid + 'px';
@@ -1535,8 +1540,8 @@ body.dark .trash-preview{color:#f0ebe1}
       return;
     }
 
-    let lo = 9;
-    let hi = Math.min(36, Math.max(16, Math.floor(maxH * 0.45)));
+    let lo = 8;
+    let hi = Math.min(36, Math.max(14, Math.floor(maxH * 0.5)));
     const lines = Array.from(text.querySelectorAll('.check-line, .plain-line'));
 
     for (let i = 0; i < 14; i++) {
@@ -1657,6 +1662,7 @@ body.dark .trash-preview{color:#f0ebe1}
         }
         el.append(bar);
 
+        let inlinePhotoImg = null;
         if (photoSrc) {
           if (isWallpaper) {
             const wp = document.createElement('img');
@@ -1670,6 +1676,7 @@ body.dark .trash-preview{color:#f0ebe1}
             img.className = 'note-photo';
             img.src = photoSrc;
             img.alt = 'Foto do item';
+            inlinePhotoImg = img;
             pWrap.append(img);
             el.append(pWrap);
           }
@@ -1699,6 +1706,9 @@ body.dark .trash-preview{color:#f0ebe1}
 
         world.append(el);
         fitText(content, textNode, n);
+        if (inlinePhotoImg && !inlinePhotoImg.complete) {
+          inlinePhotoImg.addEventListener('load', () => fitText(content, textNode, n), { once: true });
+        }
       } catch (e) {}
     });
     updateNoteActionsUI();
