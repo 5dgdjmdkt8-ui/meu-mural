@@ -60,9 +60,9 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 #viewport.corkboard{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.26) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.28) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.22) 1.6px,transparent 1.8px),radial-gradient(rgba(92,55,21,.16) .9px,transparent 1px);box-shadow:inset 0 0 28px rgba(58,34,12,.35)}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;width:1px;height:1px}
 
-.note{position:absolute;display:flex;flex-direction:column;border-radius:2px 2px 14px 14px / 2px 2px 4px 4px;padding:14px 12px 12px;transform-origin:center;transform-style:preserve-3d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;color:#221f1c;background-image:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.015) 14%,rgba(255,255,255,0) 24%,rgba(255,255,255,.22) 86%,rgba(0,0,0,.02) 100%);box-shadow:0 2px 4px rgba(41,37,30,.12),inset 0 1px 0 rgba(255,255,255,.5)}
+.note{position:absolute;display:flex;flex-direction:column;overflow:hidden;border-radius:2px 2px 14px 14px / 2px 2px 4px 4px;padding:14px 12px 12px;transform-origin:center;transform-style:preserve-3d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;color:#221f1c;background-image:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.015) 14%,rgba(255,255,255,0) 24%,rgba(255,255,255,.22) 86%,rgba(0,0,0,.02) 100%);box-shadow:0 2px 4px rgba(41,37,30,.12),inset 0 1px 0 rgba(255,255,255,.5)}
 .note:active{cursor:grabbing}
-.note::before,.note::after{content:"";position:absolute;bottom:2px;width:46%;height:14px;background:radial-gradient(ellipse at center,rgba(35,30,22,.28) 0%,rgba(35,30,22,.12) 45%,transparent 75%);filter:blur(3px);pointer-events:none}
+.note::before,.note::after{content:"";position:absolute;bottom:2px;width:46%;height:14px;background:radial-gradient(ellipse at center,rgba(35,30,22,.28) 0%,rgba(35,30,22,.12) 45%,transparent 75%);filter:blur(3px);pointer-events:none;z-index:0}
 .note::before{left:4px;transform:translateZ(-1px) rotate(-3deg)}
 .note::after{right:4px;transform:translateZ(-1px) rotate(3deg)}
 .note.paper{border-radius:3px;padding:28px 16px 14px;background-image:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 100%);box-shadow:0 3px 8px rgba(41,37,30,.14),0 1px 2px rgba(41,37,30,.1)}
@@ -71,10 +71,16 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .pin{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ff7b7b 0%,var(--pin-color,#d63636) 55%,#7a1414 100%);box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.55);pointer-events:none;z-index:4}
 .note .pin::after{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:2px;height:4px;background:rgba(0,0,0,.22);border-radius:1px;filter:blur(.5px)}
 .note.selected{outline:3px solid #315ac2;outline-offset:4px;box-shadow:0 0 0 6px rgba(49,90,194,.18),0 10px 24px rgba(41,37,30,.2)}
-.note .handle{position:absolute;top:0;left:0;right:0;height:24px;cursor:grab;z-index:1}
-.note .note-photo-wrap{flex:0 0 auto;margin-bottom:6px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.06);max-height:52%;display:flex;align-items:center;justify-content:center}
+.note .handle{position:absolute;top:0;left:0;right:0;height:24px;cursor:grab;z-index:3}
+.note .note-photo-wrap{position:relative;flex:0 0 auto;margin-bottom:6px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.06);max-height:52%;display:flex;align-items:center;justify-content:center;z-index:1}
 .note .note-photo{display:block;width:100%;height:100%;max-height:140px;object-fit:cover;pointer-events:none}
-.note .content{overflow:hidden;font-size:18px;line-height:1.12;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
+.note.has-wallpaper .note-photo-wrap{display:none}
+.note .note-wallpaper{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+.note.has-wallpaper .content,.note.has-wallpaper .note-link-wrap,.note.has-wallpaper .note-tags{position:relative;z-index:2}
+.note.has-wallpaper .content{text-shadow:0 1px 3px rgba(255,255,255,.85)}
+.note.has-wallpaper .note-link{background:rgba(255,255,255,.88)}
+.note.has-wallpaper .tag-chip{background:rgba(255,255,255,.85)}
+.note .content{position:relative;z-index:1;overflow:hidden;font-size:18px;line-height:1.12;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
 .note .content.valign-top{align-items:flex-start}
 .note .content.valign-center{align-items:center}
 .note .content.valign-bottom{align-items:flex-end}
@@ -92,18 +98,18 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .check-line span{flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}
 .note .check-line.checked span{text-decoration:line-through;opacity:0.6}
 .note .plain-line{width:max-content;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
-.note .note-link-wrap{margin-top:6px;display:flex;justify-content:center}
+.note .note-link-wrap{position:relative;z-index:2;margin-top:6px;display:flex;justify-content:center}
 .note .content.align-left .note-link-wrap{justify-content:flex-start}
 .note .content.align-right .note-link-wrap{justify-content:flex-end}
 .note .note-link{font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:700;color:#1d4ed8;background:rgba(255,255,255,.72);border:1px solid rgba(29,78,216,.28);border-radius:999px;padding:2px 8px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto}
 .note .note-link:hover{background:rgba(255,255,255,.95);text-decoration:underline}
-.note .note-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;justify-content:center}
+.note .note-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;justify-content:center}
 .note .tag-chip{font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.09);color:#2c2623;line-height:1.2}
-.note .resize{position:absolute;touch-action:none;z-index:2;display:none}
+.note .resize{position:absolute;touch-action:none;z-index:4;display:none}
 .note.selected.resizing .resize{display:block}
-.note .resize.right{right:-7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ew-resize;z-index:3}
-.note .resize.bottom{bottom:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ns-resize;z-index:3}
-.note .resize.corner{right:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:nwse-resize;z-index:3}
+.note .resize.right{right:-7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ew-resize;z-index:5}
+.note .resize.bottom{bottom:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ns-resize;z-index:5}
+.note .resize.corner{right:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:nwse-resize;z-index:5}
 .note .resize::before{content:"";position:absolute;inset:-8px}
 
 /* Ações do item selecionado na parte inferior direita */
@@ -128,6 +134,11 @@ body.dark .preview-wrap,body.dark .section-body{background:#1b1a17;border-top-co
 .note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:default;flex:0 0 auto;touch-action:auto;pointer-events:none}
 .note.note-preview .content{position:relative;padding:2px;overflow:hidden}
 
+/* Modal de recorte de foto */
+.crop-stage{position:relative;width:100%;height:280px;border-radius:12px;overflow:hidden;background:#141312;touch-action:none;user-select:none;border:1px solid #4a453e}
+.crop-stage img{position:absolute;left:50%;top:50%;transform-origin:center;max-width:none;user-select:none;pointer-events:none}
+.crop-frame{position:absolute;inset:18px;border:2px dashed #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.52);border-radius:8px;pointer-events:none}
+
 /* Controle retrátil de zoom, seleção múltipla e enquadramento */
 .tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform;font-family:system-ui,-apple-system,sans-serif}
 body.ui-hidden .tools{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
@@ -144,6 +155,7 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 
 .modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:center;z-index:50;padding:calc(16px + env(safe-area-inset-top)) 14px 14px;overflow-y:auto;font-family:system-ui,-apple-system,sans-serif}
 .modal.show{display:flex}
+#cropModal{z-index:65}
 .dialog{background:#fffaf1;border-radius:16px;padding:18px;width:min(100%,460px);max-height:90dvh;overflow:auto;box-shadow:0 12px 35px #0003}
 .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .dialog-head h2{margin:0;font-size:20px}
@@ -364,7 +376,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.221500</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.223000</p>
     </div>
   </div>
 </div>
@@ -396,6 +408,27 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="row" style="margin-top:14px">
       <button type="button" id="deleteBoardCancel">Cancelar</button>
       <button type="button" id="deleteBoardConfirm" class="danger">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div id="cropModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cropDialogTitle">
+  <div class="dialog">
+    <div class="dialog-head">
+      <h2 id="cropDialogTitle">Recortar foto</h2>
+      <button type="button" id="cropClose" class="dialog-close-btn" aria-label="Fechar recorte" title="Fechar">×</button>
+    </div>
+    <div id="cropStage" class="crop-stage">
+      <img id="cropImg" alt="Área de recorte">
+      <div class="crop-frame"></div>
+    </div>
+    <label class="field">Zoom do recorte: <span id="cropZoomVal">1.0x</span>
+      <input id="cropZoomInput" type="range" min="1" max="3" step="0.05" value="1" style="margin-top:8px;padding:0;accent-color:#315ac2">
+    </label>
+    <p class="meta-line">Arraste a foto para posicionar dentro do quadro tracejado.</p>
+    <div class="row" style="margin-top:12px">
+      <button type="button" id="cropCancel">Cancelar</button>
+      <button type="button" id="cropApply" class="primary">Aplicar recorte</button>
     </div>
   </div>
 </div>
@@ -437,7 +470,11 @@ body.dark .trash-preview{color:#f0ebe1}
       <div class="section-body">
         <div class="row">
           <button type="button" id="photoPickBtn">Escolher foto</button>
+          <button type="button" id="photoCropBtn">Recortar foto</button>
           <button type="button" id="photoRemoveBtn" class="danger">Remover foto</button>
+        </div>
+        <div class="choice-box" style="margin:10px 0">
+          <label class="choice-option"><input type="checkbox" id="photoWallpaperInput"> Usar como papel de parede do item inteiro</label>
         </div>
         <div id="photoPreviewBox" class="photo-preview-box" hidden>
           <img id="photoPreviewImg" alt="Pré-visualização da foto">
@@ -450,6 +487,7 @@ body.dark .trash-preview{color:#f0ebe1}
       <summary class="preview-summary">Pré-visualização ao vivo</summary>
       <div class="preview-wrap">
         <div id="editPreviewCard" class="note note-preview">
+          <img id="editPreviewWallpaper" class="note-wallpaper" alt="" hidden>
           <div id="editPreviewPin" class="pin" hidden></div>
           <div id="editPreviewPhotoWrap" class="note-photo-wrap" hidden>
             <img id="editPreviewPhoto" class="note-photo" alt="Foto do item">
@@ -593,6 +631,7 @@ body.dark .trash-preview{color:#f0ebe1}
   let chosenFont = 'system';
   let chosenTags = [];
   let chosenPhoto = '';
+  let chosenPhotoWallpaper = false;
   let previewSize = { w: 200, h: 180 };
   let searchQuery = '';
   let gesture = null;
@@ -600,6 +639,8 @@ body.dark .trash-preview{color:#f0ebe1}
   let bgTap = null;
   let syncTimer = null;
   let lastUpdatedAt = 0;
+
+  let cropState = { active: false, src: '', panX: 0, panY: 0, zoom: 1, dragStart: null };
 
   const uid = () => (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
     ? crypto.randomUUID()
@@ -659,6 +700,29 @@ body.dark .trash-preview{color:#f0ebe1}
       reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
       reader.readAsDataURL(file);
     });
+  }
+
+  function applyCropTransform() {
+    const img = $('cropImg');
+    if (!img) return;
+    img.style.transform = `translate(calc(-50% + ${cropState.panX}px), calc(-50% + ${cropState.panY}px)) scale(${cropState.zoom})`;
+  }
+
+  function openCropModal(src) {
+    if (!src) return;
+    cropState = { active: true, src, panX: 0, panY: 0, zoom: 1, dragStart: null };
+    const img = $('cropImg');
+    img.src = src;
+    $('cropZoomInput').value = '1';
+    $('cropZoomVal').textContent = '1.0x';
+    applyCropTransform();
+    $('cropModal').classList.add('show');
+  }
+
+  function closeCropModal() {
+    $('cropModal').classList.remove('show');
+    cropState.active = false;
+    cropState.dragStart = null;
   }
 
   function createLinkChip(noteData) {
@@ -823,6 +887,7 @@ body.dark .trash-preview{color:#f0ebe1}
           linkUrl: sanitizeUrl(n.linkUrl || ''),
           linkLabel: String(n.linkLabel || '').trim().slice(0, 80),
           photo: sanitizePhoto(n.photo || ''),
+          photoWallpaper: Boolean(n.photoWallpaper),
           type: isPaper ? 'paper' : 'postit',
           color: (palette.includes(n.color) || isHexColor(n.color)) ? n.color : palette[0],
           pinColor: pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0],
@@ -851,6 +916,7 @@ body.dark .trash-preview{color:#f0ebe1}
             linkUrl: sanitizeUrl(n.linkUrl || ''),
             linkLabel: String(n.linkLabel || '').trim().slice(0, 80),
             photo: sanitizePhoto(n.photo || ''),
+            photoWallpaper: Boolean(n.photoWallpaper),
             type: n.type === 'paper' ? 'paper' : 'postit',
             color: (colors.includes(n.color) || paperColors.includes(n.color) || isHexColor(n.color)) ? n.color : colors[0],
             tags: Array.isArray(n.tags) ? n.tags : [],
@@ -1090,21 +1156,28 @@ body.dark .trash-preview{color:#f0ebe1}
     const box = $('photoPreviewBox');
     const img = $('photoPreviewImg');
     const remBtn = $('photoRemoveBtn');
+    const cropBtn = $('photoCropBtn');
+    const wpCb = $('photoWallpaperInput');
     if (!box || !img) return;
     if (chosenPhoto) {
       img.src = chosenPhoto;
       box.hidden = false;
       if (remBtn) remBtn.disabled = false;
+      if (cropBtn) cropBtn.disabled = false;
+      if (wpCb) { wpCb.disabled = false; wpCb.checked = Boolean(chosenPhotoWallpaper); }
     } else {
       img.removeAttribute('src');
       box.hidden = true;
       if (remBtn) remBtn.disabled = true;
+      if (cropBtn) cropBtn.disabled = true;
+      if (wpCb) { wpCb.disabled = true; wpCb.checked = false; }
     }
   }
 
   function renderEditPreview() {
     const card = $('editPreviewCard');
     const pin = $('editPreviewPin');
+    const wpImg = $('editPreviewWallpaper');
     const photoWrap = $('editPreviewPhotoWrap');
     const photoImg = $('editPreviewPhoto');
     const content = $('editPreviewContent');
@@ -1123,8 +1196,10 @@ body.dark .trash-preview{color:#f0ebe1}
     card.style.height = prevH + 'px';
 
     const isPaper = chosenType === 'paper';
+    const isWallpaper = Boolean(chosenPhoto && chosenPhotoWallpaper);
     card.classList.toggle('paper', isPaper);
-    card.classList.toggle('ruled', isPaper && Boolean(chosenRuled));
+    card.classList.toggle('ruled', isPaper && Boolean(chosenRuled) && !isWallpaper);
+    card.classList.toggle('has-wallpaper', isWallpaper);
     card.style.backgroundColor = chosen;
 
     if (pin) {
@@ -1132,8 +1207,18 @@ body.dark .trash-preview{color:#f0ebe1}
       pin.style.setProperty('--pin-color', chosenPinColor);
     }
 
+    if (wpImg) {
+      if (isWallpaper) {
+        wpImg.src = chosenPhoto;
+        wpImg.hidden = false;
+      } else {
+        wpImg.removeAttribute('src');
+        wpImg.hidden = true;
+      }
+    }
+
     if (photoWrap && photoImg) {
-      if (chosenPhoto) {
+      if (chosenPhoto && !isWallpaper) {
         photoImg.src = chosenPhoto;
         photoWrap.hidden = false;
       } else {
@@ -1385,11 +1470,14 @@ body.dark .trash-preview{color:#f0ebe1}
         const isPaper = n.type === 'paper';
         const palette = isPaper ? paperColors : colors;
         const bgColor = (palette.includes(n.color) || isHexColor(n.color)) ? n.color : palette[0];
+        const photoSrc = sanitizePhoto(n.photo);
+        const isWallpaper = Boolean(photoSrc && n.photoWallpaper);
         const cls = ['note'];
         if (isPaper) {
           cls.push('paper');
-          if (n.ruled) cls.push('ruled');
+          if (n.ruled && !isWallpaper) cls.push('ruled');
         }
+        if (isWallpaper) cls.push('has-wallpaper');
         const isSel = multiSelectMode ? selectedIds.has(n.id) : (selected === n.id);
         if (isSel) {
           cls.push('selected');
@@ -1455,15 +1543,22 @@ body.dark .trash-preview{color:#f0ebe1}
         }
         el.append(bar);
 
-        const photoSrc = sanitizePhoto(n.photo);
         if (photoSrc) {
-          const pWrap = node('div', 'note-photo-wrap');
-          const img = document.createElement('img');
-          img.className = 'note-photo';
-          img.src = photoSrc;
-          img.alt = 'Foto do item';
-          pWrap.append(img);
-          el.append(pWrap);
+          if (isWallpaper) {
+            const wp = document.createElement('img');
+            wp.className = 'note-wallpaper';
+            wp.src = photoSrc;
+            wp.alt = '';
+            el.append(wp);
+          } else {
+            const pWrap = node('div', 'note-photo-wrap');
+            const img = document.createElement('img');
+            img.className = 'note-photo';
+            img.src = photoSrc;
+            img.alt = 'Foto do item';
+            pWrap.append(img);
+            el.append(pWrap);
+          }
         }
 
         el.append(content);
@@ -1760,10 +1855,76 @@ body.dark .trash-preview{color:#f0ebe1}
       e.target.value = '';
     }
   };
+  $('photoCropBtn').onclick = () => {
+    if (chosenPhoto) openCropModal(chosenPhoto);
+  };
   $('photoRemoveBtn').onclick = () => {
     chosenPhoto = '';
+    chosenPhotoWallpaper = false;
     updatePhotoPreviewUI();
     renderEditPreview();
+  };
+  $('photoWallpaperInput').addEventListener('change', e => {
+    chosenPhotoWallpaper = Boolean(e.target.checked);
+    renderEditPreview();
+  });
+
+  /* Recorte interativo */
+  $('cropStage').addEventListener('pointerdown', e => {
+    if (!cropState.active) return;
+    e.preventDefault();
+    cropState.dragStart = { x: e.clientX - cropState.panX, y: e.clientY - cropState.panY };
+    $('cropStage').setPointerCapture(e.pointerId);
+  });
+  $('cropStage').addEventListener('pointermove', e => {
+    if (!cropState.active || !cropState.dragStart) return;
+    cropState.panX = e.clientX - cropState.dragStart.x;
+    cropState.panY = e.clientY - cropState.dragStart.y;
+    applyCropTransform();
+  });
+  for (const evName of ['pointerup', 'pointercancel']) {
+    $('cropStage').addEventListener(evName, () => { cropState.dragStart = null; });
+  }
+  $('cropZoomInput').addEventListener('input', e => {
+    cropState.zoom = clamp(parseFloat(e.target.value) || 1, 1, 3);
+    $('cropZoomVal').textContent = cropState.zoom.toFixed(1) + 'x';
+    applyCropTransform();
+  });
+  $('cropClose').onclick = closeCropModal;
+  $('cropCancel').onclick = closeCropModal;
+  $('cropApply').onclick = () => {
+    const img = $('cropImg');
+    const stage = $('cropStage');
+    if (!img || !stage || !img.naturalWidth || !img.naturalHeight) { closeCropModal(); return; }
+    const stageRect = stage.getBoundingClientRect();
+    const frameInset = 18;
+    const frameW = Math.max(40, stageRect.width - frameInset * 2);
+    const frameH = Math.max(40, stageRect.height - frameInset * 2);
+
+    const baseScale = Math.max(frameW / img.naturalWidth, frameH / img.naturalHeight);
+    const dispW = img.naturalWidth * baseScale * cropState.zoom;
+    const dispH = img.naturalHeight * baseScale * cropState.zoom;
+    const imgLeft = stageRect.width / 2 + cropState.panX - dispW / 2;
+    const imgTop = stageRect.height / 2 + cropState.panY - dispH / 2;
+
+    const sx = clamp((frameInset - imgLeft) / (dispW / img.naturalWidth), 0, img.naturalWidth);
+    const sy = clamp((frameInset - imgTop) / (dispH / img.naturalHeight), 0, img.naturalHeight);
+    const sw = clamp(frameW / (dispW / img.naturalWidth), 1, img.naturalWidth - sx);
+    const sh = clamp(frameH / (dispH / img.naturalHeight), 1, img.naturalHeight - sy);
+
+    const outW = Math.min(900, Math.max(1, Math.round(sw)));
+    const outH = Math.min(900, Math.max(1, Math.round(sh)));
+    const canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+    try {
+      chosenPhoto = canvas.toDataURL('image/jpeg', 0.84);
+      updatePhotoPreviewUI();
+      renderEditPreview();
+    } catch (e) {}
+    closeCropModal();
   };
 
   $('text').addEventListener('input', () => renderEditPreview());
@@ -1829,6 +1990,7 @@ body.dark .trash-preview{color:#f0ebe1}
     $('linkUrlInput').value = n.linkUrl || '';
     $('linkLabelInput').value = n.linkLabel || '';
     chosenPhoto = sanitizePhoto(n.photo || '');
+    chosenPhotoWallpaper = Boolean(n.photoWallpaper && chosenPhoto);
     $('linkDetails').open = Boolean(n.linkUrl || n.linkLabel);
     $('photoDetails').open = Boolean(chosenPhoto);
     updatePhotoPreviewUI();
@@ -1869,6 +2031,7 @@ body.dark .trash-preview{color:#f0ebe1}
       linkUrl: '',
       linkLabel: '',
       photo: '',
+      photoWallpaper: false,
       tags: [],
       color: colors[data.notes.length % colors.length],
       align: 'center',
@@ -1887,6 +2050,7 @@ body.dark .trash-preview{color:#f0ebe1}
     $('linkUrlInput').value = '';
     $('linkLabelInput').value = '';
     chosenPhoto = '';
+    chosenPhotoWallpaper = false;
     $('linkDetails').open = false;
     $('photoDetails').open = false;
     updatePhotoPreviewUI();
@@ -2346,7 +2510,7 @@ body.dark .trash-preview{color:#f0ebe1}
     finishDeleteBoard(idToDelete, action, destBoardId);
   };
 
-  function close() { $('modal').classList.remove('show'); active = null; draftNote = null; chosenPhoto = ''; setUiHidden(false); }
+  function close() { $('modal').classList.remove('show'); active = null; draftNote = null; chosenPhoto = ''; chosenPhotoWallpaper = false; setUiHidden(false); }
   $('cancel').onclick = e => { e.preventDefault(); close(); };
 
   $('save').onclick = e => {
@@ -2355,6 +2519,7 @@ body.dark .trash-preview{color:#f0ebe1}
     const linkUrlVal = sanitizeUrl($('linkUrlInput').value);
     const linkLabelVal = $('linkLabelInput').value.trim().slice(0, 80);
     const photoVal = sanitizePhoto(chosenPhoto);
+    const photoWallpaperVal = Boolean(photoVal && $('photoWallpaperInput').checked);
     if (draftNote) {
       draftNote.type = chosenType;
       draftNote.ruled = Boolean($('paperRuledInput').checked);
@@ -2363,6 +2528,7 @@ body.dark .trash-preview{color:#f0ebe1}
       draftNote.linkUrl = linkUrlVal;
       draftNote.linkLabel = linkLabelVal;
       draftNote.photo = photoVal;
+      draftNote.photoWallpaper = photoWallpaperVal;
       draftNote.color = chosen;
       draftNote.align = chosenAlign;
       draftNote.valign = chosenValign;
@@ -2386,6 +2552,7 @@ body.dark .trash-preview{color:#f0ebe1}
     n.linkUrl = linkUrlVal;
     n.linkLabel = linkLabelVal;
     n.photo = photoVal;
+    n.photoWallpaper = photoWallpaperVal;
     n.color = chosen;
     n.align = chosenAlign;
     n.valign = chosenValign;
@@ -2585,7 +2752,10 @@ body.dark .trash-preview{color:#f0ebe1}
   };
 
   window.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { close(); closeBoardModal(); closeDeleteBoardModal(); closeSettingsModal(); }
+    if (e.key === 'Escape') {
+      if (cropState.active) { closeCropModal(); return; }
+      close(); closeBoardModal(); closeDeleteBoardModal(); closeSettingsModal();
+    }
   });
 
   let previousViewportWidth = viewport.clientWidth;
