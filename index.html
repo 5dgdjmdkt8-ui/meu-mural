@@ -34,7 +34,7 @@ body.dark .tools button[aria-pressed=true],body.dark .note-actions button[aria-p
 body.dark .dialog{background:#252320;color:#f0ebe1}
 body.dark .tabs{background:#1b1a17}
 body.dark .tab-btn[aria-selected=true]{background:#2e2b27;color:#8cb4ff}
-body.dark .section-card,body.dark .choice-box,body.dark .trash-item,body.dark .search-bar{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
+body.dark .section-card,body.dark .choice-box,body.dark .trash-item,body.dark .search-bar,body.dark .preview-details{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
 body.dark .field input,body.dark .field textarea,body.dark .field select,body.dark .search-bar input{background:#1f1d1a;color:#f0ebe1;border-color:#4a453e}
 body.dark .meta-line,body.dark .trash-meta{color:#b5ada3}
 body.dark .checklist-btn,body.dark .pos-btn,body.dark .font-btn{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
@@ -103,21 +103,29 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note-actions{position:fixed;right:12px;bottom:calc(15px + env(safe-area-inset-bottom));display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);z-index:26;font-family:system-ui,-apple-system,sans-serif;transition:transform .22s ease,opacity .22s ease;will-change:transform}
 .note-actions.show{display:flex}
 body.ui-hidden .note-actions{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.note-actions button{background:white;border:1px solid #d6cdbf;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.note-actions button{background:white;border:1px solid #d6cdbf;height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
-.note-actions .resize-icon{width:22px;height:22px;display:block}
+.note-actions .resize-icon{width:17px;height:17px;display:block}
 
-/* Pré-visualização ao vivo compacta e separada do campo de texto */
-.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;margin:6px 0 10px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:148px}
-body.dark .preview-wrap{background:#1b1a17;border-color:#4a453e}
-.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:default;width:176px;height:132px;flex:0 0 auto;touch-action:auto;pointer-events:none}
+/* Dropdown da pré-visualização ao vivo */
+.preview-details{margin:10px 0 12px;border:1px solid #d6cdbf;border-radius:12px;background:#f5efe5;overflow:hidden}
+.preview-summary{list-style:none;cursor:pointer;padding:10px 12px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.preview-summary::-webkit-details-marker{display:none}
+.preview-summary::after{content:"▾";font-size:14px;opacity:.75}
+.preview-details[open] .preview-summary::after{content:"▴"}
+.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;border-top:1px dashed #c9c0b4;min-height:168px}
+body.dark .preview-wrap{background:#1b1a17;border-top-color:#4a453e}
+.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:default;flex:0 0 auto;touch-action:auto;pointer-events:none}
 .note.note-preview .content{position:relative;padding:2px;overflow:hidden}
 
 /* Controle retrátil de zoom, seleção múltipla e enquadramento */
-.tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;align-items:center;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform;font-family:system-ui,-apple-system,sans-serif}
+.tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform;font-family:system-ui,-apple-system,sans-serif}
 body.ui-hidden .tools{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.zoom-toggle,.multi-toggle{background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:9px 13px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(41,37,30,.14)}
-.multi-toggle[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
+.tools-bar{display:flex;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14)}
+body.dark .tools-bar{background:#252320eb;border-color:#3a3631}
+.tools-bar button{background:white;border:1px solid #d6cdbf;height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;line-height:1;white-space:nowrap}
+body.dark .tools-bar button{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
+.tools-bar button[aria-pressed=true],.tools-bar button[aria-expanded=true]{background:#315ac2;color:white;border-color:#315ac2}
 .zoom-panel{display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14)}
 .zoom-panel.open{display:flex}
 .zoom-panel button{background:white;border:1px solid #d6cdbf;padding:7px 11px;border-radius:9px;font-size:13px}
@@ -232,20 +240,22 @@ body.dark .trash-preview{color:#f0ebe1}
 <div id="status" aria-live="polite"></div>
 
 <div class="tools" aria-label="Controles de visualização">
-  <button id="zoomToggleBtn" class="zoom-toggle" type="button" aria-expanded="false">Zoom</button>
-  <button id="multiSelectBtn" class="multi-toggle" type="button" aria-pressed="false" title="Seleção múltipla">Seleção</button>
   <div id="zoomPanel" class="zoom-panel">
     <button id="minus" type="button" aria-label="Diminuir zoom">−</button>
     <button id="zoom" type="button" aria-label="Zoom 100%">100%</button>
     <button id="plus" type="button" aria-label="Aumentar zoom">＋</button>
     <button id="center" type="button">Enquadrar</button>
   </div>
+  <div class="tools-bar">
+    <button id="zoomToggleBtn" type="button" aria-expanded="false">Zoom</button>
+    <button id="multiSelectBtn" type="button" aria-pressed="false" title="Seleção múltipla">Seleção</button>
+  </div>
 </div>
 
 <div id="noteActions" class="note-actions" role="group" aria-label="Ações do item selecionado">
   <button id="editSelectedBtn" type="button" title="Editar item" aria-label="Editar item">Editar</button>
   <button id="resizeSelectedBtn" type="button" title="Redimensionar item" aria-label="Redimensionar item" aria-pressed="false">
-    <svg class="resize-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="resize-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="15 3 21 3 21 9"></polyline>
       <polyline points="9 21 3 21 3 15"></polyline>
       <line x1="21" y1="3" x2="14" y2="10"></line>
@@ -344,7 +354,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.211200</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.212500</p>
     </div>
   </div>
 </div>
@@ -403,8 +413,8 @@ body.dark .trash-preview{color:#f0ebe1}
       </div>
       <textarea id="text" placeholder="Escreva aqui..."></textarea>
     </div>
-    <div class="field">
-      <span>Pré-visualização ao vivo</span>
+    <details id="previewDetails" class="preview-details">
+      <summary class="preview-summary">Pré-visualização ao vivo</summary>
       <div class="preview-wrap">
         <div id="editPreviewCard" class="note note-preview">
           <div id="editPreviewPin" class="pin" hidden></div>
@@ -414,7 +424,7 @@ body.dark .trash-preview{color:#f0ebe1}
           <div id="editPreviewTags" class="note-tags" hidden></div>
         </div>
       </div>
-    </div>
+    </details>
     <div class="field">
       <span>Etiquetas</span>
       <div id="noteTagPicker" class="tag-picker"></div>
@@ -533,6 +543,7 @@ body.dark .trash-preview{color:#f0ebe1}
   let selected = null;
   let selectedIds = new Set();
   let multiSelectMode = false;
+  let zoomPanelOpen = false;
   let resizeModeActive = false;
   let chosenType = 'postit';
   let chosenRuled = false;
@@ -543,6 +554,7 @@ body.dark .trash-preview{color:#f0ebe1}
   let chosenValign = 'center';
   let chosenFont = 'system';
   let chosenTags = [];
+  let previewSize = { w: 200, h: 180 };
   let searchQuery = '';
   let gesture = null;
   let pointers = new Map();
@@ -563,9 +575,9 @@ body.dark .trash-preview{color:#f0ebe1}
     const bar = $('noteActions');
     const resizeBtn = $('resizeSelectedBtn');
     const multiBtn = $('multiSelectBtn');
-    const hasSingleSelection = !multiSelectMode && Boolean(selected);
+    const hasSingleSelection = !multiSelectMode && !zoomPanelOpen && Boolean(selected);
     if (bar) bar.classList.toggle('show', hasSingleSelection);
-    document.body.classList.toggle('has-note-actions', hasSingleSelection);
+    document.body.classList.toggle('has-note-actions', hasSingleSelection || zoomPanelOpen);
     if (resizeBtn) resizeBtn.setAttribute('aria-pressed', String(resizeModeActive && hasSingleSelection));
     if (multiBtn) {
       multiBtn.setAttribute('aria-pressed', String(multiSelectMode));
@@ -967,6 +979,14 @@ body.dark .trash-preview{color:#f0ebe1}
     const tagsEl = $('editPreviewTags');
     const ta = $('text');
     if (!card || !content || !textNode) return;
+
+    const maxW = 240;
+    const maxH = 170;
+    const ratio = Math.min(maxW / Math.max(130, previewSize.w), maxH / Math.max(120, previewSize.h));
+    const prevW = Math.round(previewSize.w * ratio);
+    const prevH = Math.round(previewSize.h * ratio);
+    card.style.width = prevW + 'px';
+    card.style.height = prevH + 'px';
 
     const isPaper = chosenType === 'paper';
     card.classList.toggle('paper', isPaper);
@@ -1503,6 +1523,9 @@ body.dark .trash-preview{color:#f0ebe1}
     multiSelectMode = !multiSelectMode;
     resizeModeActive = false;
     if (multiSelectMode) {
+      zoomPanelOpen = false;
+      $('zoomPanel').classList.remove('open');
+      $('zoomToggleBtn').setAttribute('aria-expanded', 'false');
       selectedIds = selected ? new Set([selected]) : new Set();
     } else {
       selected = selectedIds.size ? [...selectedIds][selectedIds.size - 1] : null;
@@ -1547,6 +1570,9 @@ body.dark .trash-preview{color:#f0ebe1}
   };
 
   $('text').addEventListener('input', () => renderEditPreview());
+  $('previewDetails').addEventListener('toggle', e => {
+    if (e.target.open) renderEditPreview();
+  });
 
   $('paperRuledInput').addEventListener('change', e => {
     chosenRuled = Boolean(e.target.checked);
@@ -1601,6 +1627,7 @@ body.dark .trash-preview{color:#f0ebe1}
     $('dialogTitle').textContent = 'Editar item';
     $('delete').hidden = false;
     $('text').value = n.text || '';
+    previewSize = { w: clamp(num(n.w, 200), 130, 800), h: clamp(num(n.h, 180), 120, 700) };
     chosenType = n.type === 'paper' ? 'paper' : 'postit';
     chosenRuled = Boolean(n.ruled);
     chosenPinColor = pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0];
@@ -1610,6 +1637,7 @@ body.dark .trash-preview{color:#f0ebe1}
     chosenValign = valigns.includes(n.valign) ? n.valign : 'center';
     chosenFont = fonts.some(f => f.id === n.font) ? n.font : 'system';
     chosenTags = Array.isArray(n.tags) ? [...n.tags] : [];
+    $('previewDetails').open = false;
     updateNoteTypeUI();
     updatePosButtons();
     drawFontButtons();
@@ -1648,6 +1676,7 @@ body.dark .trash-preview{color:#f0ebe1}
     $('dialogTitle').textContent = 'Novo item';
     $('delete').hidden = true;
     $('text').value = '';
+    previewSize = { w: draftNote.w, h: draftNote.h };
     chosenType = draftNote.type;
     chosenRuled = false;
     chosenPinColor = draftNote.pinColor;
@@ -1656,6 +1685,7 @@ body.dark .trash-preview{color:#f0ebe1}
     chosenValign = draftNote.valign;
     chosenFont = draftNote.font;
     chosenTags = [];
+    $('previewDetails').open = false;
     updateNoteTypeUI();
     updatePosButtons();
     drawFontButtons();
@@ -1954,8 +1984,9 @@ body.dark .trash-preview{color:#f0ebe1}
   /* Zoom retrátil */
   $('zoomToggleBtn').onclick = () => {
     const panel = $('zoomPanel');
-    const open = panel.classList.toggle('open');
-    $('zoomToggleBtn').setAttribute('aria-expanded', String(open));
+    zoomPanelOpen = panel.classList.toggle('open');
+    $('zoomToggleBtn').setAttribute('aria-expanded', String(zoomPanelOpen));
+    updateNoteActionsUI();
   };
 
   function closeBoardModal() { $('boardModal').classList.remove('show'); editingBoardId = null; }
