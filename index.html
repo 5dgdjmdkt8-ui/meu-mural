@@ -90,8 +90,11 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .check-line span{flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}
 .note .check-line.checked span{text-decoration:line-through;opacity:0.6}
 .note .plain-line{width:max-content;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
-.note .note-link{color:#1d4ed8;text-decoration:underline;text-underline-offset:2px;cursor:pointer;pointer-events:auto}
-.note .note-link:hover{color:#1e3a8a}
+.note .note-link-wrap{margin-top:6px;display:flex;justify-content:center}
+.note .content.align-left .note-link-wrap{justify-content:flex-start}
+.note .content.align-right .note-link-wrap{justify-content:flex-end}
+.note .note-link{font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:700;color:#1d4ed8;background:rgba(255,255,255,.72);border:1px solid rgba(29,78,216,.28);border-radius:999px;padding:2px 8px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto}
+.note .note-link:hover{background:rgba(255,255,255,.95);text-decoration:underline}
 .note .note-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;justify-content:center}
 .note .tag-chip{font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.09);color:#2c2623;line-height:1.2}
 .note .resize{position:absolute;touch-action:none;z-index:2;display:none}
@@ -158,7 +161,6 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .field input,.field textarea,.field select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #c9c0b4;border-radius:9px;background:white;color:#302c29;font-size:16px}
 .field textarea{height:104px;resize:vertical}
 .field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-.field-actions{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .checklist-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;font-size:12px;font-weight:600;border-radius:9px;background:white;border:1px solid #c9c0b4;color:#302c29;line-height:1.2}
 .checklist-btn svg{width:14px;height:14px;flex:0 0 auto}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -222,7 +224,7 @@ body.dark .trash-preview{color:#f0ebe1}
 </header>
 
 <div id="searchBar" class="search-bar" role="search">
-  <input id="searchInput" type="search" placeholder="Buscar por texto ou #etiqueta...">
+  <input id="searchInput" type="search" placeholder="Buscar por texto, link ou #etiqueta...">
   <button id="searchClearBtn" type="button" aria-label="Limpar busca">✕</button>
 </div>
 
@@ -357,7 +359,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.214700</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.220000</p>
     </div>
   </div>
 </div>
@@ -403,29 +405,26 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="field">
       <div class="field-head">
         <label for="text" style="margin:0">Texto</label>
-        <div class="field-actions">
-          <button type="button" id="insertLinkBtn" class="checklist-btn" title="Inserir ou editar hiperlink" aria-label="Inserir ou editar hiperlink">🔗 Link</button>
-          <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha atual" aria-label="Ativar ou desativar checklist na linha atual">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
-              <path d="M5 7.5l1.5 1.5L9 6"></path>
-              <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
-              <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
-              <line x1="13" y1="17" x2="21" y2="17"></line>
-            </svg>
-            Checklist
-          </button>
-        </div>
+        <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha atual" aria-label="Ativar ou desativar checklist na linha atual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
+            <path d="M5 7.5l1.5 1.5L9 6"></path>
+            <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
+            <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
+            <line x1="13" y1="17" x2="21" y2="17"></line>
+          </svg>
+          Checklist
+        </button>
       </div>
       <textarea id="text" placeholder="Escreva aqui..."></textarea>
     </div>
-    <div id="linkEditorBox" class="choice-box" hidden>
-      <label class="field" style="margin:0 0 8px">Texto do link (opcional)<input id="linkLabelInput" type="text" maxlength="100" placeholder="Ex.: Abrir site"></label>
-      <label class="field" style="margin:0 0 8px">URL do hiperlink<input id="linkUrlInput" type="url" placeholder="https://exemplo.com"></label>
-      <div class="row">
-        <button type="button" id="linkCancelBtn">Cancelar</button>
-        <button type="button" id="linkApplyBtn" class="primary">Aplicar link</button>
-      </div>
+    <div class="field">
+      <label for="linkUrlInput">Hiperlink (URL)</label>
+      <input id="linkUrlInput" type="url" placeholder="https://exemplo.com">
+    </div>
+    <div class="field">
+      <label for="linkLabelInput">Rótulo do hiperlink (opcional)</label>
+      <input id="linkLabelInput" type="text" maxlength="80" placeholder="Ex.: Abrir documento">
     </div>
     <details id="previewDetails" class="preview-details">
       <summary class="preview-summary">Pré-visualização ao vivo</summary>
@@ -435,6 +434,7 @@ body.dark .trash-preview{color:#f0ebe1}
           <div id="editPreviewContent" class="content align-center valign-center">
             <div id="editPreviewText" class="text"></div>
           </div>
+          <div id="editPreviewLinkWrap" class="note-link-wrap" hidden></div>
           <div id="editPreviewTags" class="note-tags" hidden></div>
         </div>
       </div>
@@ -596,39 +596,20 @@ body.dark .trash-preview{color:#f0ebe1}
     return '';
   }
 
-  function appendFormattedText(target, rawText) {
-    const str = String(rawText || '');
-    const tokenRegex = /(\[[^\]]+\]\((?:https?:\/\/|www\.)[^\s)]+\)|(?:https?:\/\/|www\.)[^\s<]+)/gi;
-    let lastIndex = 0;
-    let match;
-    while ((match = tokenRegex.exec(str)) !== null) {
-      if (match.index > lastIndex) {
-        target.append(document.createTextNode(str.slice(lastIndex, match.index)));
-      }
-      const token = match[0];
-      const mdMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-      const label = mdMatch ? mdMatch[1] : token;
-      const href = sanitizeUrl(mdMatch ? mdMatch[2] : token);
-      if (href) {
-        const a = document.createElement('a');
-        a.className = 'note-link';
-        a.href = href;
-        a.textContent = label;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.addEventListener('pointerdown', e => e.stopPropagation());
-        a.addEventListener('click', e => {
-          e.stopPropagation();
-        });
-        target.append(a);
-      } else {
-        target.append(document.createTextNode(token));
-      }
-      lastIndex = tokenRegex.lastIndex;
-    }
-    if (lastIndex < str.length) {
-      target.append(document.createTextNode(str.slice(lastIndex)));
-    }
+  function createLinkChip(noteData) {
+    const href = sanitizeUrl(noteData && noteData.linkUrl);
+    if (!href) return null;
+    const label = String((noteData && noteData.linkLabel) || '').trim() || href;
+    const a = document.createElement('a');
+    a.className = 'note-link';
+    a.href = href;
+    a.textContent = '🔗 ' + label;
+    a.title = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.addEventListener('pointerdown', e => e.stopPropagation());
+    a.addEventListener('click', e => e.stopPropagation());
+    return a;
   }
 
   function updateNoteActionsUI() {
@@ -774,6 +755,8 @@ body.dark .trash-preview{color:#f0ebe1}
           boardId: n.boardId,
           title: String(n.title || '').slice(0, 120),
           text: String(n.text || '').slice(0, 100000),
+          linkUrl: sanitizeUrl(n.linkUrl || ''),
+          linkLabel: String(n.linkLabel || '').trim().slice(0, 80),
           type: isPaper ? 'paper' : 'postit',
           color: (palette.includes(n.color) || isHexColor(n.color)) ? n.color : palette[0],
           pinColor: pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0],
@@ -799,6 +782,8 @@ body.dark .trash-preview{color:#f0ebe1}
             boardId: n.boardId,
             title: String(n.title || '').slice(0, 120),
             text: String(n.text || '').slice(0, 100000),
+            linkUrl: sanitizeUrl(n.linkUrl || ''),
+            linkLabel: String(n.linkLabel || '').trim().slice(0, 80),
             type: n.type === 'paper' ? 'paper' : 'postit',
             color: (colors.includes(n.color) || paperColors.includes(n.color) || isHexColor(n.color)) ? n.color : colors[0],
             tags: Array.isArray(n.tags) ? n.tags : [],
@@ -936,8 +921,9 @@ body.dark .trash-preview{color:#f0ebe1}
   function hasMeaningfulNoteContent(item) {
     if (!item) return false;
     const text = String(item.text || '').replace(/\[[ xX]\]/g, '').trim();
+    const hasLink = Boolean(sanitizeUrl(item.linkUrl));
     const hasTags = Array.isArray(item.tags) && item.tags.length > 0;
-    return Boolean(text || hasTags);
+    return Boolean(text || hasLink || hasTags);
   }
 
   function moveNotesToTrash(noteIds) {
@@ -1010,8 +996,9 @@ body.dark .trash-preview{color:#f0ebe1}
     const tagTerm = q.replace(/^#+/, '');
     return list.filter(n => {
       const textMatch = String(n.text || '').toLowerCase().includes(q);
+      const linkMatch = String(n.linkUrl || '').toLowerCase().includes(q) || String(n.linkLabel || '').toLowerCase().includes(q);
       const tagMatch = Array.isArray(n.tags) && n.tags.some(t => t.toLowerCase().includes(tagTerm));
-      return textMatch || tagMatch;
+      return textMatch || linkMatch || tagMatch;
     });
   }
   function currentBoard() { return data.boards.find(b => b.id === boardId) || data.boards[0]; }
@@ -1036,6 +1023,7 @@ body.dark .trash-preview{color:#f0ebe1}
     const pin = $('editPreviewPin');
     const content = $('editPreviewContent');
     const textNode = $('editPreviewText');
+    const linkWrap = $('editPreviewLinkWrap');
     const tagsEl = $('editPreviewTags');
     const ta = $('text');
     if (!card || !content || !textNode) return;
@@ -1065,6 +1053,20 @@ body.dark .trash-preview{color:#f0ebe1}
     const sampleNote = { text: ta ? ta.value : '' };
     renderNoteText(textNode, sampleNote);
     fitText(content, textNode, sampleNote);
+
+    if (linkWrap) {
+      linkWrap.replaceChildren();
+      const chip = createLinkChip({
+        linkUrl: $('linkUrlInput') ? $('linkUrlInput').value : '',
+        linkLabel: $('linkLabelInput') ? $('linkLabelInput').value : ''
+      });
+      if (chip) {
+        linkWrap.hidden = false;
+        linkWrap.append(chip);
+      } else {
+        linkWrap.hidden = true;
+      }
+    }
 
     if (tagsEl) {
       tagsEl.replaceChildren();
@@ -1130,7 +1132,7 @@ body.dark .trash-preview{color:#f0ebe1}
     const hasChecklist = lines.some(line => /^\[[ xX]\]\s?/.test(line));
     container.classList.toggle('has-checklist', hasChecklist);
     if (!hasChecklist) {
-      appendFormattedText(container, raw);
+      container.textContent = raw;
       return;
     }
     lines.forEach((line, idx) => {
@@ -1154,14 +1156,11 @@ body.dark .trash-preview{color:#f0ebe1}
             persist();
           }
         });
-        const span = node('span');
-        appendFormattedText(span, m[2] || ' ');
+        const span = node('span', '', m[2] || ' ');
         row.append(cb, span);
         container.append(row);
       } else {
-        const div = node('div', 'plain-line');
-        appendFormattedText(div, line || '\u00a0');
-        container.append(div);
+        container.append(node('div', 'plain-line', line || '\u00a0'));
       }
     });
   }
@@ -1217,7 +1216,7 @@ body.dark .trash-preview{color:#f0ebe1}
       let bestText = raw;
 
       for (const candidate of candidates) {
-        appendFormattedText(text, candidate);
+        text.textContent = candidate;
         let lo = 10;
         let hi = Math.min(72, Math.max(36, Math.floor(maxH * 0.6)));
         for (let i = 0; i < 12; i++) {
@@ -1236,7 +1235,7 @@ body.dark .trash-preview{color:#f0ebe1}
         }
       }
 
-      appendFormattedText(text, bestText);
+      text.textContent = bestText;
       text.style.fontSize = bestFont + 'px';
       return;
     }
@@ -1359,6 +1358,13 @@ body.dark .trash-preview{color:#f0ebe1}
           el.append(pin);
         }
         el.append(bar, content);
+
+        const linkChip = createLinkChip(n);
+        if (linkChip) {
+          const linkWrap = node('div', 'note-link-wrap');
+          linkWrap.append(linkChip);
+          el.append(linkWrap);
+        }
 
         if (Array.isArray(n.tags) && n.tags.length) {
           const tagWrap = node('div', 'note-tags');
@@ -1631,58 +1637,9 @@ body.dark .trash-preview{color:#f0ebe1}
     toggleChecklistOnCurrentLine();
   };
 
-  let linkRange = { start: 0, end: 0 };
-
-  $('insertLinkBtn').onclick = e => {
-    e.preventDefault();
-    const ta = $('text');
-    const box = $('linkEditorBox');
-    if (!ta || !box) return;
-    const start = ta.selectionStart ?? ta.value.length;
-    const end = ta.selectionEnd ?? ta.value.length;
-    linkRange = { start, end };
-    const selectedText = ta.value.slice(start, end).trim();
-    const mdMatch = selectedText.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (mdMatch) {
-      $('linkLabelInput').value = mdMatch[1];
-      $('linkUrlInput').value = mdMatch[2];
-    } else if (/^https?:\/\//i.test(selectedText)) {
-      $('linkLabelInput').value = '';
-      $('linkUrlInput').value = selectedText;
-    } else {
-      $('linkLabelInput').value = selectedText;
-      $('linkUrlInput').value = '';
-    }
-    box.hidden = false;
-    $('linkUrlInput').focus();
-  };
-
-  $('linkCancelBtn').onclick = e => {
-    e.preventDefault();
-    $('linkEditorBox').hidden = true;
-    $('text').focus();
-  };
-
-  $('linkApplyBtn').onclick = e => {
-    e.preventDefault();
-    const ta = $('text');
-    const safeUrl = sanitizeUrl($('linkUrlInput').value);
-    if (!safeUrl) {
-      $('linkUrlInput').focus();
-      return;
-    }
-    const label = $('linkLabelInput').value.trim();
-    const snippet = label ? `[${label}](${safeUrl})` : safeUrl;
-    const val = ta.value || '';
-    const start = clamp(linkRange.start, 0, val.length);
-    const end = clamp(linkRange.end, start, val.length);
-    ta.value = val.slice(0, start) + snippet + val.slice(end);
-    $('linkEditorBox').hidden = true;
-    renderEditPreview();
-    ta.focus();
-  };
-
   $('text').addEventListener('input', () => renderEditPreview());
+  $('linkUrlInput').addEventListener('input', () => renderEditPreview());
+  $('linkLabelInput').addEventListener('input', () => renderEditPreview());
   $('previewDetails').addEventListener('toggle', e => {
     if (e.target.open) renderEditPreview();
   });
@@ -1737,10 +1694,11 @@ body.dark .trash-preview{color:#f0ebe1}
     active = id;
     const n = data.notes.find(item => item.id === id);
     if (!n) return;
-    $('linkEditorBox').hidden = true;
     $('dialogTitle').textContent = 'Editar item';
     $('delete').hidden = false;
     $('text').value = n.text || '';
+    $('linkUrlInput').value = n.linkUrl || '';
+    $('linkLabelInput').value = n.linkLabel || '';
     previewSize = { w: clamp(num(n.w, 200), 130, 800), h: clamp(num(n.h, 180), 120, 700) };
     chosenType = n.type === 'paper' ? 'paper' : 'postit';
     chosenRuled = Boolean(n.ruled);
@@ -1775,6 +1733,8 @@ body.dark .trash-preview{color:#f0ebe1}
       pinColor: pinColors[0],
       title: '',
       text: '',
+      linkUrl: '',
+      linkLabel: '',
       tags: [],
       color: colors[data.notes.length % colors.length],
       align: 'center',
@@ -1787,10 +1747,11 @@ body.dark .trash-preview{color:#f0ebe1}
       angle: Math.round(Math.random() * 10 - 5),
       z: data.notes.length + 1
     };
-    $('linkEditorBox').hidden = true;
     $('dialogTitle').textContent = 'Novo item';
     $('delete').hidden = true;
     $('text').value = '';
+    $('linkUrlInput').value = '';
+    $('linkLabelInput').value = '';
     previewSize = { w: draftNote.w, h: draftNote.h };
     chosenType = draftNote.type;
     chosenRuled = false;
@@ -2253,11 +2214,15 @@ body.dark .trash-preview{color:#f0ebe1}
   $('save').onclick = e => {
     e.preventDefault();
     const textVal = $('text').value;
+    const linkUrlVal = sanitizeUrl($('linkUrlInput').value);
+    const linkLabelVal = $('linkLabelInput').value.trim().slice(0, 80);
     if (draftNote) {
       draftNote.type = chosenType;
       draftNote.ruled = Boolean($('paperRuledInput').checked);
       draftNote.pinColor = chosenPinColor;
       draftNote.text = textVal;
+      draftNote.linkUrl = linkUrlVal;
+      draftNote.linkLabel = linkLabelVal;
       draftNote.color = chosen;
       draftNote.align = chosenAlign;
       draftNote.valign = chosenValign;
@@ -2278,6 +2243,8 @@ body.dark .trash-preview{color:#f0ebe1}
     n.ruled = Boolean($('paperRuledInput').checked);
     n.pinColor = chosenPinColor;
     n.text = textVal;
+    n.linkUrl = linkUrlVal;
+    n.linkLabel = linkLabelVal;
     n.color = chosen;
     n.align = chosenAlign;
     n.valign = chosenValign;
