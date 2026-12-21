@@ -140,16 +140,16 @@ body.dark .preview-wrap,body.dark .section-body{background:#1b1a17;border-top-co
 .crop-frame{position:absolute;inset:18px;border:2px dashed #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.52);border-radius:8px;pointer-events:none}
 
 /* Controle retrátil de zoom, seleção múltipla e enquadramento */
-.tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform;font-family:system-ui,-apple-system,sans-serif}
+.tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;flex-direction:row;align-items:center;gap:6px;max-width:calc(100vw - 24px);z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform;font-family:system-ui,-apple-system,sans-serif}
 body.ui-hidden .tools{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.tools-bar{display:flex;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14)}
+.tools-bar{display:flex;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);flex:0 0 auto}
 body.dark .tools-bar{background:#252320eb;border-color:#3a3631}
 .tools-bar button{background:white;border:1px solid #d6cdbf;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
 body.dark .tools-bar button{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
 .tools-bar button[aria-pressed=true],.tools-bar button[aria-expanded=true]{background:#315ac2;color:white;border-color:#315ac2}
-.zoom-panel{display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14)}
+.zoom-panel{display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);overflow-x:auto;max-width:100%}
 .zoom-panel.open{display:flex}
-.zoom-panel button{background:white;border:1px solid #d6cdbf;padding:8px 10px;border-radius:9px;font-size:12px;line-height:1.2}
+.zoom-panel button{background:white;border:1px solid #d6cdbf;padding:8px 10px;border-radius:9px;font-size:12px;line-height:1.2;white-space:nowrap}
 .hint{position:fixed;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:12px;background:#fff9;padding:6px 8px;border-radius:6px;pointer-events:none;transition:opacity .22s ease;font-family:system-ui,-apple-system,sans-serif}
 body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 
@@ -262,15 +262,15 @@ body.dark .trash-preview{color:#f0ebe1}
 <div id="status" aria-live="polite"></div>
 
 <div class="tools" aria-label="Controles de visualização">
+  <div class="tools-bar">
+    <button id="zoomToggleBtn" type="button" aria-expanded="false">Zoom</button>
+    <button id="multiSelectBtn" type="button" aria-pressed="false" title="Seleção múltipla">Seleção</button>
+  </div>
   <div id="zoomPanel" class="zoom-panel">
     <button id="minus" type="button" aria-label="Diminuir zoom">−</button>
     <button id="zoom" type="button" aria-label="Zoom 100%">100%</button>
     <button id="plus" type="button" aria-label="Aumentar zoom">＋</button>
     <button id="center" type="button">Enquadrar</button>
-  </div>
-  <div class="tools-bar">
-    <button id="zoomToggleBtn" type="button" aria-expanded="false">Zoom</button>
-    <button id="multiSelectBtn" type="button" aria-pressed="false" title="Seleção múltipla">Seleção</button>
   </div>
 </div>
 
@@ -376,7 +376,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
-      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.223000</p>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.224000</p>
     </div>
   </div>
 </div>
