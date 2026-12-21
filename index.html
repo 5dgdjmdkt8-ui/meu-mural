@@ -160,7 +160,7 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .dialog{background:#fffaf1;border-radius:16px;padding:18px;width:min(100%,460px);max-height:90dvh;overflow:auto;box-shadow:0 12px 35px #0003}
 .dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
 .dialog-head h2{margin:0;font-size:20px}
-.dialog-version{margin:2px 0 0;font-size:11px;color:#6c6359;font-weight:500}
+.dialog-version{margin:1px 0 0;font-size:9px;letter-spacing:.03em;color:#6c6359;font-weight:500}
 .dialog-close-btn{flex:0 0 auto;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:12px;line-height:1}
 .dialog h2{margin:0 0 12px;font-size:20px}
 .dialog h3{margin:0 0 8px;font-size:15px}
@@ -295,7 +295,7 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="dialog-head">
       <div>
         <h2 id="settingsDialogTitle">Configurações</h2>
-        <p class="dialog-version">V.20261220.225100</p>
+        <p class="dialog-version">V.20261220.230100</p>
       </div>
       <button type="button" id="settingsClose" class="dialog-close-btn" aria-label="Fechar configurações" title="Fechar">×</button>
     </div>
@@ -1259,7 +1259,8 @@ body.dark .trash-preview{color:#f0ebe1}
     card.style.height = prevH + 'px';
 
     const isPaper = chosenType === 'paper';
-    const isWallpaper = Boolean(chosenPhoto && chosenPhotoWallpaper);
+    const hasPhoto = Boolean(chosenPhoto);
+    const isWallpaper = Boolean(hasPhoto && chosenPhotoWallpaper);
     card.classList.toggle('paper', isPaper);
     card.classList.toggle('ruled', isPaper && Boolean(chosenRuled) && !isWallpaper);
     card.classList.toggle('has-wallpaper', isWallpaper);
@@ -1281,7 +1282,7 @@ body.dark .trash-preview{color:#f0ebe1}
     }
 
     if (photoWrap && photoImg) {
-      if (chosenPhoto && !isWallpaper) {
+      if (hasPhoto && !isWallpaper) {
         photoImg.src = chosenPhoto;
         photoWrap.hidden = false;
       } else {
