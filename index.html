@@ -20,7 +20,7 @@ html, body {
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:1px solid #c9c0b4;background:#fffaf1;color:#302c29;border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.2}
+button{cursor:pointer;border:1px solid #c9c0b4;background:#fffaf1;color:#302c29;border-radius:10px;padding:9px 12px}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #326bc1}
 
 /* Tema escuro */
@@ -30,13 +30,13 @@ body.dark header select,body.dark button{background:#2e2b27;color:#f0ebe1;border
 body.dark #viewport{background-color:#1c1b19;background-image:radial-gradient(#38342f 1px,transparent 1px)}
 body.dark .tools,body.dark .zoom-panel,body.dark .note-actions{background:#252320eb;border-color:#3a3631}
 body.dark .tools button,body.dark .zoom-panel button,body.dark .note-actions button{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
-body.dark .tools button[aria-pressed=true],body.dark .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
+body.dark .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 body.dark .dialog{background:#252320;color:#f0ebe1}
 body.dark .tabs{background:#1b1a17}
 body.dark .tab-btn[aria-selected=true]{background:#2e2b27;color:#8cb4ff}
-body.dark .section-card,body.dark .choice-box,body.dark .trash-item,body.dark .search-bar,body.dark .preview-card,body.dark .section-details{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
+body.dark .section-card,body.dark .choice-box,body.dark .trash-item,body.dark .search-bar{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
 body.dark .field input,body.dark .field textarea,body.dark .field select,body.dark .search-bar input{background:#1f1d1a;color:#f0ebe1;border-color:#4a453e}
-body.dark .meta-line,body.dark .trash-meta,body.dark .dialog-version{color:#b5ada3}
+body.dark .meta-line,body.dark .trash-meta{color:#b5ada3}
 body.dark .checklist-btn,body.dark .pos-btn,body.dark .font-btn{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
 body.dark .pos-btn[aria-pressed=true],body.dark .font-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 body.dark #status,body.dark .hint{background:#252320dd;color:#f0ebe1}
@@ -44,7 +44,7 @@ body.dark #status,body.dark .hint{background:#252320dd;color:#f0ebe1}
 /* Menu superior fixo e estável */
 header{position:fixed;top:0;left:0;right:0;height:calc(60px + env(safe-area-inset-top));padding:calc(6px + env(safe-area-inset-top)) 10px 6px;display:flex;align-items:center;gap:8px;background:#fffaf1;border-bottom:1px solid #d6cdbf;z-index:30;transition:transform .22s ease,opacity .22s ease;will-change:transform}
 body.ui-hidden header{transform:translateY(calc(-100% - 6px));opacity:0;pointer-events:none}
-header select{flex:1 1 0;width:0;min-width:0;max-width:260px;padding:8px 10px;border-radius:9px;background:white;border:1px solid #c9c0b4;text-overflow:ellipsis;font-size:12px;line-height:1.2}
+header select{flex:1 1 0;width:0;min-width:0;max-width:260px;padding:8px 10px;border-radius:9px;background:white;border:1px solid #c9c0b4;text-overflow:ellipsis}
 header .spacer{flex:1}
 header button{flex:0 0 auto;min-width:0;white-space:nowrap}
 
@@ -53,16 +53,16 @@ header button{flex:0 0 auto;min-width:0;white-space:nowrap}
 .search-bar.show{display:flex}
 body.ui-hidden .search-bar{display:none}
 .search-bar input{flex:1;min-width:0;border:1px solid #c9c0b4;border-radius:8px;padding:7px 10px;background:white;color:#302c29;font-size:16px}
-.search-bar button{flex:0 0 auto;padding:8px 10px;font-size:12px;white-space:nowrap}
+.search-bar button{flex:0 0 auto;padding:6px 10px;font-size:13px;white-space:nowrap}
 
 #viewport{position:fixed;inset:0;padding-top:calc(60px + env(safe-area-inset-top));overflow:hidden;touch-action:none;background-color:#eee8dc;background-image:radial-gradient(#d1c8bb 1px,transparent 1px);background-size:22px 22px;transition:padding-top .22s ease}
 body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 #viewport.corkboard{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.26) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.28) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.22) 1.6px,transparent 1.8px),radial-gradient(rgba(92,55,21,.16) .9px,transparent 1px);box-shadow:inset 0 0 28px rgba(58,34,12,.35)}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;width:1px;height:1px}
 
-.note{position:absolute;display:flex;flex-direction:column;overflow:hidden;border-radius:2px 2px 14px 14px / 2px 2px 4px 4px;padding:14px 12px 12px;transform-origin:center;transform-style:preserve-3d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;color:#221f1c;background-image:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.015) 14%,rgba(255,255,255,0) 24%,rgba(255,255,255,.22) 86%,rgba(0,0,0,.02) 100%);box-shadow:0 2px 4px rgba(41,37,30,.12),inset 0 1px 0 rgba(255,255,255,.5)}
+.note{position:absolute;display:flex;flex-direction:column;border-radius:2px 2px 14px 14px / 2px 2px 4px 4px;padding:14px 12px 12px;transform-origin:center;transform-style:preserve-3d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;color:#221f1c;background-image:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.015) 14%,rgba(255,255,255,0) 24%,rgba(255,255,255,.22) 86%,rgba(0,0,0,.02) 100%);box-shadow:0 2px 4px rgba(41,37,30,.12),inset 0 1px 0 rgba(255,255,255,.5)}
 .note:active{cursor:grabbing}
-.note::before,.note::after{content:"";position:absolute;bottom:2px;width:46%;height:14px;background:radial-gradient(ellipse at center,rgba(35,30,22,.28) 0%,rgba(35,30,22,.12) 45%,transparent 75%);filter:blur(3px);pointer-events:none;z-index:0}
+.note::before,.note::after{content:"";position:absolute;bottom:2px;width:46%;height:14px;background:radial-gradient(ellipse at center,rgba(35,30,22,.28) 0%,rgba(35,30,22,.12) 45%,transparent 75%);filter:blur(3px);pointer-events:none}
 .note::before{left:4px;transform:translateZ(-1px) rotate(-3deg)}
 .note::after{right:4px;transform:translateZ(-1px) rotate(3deg)}
 .note.paper{border-radius:3px;padding:28px 16px 14px;background-image:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 100%);box-shadow:0 3px 8px rgba(41,37,30,.14),0 1px 2px rgba(41,37,30,.1)}
@@ -70,17 +70,9 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note.paper::before,.note.paper::after{height:8px;bottom:1px;opacity:.65}
 .note .pin{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ff7b7b 0%,var(--pin-color,#d63636) 55%,#7a1414 100%);box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.55);pointer-events:none;z-index:4}
 .note .pin::after{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:2px;height:4px;background:rgba(0,0,0,.22);border-radius:1px;filter:blur(.5px)}
-.note.selected{outline:3px solid #315ac2;outline-offset:4px;box-shadow:0 0 0 6px rgba(49,90,194,.18),0 10px 24px rgba(41,37,30,.2)}
-.note .handle{position:absolute;top:0;left:0;right:0;height:24px;cursor:grab;z-index:3}
-.note .note-photo-wrap{position:relative;flex:0 0 auto;margin-bottom:6px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.06);max-height:52%;display:flex;align-items:center;justify-content:center;z-index:1}
-.note .note-photo{display:block;width:100%;height:100%;max-height:140px;object-fit:cover;pointer-events:none}
-.note.has-wallpaper .note-photo-wrap{display:none}
-.note .note-wallpaper{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
-.note.has-wallpaper .content,.note.has-wallpaper .note-link-wrap,.note.has-wallpaper .note-tags{position:relative;z-index:2}
-.note.has-wallpaper .content{text-shadow:0 1px 3px rgba(255,255,255,.85)}
-.note.has-wallpaper .note-link{background:rgba(255,255,255,.88)}
-.note.has-wallpaper .tag-chip{background:rgba(255,255,255,.85)}
-.note .content{position:relative;z-index:1;overflow:hidden;font-size:18px;line-height:1.12;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
+.note.selected{outline:2px dashed rgba(49,90,194,.45);outline-offset:3px}
+.note .handle{position:absolute;top:0;left:0;right:0;height:24px;cursor:grab;z-index:1}
+.note .content{overflow:hidden;font-size:18px;line-height:1.12;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
 .note .content.valign-top{align-items:flex-start}
 .note .content.valign-center{align-items:center}
 .note .content.valign-bottom{align-items:flex-end}
@@ -98,70 +90,52 @@ body.ui-hidden #viewport{padding-top:env(safe-area-inset-top)}
 .note .check-line span{flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:normal;word-break:normal}
 .note .check-line.checked span{text-decoration:line-through;opacity:0.6}
 .note .plain-line{width:max-content;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
-.note .note-link-wrap{position:relative;z-index:2;margin-top:6px;display:flex;justify-content:center}
-.note .content.align-left .note-link-wrap{justify-content:flex-start}
-.note .content.align-right .note-link-wrap{justify-content:flex-end}
-.note .note-link{font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:700;color:#1d4ed8;background:rgba(255,255,255,.72);border:1px solid rgba(29,78,216,.28);border-radius:999px;padding:2px 8px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto}
-.note .note-link:hover{background:rgba(255,255,255,.95);text-decoration:underline}
-.note .note-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;justify-content:center}
+.note .note-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;justify-content:center}
 .note .tag-chip{font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.09);color:#2c2623;line-height:1.2}
-.note .resize{position:absolute;touch-action:none;z-index:4;display:none}
+.note .resize{position:absolute;touch-action:none;z-index:2;display:none}
 .note.selected.resizing .resize{display:block}
-.note .resize.right{right:-7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ew-resize;z-index:5}
-.note .resize.bottom{bottom:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ns-resize;z-index:5}
-.note .resize.corner{right:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:nwse-resize;z-index:5}
+.note .resize.right{right:-7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ew-resize;z-index:3}
+.note .resize.bottom{bottom:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ns-resize;z-index:3}
+.note .resize.corner{right:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#ffffff;border:2px solid #315ac2;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:nwse-resize;z-index:3}
 .note .resize::before{content:"";position:absolute;inset:-8px}
 
 /* Ações do item selecionado na parte inferior direita */
-.note-actions{position:fixed;right:12px;bottom:calc(15px + env(safe-area-inset-bottom));display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);z-index:26;font-family:system-ui,-apple-system,sans-serif;transition:transform .22s ease,opacity .22s ease;will-change:transform}
+.note-actions{position:fixed;right:12px;bottom:calc(15px + env(safe-area-inset-bottom));display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);z-index:26;font-family:system-ui,-apple-system,sans-serif;transition:transform .22s ease,opacity .22s ease;will-change:transform}
 .note-actions.show{display:flex}
 body.ui-hidden .note-actions{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.note-actions button{background:white;border:1px solid #d6cdbf;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.note-actions button{background:white;border:1px solid #d6cdbf;padding:7px 11px;border-radius:10px;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .note-actions button[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
-.note-actions .resize-icon{width:14px;height:14px;display:block}
 
-/* Pré-visualização fixa e dropdowns internos do modal */
-.preview-card{margin:10px 0 12px;border:1px solid #d6cdbf;border-radius:12px;background:#f5efe5;overflow:hidden}
-.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;min-height:186px}
-.section-details{margin:10px 0;border:1px solid #d6cdbf;border-radius:12px;background:#f5efe5;overflow:hidden}
-.section-summary{list-style:none;cursor:pointer;padding:10px 12px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;user-select:none}
-.section-summary::-webkit-details-marker{display:none}
-.section-summary::after{content:"▾";font-size:14px;opacity:.75}
-.section-details[open] .section-summary::after{content:"▴"}
-.section-body{padding:10px 12px 12px;border-top:1px dashed #c9c0b4}
-.photo-preview-box{margin-top:8px;border-radius:10px;overflow:hidden;border:1px solid #c9c0b4;background:#fff;max-height:150px;display:flex;align-items:center;justify-content:center}
-.photo-preview-box img{display:block;max-width:100%;max-height:150px;object-fit:contain}
-body.dark .preview-wrap,body.dark .section-body{background:#1b1a17;border-top-color:#4a453e}
-.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:default;flex:0 0 auto;touch-action:auto;pointer-events:none}
-.note.note-preview .content{position:relative;padding:2px;overflow:hidden}
+/* Pré-visualização ao vivo editável diretamente */
+.preview-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;margin:6px 0 12px;border-radius:12px;background:#ece4d6;border:1px dashed #c9c0b4;min-height:220px}
+body.dark .preview-wrap{background:#1b1a17;border-color:#4a453e}
+.note.note-preview{position:relative;left:auto;top:auto;transform:none;cursor:text;width:240px;height:195px;flex:0 0 auto;touch-action:auto;-webkit-user-select:text;user-select:text;pointer-events:auto}
+.note.note-preview:active{cursor:text}
+.note.note-preview .content{position:relative;padding:2px;pointer-events:auto;overflow:auto}
+.preview-editor{width:100%;height:100%;min-height:48px;border:none;outline:none;background:transparent;color:#221f1c;resize:none;padding:0;margin:0;font-size:18px;line-height:1.25;overflow:auto;-webkit-user-select:text;user-select:text}
+.preview-editor::placeholder{color:rgba(34,31,28,.45);font-style:italic}
+.preview-checklist-editor{display:flex;flex-direction:column;gap:0.22em;width:100%}
+.preview-check-row{display:flex;align-items:center;gap:0.4em;width:100%}
+.preview-check-row input[type="checkbox"]{width:0.95em;height:0.95em;min-width:13px;min-height:13px;margin:0;flex:0 0 auto;cursor:pointer;accent-color:#315ac2}
+.preview-check-input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:#221f1c;padding:0;margin:0;font:inherit;line-height:1.2}
+.preview-check-row.checked .preview-check-input{text-decoration:line-through;opacity:.6}
 
-/* Modal de recorte de foto com proporção fiel */
-.crop-stage{position:relative;width:100%;height:280px;border-radius:12px;overflow:hidden;background:#141312;touch-action:none;user-select:none;border:1px solid #4a453e;display:flex;align-items:center;justify-content:center}
-.crop-stage img{position:absolute;left:50%;top:50%;transform-origin:center;max-width:none;user-select:none;pointer-events:none}
-.crop-mask{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px dashed #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.58);border-radius:8px;pointer-events:none}
-
-/* Controle retrátil de zoom, seleção múltipla e enquadramento */
-.tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;flex-direction:row;align-items:center;gap:6px;max-width:calc(100vw - 24px);z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform;font-family:system-ui,-apple-system,sans-serif}
+/* Controle retrátil de zoom e enquadramento */
+.tools{position:fixed;bottom:calc(15px + env(safe-area-inset-bottom));left:12px;display:flex;align-items:center;gap:6px;z-index:25;transition:transform .22s ease,opacity .22s ease;will-change:transform}
 body.ui-hidden .tools{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.tools-bar{display:flex;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);flex:0 0 auto}
-body.dark .tools-bar{background:#252320eb;border-color:#3a3631}
-.tools-bar button{background:white;border:1px solid #d6cdbf;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
-body.dark .tools-bar button{background:#2e2b27;border-color:#4a453e;color:#f0ebe1}
-.tools-bar button[aria-pressed=true],.tools-bar button[aria-expanded=true]{background:#315ac2;color:white;border-color:#315ac2}
-.zoom-panel{display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14);overflow-x:auto;max-width:100%}
+.zoom-toggle{background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:9px 13px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(41,37,30,.14)}
+.zoom-panel{display:none;align-items:center;gap:6px;background:#fffaf1eb;backdrop-filter:blur(6px);border:1px solid #d6cdbf;border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(41,37,30,.14)}
 .zoom-panel.open{display:flex}
-.zoom-panel button{background:white;border:1px solid #d6cdbf;padding:8px 10px;border-radius:9px;font-size:12px;line-height:1.2;white-space:nowrap}
+.zoom-panel button{background:white;border:1px solid #d6cdbf;padding:7px 11px;border-radius:9px;font-size:13px}
 .hint{position:fixed;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:12px;background:#fff9;padding:6px 8px;border-radius:6px;pointer-events:none;transition:opacity .22s ease;font-family:system-ui,-apple-system,sans-serif}
 body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 
 .modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-start;justify-content:center;z-index:50;padding:calc(16px + env(safe-area-inset-top)) 14px 14px;overflow-y:auto;font-family:system-ui,-apple-system,sans-serif}
 .modal.show{display:flex}
-#cropModal{z-index:65}
 .dialog{background:#fffaf1;border-radius:16px;padding:18px;width:min(100%,460px);max-height:90dvh;overflow:auto;box-shadow:0 12px 35px #0003}
-.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .dialog-head h2{margin:0;font-size:20px}
-.dialog-version{margin:1px 0 0;font-size:9px;letter-spacing:.03em;color:#6c6359;font-weight:500}
-.dialog-close-btn{flex:0 0 auto;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:12px;line-height:1}
+.dialog-close-btn{flex:0 0 auto;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px;line-height:1}
 .dialog h2{margin:0 0 12px;font-size:20px}
 .dialog h3{margin:0 0 8px;font-size:15px}
 .dialog p{margin:8px 0 12px;font-size:14px;line-height:1.4}
@@ -170,7 +144,7 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .cloud-sync-check{display:inline-flex;align-items:center;gap:6px;padding:0 4px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap;flex:0 0 auto}
 .cloud-sync-check input[type="checkbox"]{width:20px;height:20px;margin:0;cursor:pointer;accent-color:#315ac2}
 .tabs{display:flex;gap:4px;margin-bottom:14px;background:#f3ece0;padding:4px;border-radius:11px;overflow-x:auto}
-.tab-btn{flex:1;padding:8px 10px;font-size:12px;font-weight:600;background:transparent;border:none;border-radius:9px;white-space:nowrap}
+.tab-btn{flex:1;padding:8px 6px;font-size:12px;font-weight:600;background:transparent;border:none;border-radius:8px;white-space:nowrap}
 .tab-btn[aria-selected=true]{background:white;box-shadow:0 1px 4px #0001;color:#315ac2}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
@@ -178,10 +152,10 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .meta-line{font-size:12px;color:#5d554c;margin:6px 0 0;line-height:1.4}
 .field{display:block;margin:12px 0;font-size:13px;font-weight:600}
 .field input,.field textarea,.field select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #c9c0b4;border-radius:9px;background:white;color:#302c29;font-size:16px}
-.field textarea{height:104px;resize:vertical}
+.field textarea{height:130px;resize:vertical}
 .field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-.checklist-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;font-size:12px;font-weight:600;border-radius:9px;background:white;border:1px solid #c9c0b4;color:#302c29;line-height:1.2}
-.checklist-btn svg{width:14px;height:14px;flex:0 0 auto}
+.checklist-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:8px;background:white;border:1px solid #c9c0b4;color:#302c29}
+.checklist-btn svg{width:16px;height:16px;flex:0 0 auto}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .row>*{flex:1}
 .choice-box{border:1px solid #d6cdbf;background:white;border-radius:10px;padding:10px;margin:10px 0}
@@ -190,20 +164,20 @@ body.ui-hidden .hint,body.has-note-actions .hint{opacity:0}
 .pos-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .pos-row .field{margin:0}
 .pos-group{display:flex;gap:6px;margin-top:6px}
-.pos-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;padding:8px 10px;font-size:12px;border-radius:9px;background:white;color:#302c29;line-height:1.2}
-.pos-btn svg{width:16px;height:16px;display:block}
+.pos-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;padding:8px;font-size:12px;border-radius:8px;background:white;color:#302c29}
+.pos-btn svg{width:18px;height:18px;display:block}
 .pos-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .font-group{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
-.font-btn{padding:8px 10px;font-size:12px;border-radius:9px;background:white;color:#302c29;text-align:center;line-height:1.2}
+.font-btn{padding:8px 4px;font-size:18px;border-radius:8px;background:white;color:#302c29;text-align:center}
 .font-btn[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .colors{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .swatch{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #999}
-.swatch.custom-swatch{position:relative;overflow:hidden;background:conic-gradient(#f44336,#ffeb3b,#4caf50,#2196f3,#9c27b0,#f44336);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
+.swatch.custom-swatch{position:relative;overflow:hidden;background:conic-gradient(#f44336,#ffeb3b,#4caf50,#2196f3,#9c27b0,#f44336);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;text-shadow:0 1px 2px #000}
 .swatch.custom-swatch input[type="color"]{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;cursor:pointer;border:none;padding:0;margin:0}
 .swatch.cork-swatch{background-color:#c69866;background-image:radial-gradient(rgba(74,44,17,.35) 1.2px,transparent 1.3px),radial-gradient(rgba(247,219,179,.35) 1px,transparent 1.2px),radial-gradient(rgba(112,68,28,.28) 1.5px,transparent 1.7px);background-size:9px 9px,11px 11px,14px 14px;background-position:0 0,4px 5px,2px 7px}
 .swatch[aria-pressed=true]{outline:3px solid #39312c;outline-offset:2px}
 .tag-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag-toggle{padding:8px 10px;border-radius:9px;font-size:12px;font-weight:600;border:1px solid #c9c0b4;background:white;color:#302c29;line-height:1.2}
+.tag-toggle{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #c9c0b4;background:white;color:#302c29}
 .tag-toggle[aria-pressed=true]{background:#315ac2;color:white;border-color:#315ac2}
 .tag-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:200px;overflow-y:auto}
 .tag-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid #dfd6c7;border-radius:9px;background:#fffaf1}
@@ -213,7 +187,7 @@ body.dark .tag-row{background:#1f1d1a;border-color:#4a453e}
 .small{font-size:12px}
 #status{position:fixed;top:calc(68px + env(safe-area-inset-top));right:10px;background:#fff9;border-radius:8px;padding:6px 9px;font-size:12px;pointer-events:none;z-index:20;transition:top .22s ease;font-family:system-ui,-apple-system,sans-serif}
 body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
-@media(max-width:650px){header{gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}header .spacer{display:none}header select{max-width:none}header button,header select{font-size:12px;padding:8px 10px}.hint{display:none}.tools{bottom:calc(12px + env(safe-area-inset-bottom));left:12px}.note-actions{bottom:calc(12px + env(safe-area-inset-bottom));right:12px}}
+@media(max-width:650px){header{gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}header .spacer{display:none}header select{max-width:none}header button,header select{font-size:12px;padding:8px}.hint{display:none}.tools{bottom:calc(12px + env(safe-area-inset-bottom));left:12px}.note-actions{bottom:calc(12px + env(safe-area-inset-bottom));right:12px}}
 
 /* Lixeira flutuante inferior central */
 #trashZone{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);opacity:0;pointer-events:none;z-index:45;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#fff5f5f2;backdrop-filter:blur(6px);border:2px dashed #c0392b;color:#9d2424;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(157,36,36,.22);transition:transform .2s ease,opacity .2s ease,background .15s ease,color .15s ease,scale .15s ease;font-family:system-ui,-apple-system,sans-serif}
@@ -230,7 +204,7 @@ body.ui-hidden #status{top:calc(10px + env(safe-area-inset-top))}
 body.dark .trash-preview{color:#f0ebe1}
 .trash-meta{font-size:11px;color:#6c6359;margin-top:2px}
 .trash-actions{display:flex;gap:4px;flex:0 0 auto}
-.trash-actions button{padding:8px 10px;font-size:12px}
+.trash-actions button{padding:6px 9px;font-size:12px}
 </style>
 </head>
 <body>
@@ -243,7 +217,7 @@ body.dark .trash-preview{color:#f0ebe1}
 </header>
 
 <div id="searchBar" class="search-bar" role="search">
-  <input id="searchInput" type="search" placeholder="Buscar por texto, link ou #etiqueta...">
+  <input id="searchInput" type="search" placeholder="Buscar por texto ou #etiqueta...">
   <button id="searchClearBtn" type="button" aria-label="Limpar busca">✕</button>
 </div>
 
@@ -264,10 +238,7 @@ body.dark .trash-preview{color:#f0ebe1}
 <div id="status" aria-live="polite"></div>
 
 <div class="tools" aria-label="Controles de visualização">
-  <div class="tools-bar">
-    <button id="zoomToggleBtn" type="button" aria-expanded="false">Zoom</button>
-    <button id="multiSelectBtn" type="button" aria-pressed="false" title="Seleção múltipla">Seleção</button>
-  </div>
+  <button id="zoomToggleBtn" class="zoom-toggle" type="button" aria-expanded="false">Zoom</button>
   <div id="zoomPanel" class="zoom-panel">
     <button id="minus" type="button" aria-label="Diminuir zoom">−</button>
     <button id="zoom" type="button" aria-label="Zoom 100%">100%</button>
@@ -277,15 +248,8 @@ body.dark .trash-preview{color:#f0ebe1}
 </div>
 
 <div id="noteActions" class="note-actions" role="group" aria-label="Ações do item selecionado">
-  <button id="editSelectedBtn" type="button" title="Editar item" aria-label="Editar item">Editar</button>
-  <button id="resizeSelectedBtn" type="button" title="Redimensionar item" aria-label="Redimensionar item" aria-pressed="false">
-    <svg class="resize-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="15 3 21 3 21 9"></polyline>
-      <polyline points="9 21 3 21 3 15"></polyline>
-      <line x1="21" y1="3" x2="14" y2="10"></line>
-      <line x1="3" y1="21" x2="10" y2="14"></line>
-    </svg>
-  </button>
+  <button id="editSelectedBtn" type="button" title="Editar item" aria-label="Editar item">✏️</button>
+  <button id="resizeSelectedBtn" type="button" title="Redimensionar item" aria-label="Redimensionar item" aria-pressed="false">⤢</button>
 </div>
 
 <div class="hint">Toque no fundo vazio para ocultar/mostrar menus · Arraste o fundo para navegar · Puxe pelas pontas para inclinar · Clique no item para ações</div>
@@ -293,10 +257,7 @@ body.dark .trash-preview{color:#f0ebe1}
 <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle">
   <div class="dialog">
     <div class="dialog-head">
-      <div>
-        <h2 id="settingsDialogTitle">Configurações</h2>
-        <p class="dialog-version">V.20261220.230600</p>
-      </div>
+      <h2 id="settingsDialogTitle">Configurações</h2>
       <button type="button" id="settingsClose" class="dialog-close-btn" aria-label="Fechar configurações" title="Fechar">×</button>
     </div>
     <div class="tabs" role="tablist" aria-label="Seções de configurações">
@@ -381,6 +342,7 @@ body.dark .trash-preview{color:#f0ebe1}
         </label>
         <p class="meta-line">Controla o quanto arrastar o post-it para os lados influencia na inclinação (0 = nenhuma, 1 = máxima).</p>
       </div>
+      <p class="meta-line" style="text-align:center;margin-top:12px">V.20261220.205600</p>
     </div>
   </div>
 </div>
@@ -416,27 +378,6 @@ body.dark .trash-preview{color:#f0ebe1}
   </div>
 </div>
 
-<div id="cropModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cropDialogTitle">
-  <div class="dialog">
-    <div class="dialog-head">
-      <h2 id="cropDialogTitle">Recortar foto</h2>
-      <button type="button" id="cropClose" class="dialog-close-btn" aria-label="Fechar recorte" title="Fechar">×</button>
-    </div>
-    <div id="cropStage" class="crop-stage">
-      <img id="cropImg" alt="Área de recorte">
-      <div id="cropMask" class="crop-mask"></div>
-    </div>
-    <label class="field">Zoom do recorte: <span id="cropZoomVal">1.0x</span>
-      <input id="cropZoomInput" type="range" min="1" max="3" step="0.05" value="1" style="margin-top:8px;padding:0;accent-color:#315ac2">
-    </label>
-    <p class="meta-line">O quadro acompanha a proporção do item. Arraste a foto para enquadrar.</p>
-    <div class="row" style="margin-top:12px">
-      <button type="button" id="cropCancel">Cancelar</button>
-      <button type="button" id="cropApply" class="primary">Aplicar recorte</button>
-    </div>
-  </div>
-</div>
-
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
   <form id="form" class="dialog">
     <h2 id="dialogTitle">Editar item</h2>
@@ -444,72 +385,30 @@ body.dark .trash-preview{color:#f0ebe1}
       <button type="button" class="tab-btn" role="tab" data-note-type="postit" aria-selected="true">Post-it</button>
       <button type="button" class="tab-btn" role="tab" data-note-type="paper" aria-selected="false">Papel</button>
     </div>
-
-    <div class="preview-card" aria-label="Pré-visualização ao vivo">
+    <div class="field">
+      <div class="field-head">
+        <span>Pré-visualização ao vivo</span>
+        <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha atual" aria-label="Ativar ou desativar checklist na linha atual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
+            <path d="M5 7.5l1.5 1.5L9 6"></path>
+            <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
+            <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
+            <line x1="13" y1="17" x2="21" y2="17"></line>
+          </svg>
+          Checklist
+        </button>
+      </div>
       <div class="preview-wrap">
         <div id="editPreviewCard" class="note note-preview">
-          <img id="editPreviewWallpaper" class="note-wallpaper" alt="" hidden>
           <div id="editPreviewPin" class="pin" hidden></div>
-          <div id="editPreviewPhotoWrap" class="note-photo-wrap" hidden>
-            <img id="editPreviewPhoto" class="note-photo" alt="Foto do item">
-          </div>
           <div id="editPreviewContent" class="content align-center valign-center">
-            <div id="editPreviewText" class="text"></div>
+            <div id="editPreviewEditorHost" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div>
           </div>
-          <div id="editPreviewLinkWrap" class="note-link-wrap" hidden></div>
           <div id="editPreviewTags" class="note-tags" hidden></div>
         </div>
       </div>
     </div>
-
-    <details id="textDetails" class="section-details" open>
-      <summary class="section-summary">Texto</summary>
-      <div class="section-body">
-        <div class="field-head">
-          <label for="text" style="margin:0;font-size:13px;font-weight:600">Conteúdo</label>
-          <button type="button" id="toggleChecklistBtn" class="checklist-btn" title="Ativar/desativar checklist na linha atual" aria-label="Ativar ou desativar checklist na linha atual">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
-              <path d="M5 7.5l1.5 1.5L9 6"></path>
-              <line x1="13" y1="7.5" x2="21" y2="7.5"></line>
-              <rect x="3" y="13.5" width="7" height="7" rx="1.5"></rect>
-              <line x1="13" y1="17" x2="21" y2="17"></line>
-            </svg>
-            Checklist
-          </button>
-        </div>
-        <div class="field" style="margin:6px 0 0">
-          <textarea id="text" placeholder="Escreva aqui..."></textarea>
-        </div>
-      </div>
-    </details>
-
-    <details id="linkDetails" class="section-details">
-      <summary class="section-summary">Hiperlink</summary>
-      <div class="section-body">
-        <label class="field" style="margin:0 0 10px">URL do hiperlink<input id="linkUrlInput" type="url" placeholder="https://exemplo.com"></label>
-        <label class="field" style="margin:0">Rótulo do hiperlink (opcional)<input id="linkLabelInput" type="text" maxlength="80" placeholder="Ex.: Abrir documento"></label>
-      </div>
-    </details>
-
-    <details id="photoDetails" class="section-details">
-      <summary class="section-summary">Foto</summary>
-      <div class="section-body">
-        <div class="row">
-          <button type="button" id="photoPickBtn">Escolher foto</button>
-          <button type="button" id="photoCropBtn">Recortar foto</button>
-          <button type="button" id="photoRemoveBtn" class="danger">Remover foto</button>
-        </div>
-        <div id="photoWallpaperBox" class="choice-box" style="margin:10px 0" hidden>
-          <label class="choice-option"><input type="checkbox" id="photoWallpaperInput"> Usar como papel de parede do item inteiro</label>
-        </div>
-        <div id="photoPreviewBox" class="photo-preview-box" hidden>
-          <img id="photoPreviewImg" alt="Pré-visualização da foto">
-        </div>
-        <p class="meta-line">A foto é comprimida automaticamente para caber bem no mural e no armazenamento local.</p>
-      </div>
-    </details>
-
     <div class="field">
       <span>Etiquetas</span>
       <div id="noteTagPicker" class="tag-picker"></div>
@@ -588,7 +487,6 @@ body.dark .trash-preview{color:#f0ebe1}
   </form>
 </div>
 
-<input id="photoFile" type="file" accept="image/*" hidden>
 <input id="file" type="file" accept="application/json" hidden>
 
 <script>
@@ -627,9 +525,6 @@ body.dark .trash-preview{color:#f0ebe1}
   let active = null;
   let draftNote = null;
   let selected = null;
-  let selectedIds = new Set();
-  let multiSelectMode = false;
-  let zoomPanelOpen = false;
   let resizeModeActive = false;
   let chosenType = 'postit';
   let chosenRuled = false;
@@ -640,17 +535,14 @@ body.dark .trash-preview{color:#f0ebe1}
   let chosenValign = 'center';
   let chosenFont = 'system';
   let chosenTags = [];
-  let chosenPhoto = '';
-  let chosenPhotoWallpaper = false;
-  let previewSize = { w: 200, h: 180 };
+  let previewTextValue = '';
+  let previewActiveLine = 0;
   let searchQuery = '';
   let gesture = null;
   let pointers = new Map();
   let bgTap = null;
   let syncTimer = null;
   let lastUpdatedAt = 0;
-
-  let cropState = { active: false, src: '', panX: 0, panY: 0, zoom: 1, dragStart: null, frameW: 200, frameH: 180, imgW: 1, imgH: 1 };
 
   const uid = () => (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
     ? crypto.randomUUID()
@@ -661,186 +553,23 @@ body.dark .trash-preview{color:#f0ebe1}
   const getFontStack = id => (fonts.find(f => f.id === id) || fonts[0]).stack;
   const getBoardBg = b => (b && boardBgColors.includes(b.bg)) ? b.bg : boardBgColors[0];
 
-  function sanitizeUrl(raw) {
-    const trimmed = String(raw || '').trim();
-    if (!trimmed) return '';
-    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : (trimmed.includes('.') && !trimmed.includes(' ') ? 'https://' + trimmed : trimmed);
-    try {
-      const parsed = new URL(candidate);
-      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
-    } catch (e) {}
-    return '';
-  }
-
-  function sanitizePhoto(raw) {
-    const s = String(raw || '').trim();
-    if (!s) return '';
-    if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s) && s.length <= 2500000) return s;
-    return sanitizeUrl(s);
-  }
-
-  function compressImageFile(file, maxDim = 1200, quality = 0.85) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          let w = img.naturalWidth || img.width;
-          let h = img.naturalHeight || img.height;
-          if (!w || !h) { reject(new Error('Imagem inválida')); return; }
-          if (w > maxDim || h > maxDim) {
-            const scale = Math.min(maxDim / w, maxDim / h);
-            w = Math.max(1, Math.round(w * scale));
-            h = Math.max(1, Math.round(h * scale));
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          try {
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          } catch (e) {
-            reject(e);
-          }
-        };
-        img.onerror = () => reject(new Error('Falha ao carregar imagem'));
-        img.src = reader.result;
-      };
-      reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function computeCropFrameSize() {
-    const stage = $('cropStage');
-    const stageW = stage ? (stage.clientWidth || 340) : 340;
-    const stageH = stage ? (stage.clientHeight || 280) : 280;
-    const maxW = Math.max(80, stageW - 32);
-    const maxH = Math.max(80, stageH - 32);
-
-    let targetRatio;
-    if (chosenPhotoWallpaper) {
-      targetRatio = Math.max(130, previewSize.w) / Math.max(120, previewSize.h);
-    } else {
-      const cardW = Math.max(130, previewSize.w);
-      const cardH = Math.max(120, previewSize.h);
-      const slotW = Math.max(80, cardW - 24);
-      const slotH = Math.max(50, Math.min(140, cardH * 0.48));
-      targetRatio = slotW / slotH;
-    }
-
-    let fw = maxW;
-    let fh = fw / targetRatio;
-    if (fh > maxH) {
-      fh = maxH;
-      fw = fh * targetRatio;
-    }
-    cropState.frameW = Math.round(fw);
-    cropState.frameH = Math.round(fh);
-    const mask = $('cropMask');
-    if (mask) {
-      mask.style.width = cropState.frameW + 'px';
-      mask.style.height = cropState.frameH + 'px';
-    }
-  }
-
-  function applyCropTransform() {
-    const img = $('cropImg');
-    if (!img) return;
-    const baseScale = Math.max(cropState.frameW / cropState.imgW, cropState.frameH / cropState.imgH);
-    const dispW = cropState.imgW * baseScale * cropState.zoom;
-    const dispH = cropState.imgH * baseScale * cropState.zoom;
-    img.style.width = dispW + 'px';
-    img.style.height = dispH + 'px';
-    img.style.transform = `translate(calc(-50% + ${cropState.panX}px), calc(-50% + ${cropState.panY}px))`;
-  }
-
-  function openCropModal(src) {
-    if (!src) return;
-    cropState = { active: true, src, panX: 0, panY: 0, zoom: 1, dragStart: null, frameW: 200, frameH: 180, imgW: 1, imgH: 1 };
-    const img = $('cropImg');
-    $('cropZoomInput').value = '1';
-    $('cropZoomVal').textContent = '1.0x';
-    $('cropModal').classList.add('show');
-    requestAnimationFrame(() => {
-      computeCropFrameSize();
-      img.onload = () => {
-        cropState.imgW = img.naturalWidth || 1;
-        cropState.imgH = img.naturalHeight || 1;
-        applyCropTransform();
-      };
-      img.src = src;
-      if (img.complete && img.naturalWidth) {
-        cropState.imgW = img.naturalWidth;
-        cropState.imgH = img.naturalHeight;
-        applyCropTransform();
-      }
-    });
-  }
-
-  function closeCropModal() {
-    $('cropModal').classList.remove('show');
-    cropState.active = false;
-    cropState.dragStart = null;
-  }
-
-  function createLinkChip(noteData) {
-    const href = sanitizeUrl(noteData && noteData.linkUrl);
-    if (!href) return null;
-    const label = String((noteData && noteData.linkLabel) || '').trim() || href;
-    const a = document.createElement('a');
-    a.className = 'note-link';
-    a.href = href;
-    a.textContent = '🔗 ' + label;
-    a.title = href;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.addEventListener('pointerdown', e => e.stopPropagation());
-    a.addEventListener('click', e => e.stopPropagation());
-    return a;
-  }
-
   function updateNoteActionsUI() {
     const bar = $('noteActions');
     const resizeBtn = $('resizeSelectedBtn');
-    const multiBtn = $('multiSelectBtn');
-    const hasSingleSelection = !multiSelectMode && !zoomPanelOpen && Boolean(selected);
-    if (bar) bar.classList.toggle('show', hasSingleSelection);
-    document.body.classList.toggle('has-note-actions', hasSingleSelection || zoomPanelOpen);
-    if (resizeBtn) resizeBtn.setAttribute('aria-pressed', String(resizeModeActive && hasSingleSelection));
-    if (multiBtn) {
-      multiBtn.setAttribute('aria-pressed', String(multiSelectMode));
-      multiBtn.textContent = multiSelectMode ? `Seleção (${selectedIds.size})` : 'Seleção';
-    }
+    const hasSelection = Boolean(selected);
+    if (bar) bar.classList.toggle('show', hasSelection);
+    document.body.classList.toggle('has-note-actions', hasSelection);
+    if (resizeBtn) resizeBtn.setAttribute('aria-pressed', String(resizeModeActive && hasSelection));
     world.querySelectorAll('.note').forEach(el => {
-      const id = el.dataset.noteId;
-      const isSel = multiSelectMode ? selectedIds.has(id) : (id === selected);
+      const isSel = el.dataset.noteId === selected;
       el.classList.toggle('selected', isSel);
-      el.classList.toggle('resizing', !multiSelectMode && id === selected && resizeModeActive);
+      el.classList.toggle('resizing', isSel && resizeModeActive);
     });
   }
 
   function setSelectedNote(id) {
-    if (multiSelectMode) {
-      if (!id) return;
-      if (selectedIds.has(id)) selectedIds.delete(id);
-      else selectedIds.add(id);
-      selected = selectedIds.size ? [...selectedIds][selectedIds.size - 1] : null;
-      resizeModeActive = false;
-      updateNoteActionsUI();
-      return;
-    }
     if (selected !== id) resizeModeActive = false;
     selected = id;
-    selectedIds = id ? new Set([id]) : new Set();
-    updateNoteActionsUI();
-  }
-
-  function clearSelection() {
-    selected = null;
-    selectedIds.clear();
-    resizeModeActive = false;
     updateNoteActionsUI();
   }
 
@@ -944,10 +673,6 @@ body.dark .trash-preview{color:#f0ebe1}
           boardId: n.boardId,
           title: String(n.title || '').slice(0, 120),
           text: String(n.text || '').slice(0, 100000),
-          linkUrl: sanitizeUrl(n.linkUrl || ''),
-          linkLabel: String(n.linkLabel || '').trim().slice(0, 80),
-          photo: sanitizePhoto(n.photo || ''),
-          photoWallpaper: Boolean(n.photoWallpaper),
           type: isPaper ? 'paper' : 'postit',
           color: (palette.includes(n.color) || isHexColor(n.color)) ? n.color : palette[0],
           pinColor: pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0],
@@ -973,10 +698,6 @@ body.dark .trash-preview{color:#f0ebe1}
             boardId: n.boardId,
             title: String(n.title || '').slice(0, 120),
             text: String(n.text || '').slice(0, 100000),
-            linkUrl: sanitizeUrl(n.linkUrl || ''),
-            linkLabel: String(n.linkLabel || '').trim().slice(0, 80),
-            photo: sanitizePhoto(n.photo || ''),
-            photoWallpaper: Boolean(n.photoWallpaper),
             type: n.type === 'paper' ? 'paper' : 'postit',
             color: (colors.includes(n.color) || paperColors.includes(n.color) || isHexColor(n.color)) ? n.color : colors[0],
             tags: Array.isArray(n.tags) ? n.tags : [],
@@ -1066,7 +787,7 @@ body.dark .trash-preview{color:#f0ebe1}
       localStorage.setItem(KEY, JSON.stringify(data));
       setStatus(isCloudActive() ? 'Salvo neste dispositivo · sincronizando...' : 'Salvo neste dispositivo');
     } catch (e) {
-      setStatus('Armazenamento cheio: remova fotos ou exporte backup');
+      setStatus('Armazenamento indisponível: exporte um backup');
     }
     scheduleCloudSync();
   }
@@ -1090,7 +811,7 @@ body.dark .trash-preview{color:#f0ebe1}
       if (applyEvenIfOlder || remoteTs > lastUpdatedAt) {
         data = clean;
         if (!data.boards.some(b => b.id === boardId)) boardId = data.boards[0].id;
-        clearSelection();
+        setSelectedNote(null);
         try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
         saveSyncMeta(remoteTs || Date.now());
         selectBoards();
@@ -1114,49 +835,27 @@ body.dark .trash-preview{color:#f0ebe1}
   function hasMeaningfulNoteContent(item) {
     if (!item) return false;
     const text = String(item.text || '').replace(/\[[ xX]\]/g, '').trim();
-    const hasLink = Boolean(sanitizeUrl(item.linkUrl));
-    const hasPhoto = Boolean(sanitizePhoto(item.photo));
     const hasTags = Array.isArray(item.tags) && item.tags.length > 0;
-    return Boolean(text || hasLink || hasPhoto || hasTags);
-  }
-
-  function moveNotesToTrash(noteIds) {
-    ensureTrashArray();
-    const ids = [...new Set(noteIds)].filter(id => data.notes.some(item => item.id === id));
-    if (!ids.length) return false;
-    let movedToTrashCount = 0;
-    let discardedEmptyCount = 0;
-    const now = Date.now();
-    ids.forEach(noteId => {
-      const idx = data.notes.findIndex(item => item.id === noteId);
-      if (idx === -1) return;
-      const [removed] = data.notes.splice(idx, 1);
-      selectedIds.delete(noteId);
-      if (selected === noteId) selected = null;
-      if (hasMeaningfulNoteContent(removed)) {
-        removed.deletedAt = now;
-        data.trash.unshift(removed);
-        movedToTrashCount += 1;
-      } else {
-        discardedEmptyCount += 1;
-      }
-    });
-    if (data.trash.length > 500) data.trash.length = 500;
-    if (movedToTrashCount && discardedEmptyCount) {
-      setStatus(`${movedToTrashCount} movido(s) para a lixeira · ${discardedEmptyCount} vazio(s) descartado(s)`);
-    } else if (movedToTrashCount) {
-      setStatus(movedToTrashCount === 1 ? 'Post-it movido para a lixeira' : `${movedToTrashCount} itens movidos para a lixeira`);
-    } else {
-      setStatus(discardedEmptyCount === 1 ? 'Post-it vazio descartado' : `${discardedEmptyCount} itens vazios descartados`);
-    }
-    updateNoteActionsUI();
-    persist();
-    draw();
-    return true;
+    return Boolean(text || hasTags);
   }
 
   function moveNoteToTrash(noteId) {
-    return moveNotesToTrash([noteId]);
+    ensureTrashArray();
+    const idx = data.notes.findIndex(item => item.id === noteId);
+    if (idx === -1) return false;
+    const [removed] = data.notes.splice(idx, 1);
+    if (selected === noteId) setSelectedNote(null);
+    if (hasMeaningfulNoteContent(removed)) {
+      removed.deletedAt = Date.now();
+      data.trash.unshift(removed);
+      if (data.trash.length > 500) data.trash.length = 500;
+      setStatus('Post-it movido para a lixeira');
+    } else {
+      setStatus('Post-it vazio descartado');
+    }
+    persist();
+    draw();
+    return true;
   }
 
   function restoreNoteFromTrash(noteId) {
@@ -1190,9 +889,8 @@ body.dark .trash-preview{color:#f0ebe1}
     const tagTerm = q.replace(/^#+/, '');
     return list.filter(n => {
       const textMatch = String(n.text || '').toLowerCase().includes(q);
-      const linkMatch = String(n.linkUrl || '').toLowerCase().includes(q) || String(n.linkLabel || '').toLowerCase().includes(q);
       const tagMatch = Array.isArray(n.tags) && n.tags.some(t => t.toLowerCase().includes(tagTerm));
-      return textMatch || linkMatch || tagMatch;
+      return textMatch || tagMatch;
     });
   }
   function currentBoard() { return data.boards.find(b => b.id === boardId) || data.boards[0]; }
@@ -1212,60 +910,17 @@ body.dark .trash-preview{color:#f0ebe1}
     sel.value = boardId;
   }
 
-  function updatePhotoPreviewUI() {
-    const box = $('photoPreviewBox');
-    const img = $('photoPreviewImg');
-    const remBtn = $('photoRemoveBtn');
-    const cropBtn = $('photoCropBtn');
-    const wpBox = $('photoWallpaperBox');
-    const wpCb = $('photoWallpaperInput');
-    if (!box || !img) return;
-    if (chosenPhoto) {
-      img.src = chosenPhoto;
-      box.hidden = false;
-      box.style.display = 'flex';
-      if (remBtn) remBtn.disabled = false;
-      if (cropBtn) cropBtn.disabled = false;
-      if (wpBox) wpBox.hidden = false;
-      if (wpCb) { wpCb.disabled = false; wpCb.checked = Boolean(chosenPhotoWallpaper); }
-    } else {
-      img.removeAttribute('src');
-      box.hidden = true;
-      box.style.display = 'none';
-      if (remBtn) remBtn.disabled = true;
-      if (cropBtn) cropBtn.disabled = true;
-      if (wpBox) wpBox.hidden = true;
-      if (wpCb) { wpCb.disabled = true; wpCb.checked = false; }
-    }
-  }
-
-  function renderEditPreview() {
+  function renderEditPreview(focusLineIdx = null) {
     const card = $('editPreviewCard');
     const pin = $('editPreviewPin');
-    const wpImg = $('editPreviewWallpaper');
-    const photoWrap = $('editPreviewPhotoWrap');
-    const photoImg = $('editPreviewPhoto');
     const content = $('editPreviewContent');
-    const textNode = $('editPreviewText');
-    const linkWrap = $('editPreviewLinkWrap');
+    const host = $('editPreviewEditorHost');
     const tagsEl = $('editPreviewTags');
-    const ta = $('text');
-    if (!card || !content || !textNode) return;
-
-    const maxW = 240;
-    const maxH = 190;
-    const ratio = Math.min(maxW / Math.max(130, previewSize.w), maxH / Math.max(120, previewSize.h));
-    const prevW = Math.round(previewSize.w * ratio);
-    const prevH = Math.round(previewSize.h * ratio);
-    card.style.width = prevW + 'px';
-    card.style.height = prevH + 'px';
+    if (!card || !content || !host) return;
 
     const isPaper = chosenType === 'paper';
-    const hasPhoto = Boolean(chosenPhoto);
-    const isWallpaper = Boolean(hasPhoto && chosenPhotoWallpaper);
     card.classList.toggle('paper', isPaper);
-    card.classList.toggle('ruled', isPaper && Boolean(chosenRuled) && !isWallpaper);
-    card.classList.toggle('has-wallpaper', isWallpaper);
+    card.classList.toggle('ruled', isPaper && Boolean(chosenRuled));
     card.style.backgroundColor = chosen;
 
     if (pin) {
@@ -1273,62 +928,134 @@ body.dark .trash-preview{color:#f0ebe1}
       pin.style.setProperty('--pin-color', chosenPinColor);
     }
 
-    if (wpImg) {
-      if (isWallpaper) {
-        wpImg.src = chosenPhoto;
-        wpImg.hidden = false;
-        wpImg.style.display = 'block';
-      } else {
-        wpImg.removeAttribute('src');
-        wpImg.hidden = true;
-        wpImg.style.display = 'none';
-      }
-    }
-
-    if (photoWrap && photoImg) {
-      if (hasPhoto && !isWallpaper) {
-        photoImg.src = chosenPhoto;
-        photoImg.style.display = 'block';
-        photoWrap.hidden = false;
-        photoWrap.style.display = 'flex';
-      } else {
-        photoImg.removeAttribute('src');
-        photoImg.style.display = 'none';
-        photoWrap.hidden = true;
-        photoWrap.style.display = 'none';
-      }
-    }
-
     const fontStack = getFontStack(chosenFont);
     content.className = `content align-${chosenAlign} valign-${chosenValign}`;
+    content.style.fontFamily = fontStack;
     content.style.color = '#221f1c';
-    textNode.style.fontFamily = fontStack;
-    const sampleNote = { text: ta ? ta.value : '' };
-    renderNoteText(textNode, sampleNote);
-    fitText(content, textNode, sampleNote);
 
-    if (linkWrap) {
-      linkWrap.replaceChildren();
-      const chip = createLinkChip({
-        linkUrl: $('linkUrlInput') ? $('linkUrlInput').value : '',
-        linkLabel: $('linkLabelInput') ? $('linkLabelInput').value : ''
+    const lines = String(previewTextValue || '').split('\n');
+    const hasChecklist = lines.some(line => /^\[[ xX]\]\s?/.test(line));
+    host.replaceChildren();
+
+    if (!hasChecklist) {
+      const ta = document.createElement('textarea');
+      ta.id = 'text';
+      ta.className = 'preview-editor';
+      ta.placeholder = 'Escreva aqui...';
+      ta.setAttribute('aria-label', 'Anotação');
+      ta.style.fontFamily = fontStack;
+      ta.style.textAlign = chosenAlign;
+      ta.value = previewTextValue;
+      ta.addEventListener('input', () => {
+        previewTextValue = ta.value;
+        const caret = ta.selectionStart || 0;
+        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
+        if (tagsEl) updatePreviewTags(tagsEl);
       });
-      if (chip) {
-        linkWrap.hidden = false;
-        linkWrap.append(chip);
-      } else {
-        linkWrap.hidden = true;
+      ta.addEventListener('click', () => {
+        const caret = ta.selectionStart || 0;
+        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
+      });
+      ta.addEventListener('keyup', () => {
+        const caret = ta.selectionStart || 0;
+        previewActiveLine = previewTextValue.slice(0, caret).split('\n').length - 1;
+      });
+      host.append(ta);
+      if (focusLineIdx !== null) {
+        requestAnimationFrame(() => ta.focus());
+      }
+    } else {
+      const listEl = document.createElement('div');
+      listEl.className = 'preview-checklist-editor';
+      listEl.style.fontFamily = fontStack;
+
+      const inputs = [];
+      lines.forEach((line, idx) => {
+        const m = line.match(/^\[([ xX])\]\s?(.*)$/);
+        if (m) {
+          const checked = m[1].toLowerCase() === 'x';
+          const row = node('div', checked ? 'preview-check-row checked' : 'preview-check-row');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.addEventListener('change', () => {
+            const cur = previewTextValue.split('\n');
+            cur[idx] = (cb.checked ? '[x]' : '[ ]') + ' ' + (inp.value || '');
+            previewTextValue = cur.join('\n');
+            renderEditPreview(null);
+          });
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'preview-check-input';
+          inp.value = m[2] || '';
+          inp.placeholder = 'Item...';
+          inp.style.textAlign = chosenAlign;
+          inp.addEventListener('focus', () => { previewActiveLine = idx; });
+          inp.addEventListener('input', () => {
+            const cur = previewTextValue.split('\n');
+            const cm = cur[idx] && cur[idx].match(/^\[([ xX])\]\s?/);
+            const prefix = cm ? cm[0] : '[ ] ';
+            cur[idx] = prefix + inp.value;
+            previewTextValue = cur.join('\n');
+          });
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const cur = previewTextValue.split('\n');
+              cur.splice(idx + 1, 0, '[ ] ');
+              previewTextValue = cur.join('\n');
+              previewActiveLine = idx + 1;
+              renderEditPreview(idx + 1);
+            }
+          });
+          row.append(cb, inp);
+          listEl.append(row);
+          inputs.push({ idx, inp });
+        } else {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'preview-check-input';
+          inp.value = line;
+          inp.placeholder = 'Linha...';
+          inp.style.textAlign = chosenAlign;
+          inp.addEventListener('focus', () => { previewActiveLine = idx; });
+          inp.addEventListener('input', () => {
+            const cur = previewTextValue.split('\n');
+            cur[idx] = inp.value;
+            previewTextValue = cur.join('\n');
+          });
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const cur = previewTextValue.split('\n');
+              cur.splice(idx + 1, 0, '');
+              previewTextValue = cur.join('\n');
+              previewActiveLine = idx + 1;
+              renderEditPreview(idx + 1);
+            }
+          });
+          listEl.append(inp);
+          inputs.push({ idx, inp });
+        }
+      });
+
+      host.append(listEl);
+      if (focusLineIdx !== null) {
+        const target = inputs.find(x => x.idx === focusLineIdx) || inputs[0];
+        if (target) requestAnimationFrame(() => target.inp.focus());
       }
     }
 
-    if (tagsEl) {
-      tagsEl.replaceChildren();
-      if (chosenTags.length) {
-        tagsEl.hidden = false;
-        chosenTags.forEach(t => tagsEl.append(node('span', 'tag-chip', '#' + t)));
-      } else {
-        tagsEl.hidden = true;
-      }
+    if (tagsEl) updatePreviewTags(tagsEl);
+  }
+
+  function updatePreviewTags(tagsEl) {
+    tagsEl.replaceChildren();
+    if (chosenTags.length) {
+      tagsEl.hidden = false;
+      chosenTags.forEach(t => tagsEl.append(node('span', 'tag-chip', '#' + t)));
+    } else {
+      tagsEl.hidden = true;
     }
   }
 
@@ -1346,7 +1073,7 @@ body.dark .trash-preview{color:#f0ebe1}
       btn.onclick = () => {
         chosenFont = f.id;
         drawFontButtons();
-        renderEditPreview();
+        renderEditPreview(null);
       };
       group.append(btn);
     });
@@ -1413,7 +1140,8 @@ body.dark .trash-preview{color:#f0ebe1}
         row.append(cb, span);
         container.append(row);
       } else {
-        container.append(node('div', 'plain-line', line || '\u00a0'));
+        const div = node('div', 'plain-line', line || '\u00a0');
+        container.append(div);
       }
     });
   }
@@ -1542,18 +1270,14 @@ body.dark .trash-preview{color:#f0ebe1}
         const isPaper = n.type === 'paper';
         const palette = isPaper ? paperColors : colors;
         const bgColor = (palette.includes(n.color) || isHexColor(n.color)) ? n.color : palette[0];
-        const photoSrc = sanitizePhoto(n.photo);
-        const isWallpaper = Boolean(photoSrc && n.photoWallpaper);
         const cls = ['note'];
         if (isPaper) {
           cls.push('paper');
-          if (n.ruled && !isWallpaper) cls.push('ruled');
+          if (n.ruled) cls.push('ruled');
         }
-        if (isWallpaper) cls.push('has-wallpaper');
-        const isSel = multiSelectMode ? selectedIds.has(n.id) : (selected === n.id);
-        if (isSel) {
+        if (selected === n.id) {
           cls.push('selected');
-          if (!multiSelectMode && resizeModeActive) cls.push('resizing');
+          if (resizeModeActive) cls.push('resizing');
         }
         const el = node('article', cls.join(' '));
         el.dataset.noteId = n.id;
@@ -1562,40 +1286,10 @@ body.dark .trash-preview{color:#f0ebe1}
         el.addEventListener('contextmenu', e => e.preventDefault());
 
         el.addEventListener('pointerdown', e => {
-          if (e.target.closest('button,.resize,input[type="checkbox"],a.note-link')) return;
+          if (e.target.closest('button,.resize,input[type="checkbox"]')) return;
           e.stopPropagation();
-          if (multiSelectMode) {
-            const wasSelected = selectedIds.has(n.id);
-            const startX = e.clientX;
-            const startY = e.clientY;
-            let moved = false;
-            const onMove = ev => {
-              if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > 6) moved = true;
-            };
-            const onUp = () => {
-              el.removeEventListener('pointermove', onMove);
-              el.removeEventListener('pointerup', onUp);
-              el.removeEventListener('pointercancel', onUp);
-              if (!moved) {
-                if (wasSelected) selectedIds.delete(n.id);
-                else selectedIds.add(n.id);
-                selected = selectedIds.size ? [...selectedIds][selectedIds.size - 1] : null;
-                updateNoteActionsUI();
-              }
-            };
-            if (!wasSelected) {
-              selectedIds.add(n.id);
-              selected = n.id;
-              updateNoteActionsUI();
-            }
-            el.addEventListener('pointermove', onMove);
-            el.addEventListener('pointerup', onUp);
-            el.addEventListener('pointercancel', onUp);
-            dragStart(e, n, el, 'move', true);
-            return;
-          }
           setSelectedNote(n.id);
-          dragStart(e, n, el, 'move', false);
+          dragStart(e, n, el, 'move');
         });
 
         const bar = node('div', 'handle');
@@ -1613,34 +1307,7 @@ body.dark .trash-preview{color:#f0ebe1}
           pin.style.setProperty('--pin-color', pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0]);
           el.append(pin);
         }
-        el.append(bar);
-
-        if (photoSrc) {
-          if (isWallpaper) {
-            const wp = document.createElement('img');
-            wp.className = 'note-wallpaper';
-            wp.src = photoSrc;
-            wp.alt = '';
-            el.append(wp);
-          } else {
-            const pWrap = node('div', 'note-photo-wrap');
-            const img = document.createElement('img');
-            img.className = 'note-photo';
-            img.src = photoSrc;
-            img.alt = 'Foto do item';
-            pWrap.append(img);
-            el.append(pWrap);
-          }
-        }
-
-        el.append(content);
-
-        const linkChip = createLinkChip(n);
-        if (linkChip) {
-          const linkWrap = node('div', 'note-link-wrap');
-          linkWrap.append(linkChip);
-          el.append(linkWrap);
-        }
+        el.append(bar, content);
 
         if (Array.isArray(n.tags) && n.tags.length) {
           const tagWrap = node('div', 'note-tags');
@@ -1650,10 +1317,10 @@ body.dark .trash-preview{color:#f0ebe1}
 
         el.append(right, bottomEdge, corner);
 
-        bar.addEventListener('pointerdown', e => dragStart(e, n, el, 'move', multiSelectMode));
-        right.addEventListener('pointerdown', e => dragStart(e, n, el, 'width', false));
-        bottomEdge.addEventListener('pointerdown', e => dragStart(e, n, el, 'height', false));
-        corner.addEventListener('pointerdown', e => dragStart(e, n, el, 'resize', false));
+        bar.addEventListener('pointerdown', e => dragStart(e, n, el, 'move'));
+        right.addEventListener('pointerdown', e => dragStart(e, n, el, 'width'));
+        bottomEdge.addEventListener('pointerdown', e => dragStart(e, n, el, 'height'));
+        corner.addEventListener('pointerdown', e => dragStart(e, n, el, 'resize'));
 
         world.append(el);
         fitText(content, textNode, n);
@@ -1662,29 +1329,12 @@ body.dark .trash-preview{color:#f0ebe1}
     updateNoteActionsUI();
   }
 
-  function dragStart(e, n, el, mode, isGroupMove = false) {
+  function dragStart(e, n, el, mode) {
     if (e.target.closest('button')) return;
     e.preventDefault();
     e.stopPropagation();
-
-    const groupNotes = (isGroupMove && mode === 'move' && selectedIds.size > 1)
-      ? data.notes.filter(item => selectedIds.has(item.id))
-      : [n];
-
-    const maxZ = Math.max(0, ...data.notes.map(v => num(v.z, 0)));
-    groupNotes.forEach((item, idx) => {
-      item.z = maxZ + 1 + idx;
-      const itemEl = world.querySelector(`.note[data-note-id="${item.id}"]`);
-      if (itemEl) itemEl.style.zIndex = item.z;
-    });
-
-    const groupStarts = groupNotes.map(item => ({
-      note: item,
-      el: world.querySelector(`.note[data-note-id="${item.id}"]`),
-      nx: num(item.x, 0),
-      ny: num(item.y, 0),
-      angle: num(item.angle, 0)
-    }));
+    n.z = Math.max(0, ...data.notes.map(v => num(v.z, 0))) + 1;
+    el.style.zIndex = n.z;
 
     const w = num(n.w, 200);
     const h = num(n.h, 180);
@@ -1728,18 +1378,12 @@ body.dark .trash-preview{color:#f0ebe1}
       if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 3) hasMoved = true;
 
       if (mode === 'move') {
-        const rdx = Math.round(dx);
-        const rdy = Math.round(dy);
-        groupStarts.forEach(gs => {
-          gs.note.x = gs.nx + rdx;
-          gs.note.y = gs.ny + rdy;
-          if (gs.el) {
-            gs.el.style.left = gs.note.x + 'px';
-            gs.el.style.top = gs.note.y + 'px';
-          }
-        });
+        n.x = Math.round(start.nx + dx);
+        n.y = Math.round(start.ny + dy);
+        el.style.left = n.x + 'px';
+        el.style.top = n.y + 'px';
 
-        if (groupStarts.length === 1 && edgeFactor > 0.12) {
+        if (edgeFactor > 0.12) {
           const stepX = (ev.clientX - lastClientX) / view.s;
           const stepY = (ev.clientY - lastClientY) / view.s;
           const distStep = Math.hypot(stepX, stepY);
@@ -1805,14 +1449,10 @@ body.dark .trash-preview{color:#f0ebe1}
       target.removeEventListener('pointercancel', end);
       if (trashZone) trashZone.classList.remove('visible', 'active');
       if (mode === 'move' && overTrash) {
-        moveNotesToTrash(groupNotes.map(item => item.id));
+        moveNoteToTrash(n.id);
         return;
       }
       if (mode === 'move' && hasMoved) {
-        if (groupStarts.length > 1) {
-          persist();
-          return;
-        }
         const beforeRect = el.getBoundingClientRect();
         const beforeCx = beforeRect.left + beforeRect.width / 2;
         const beforeCy = beforeRect.top + beforeRect.height / 2;
@@ -1863,49 +1503,29 @@ body.dark .trash-preview{color:#f0ebe1}
     target.addEventListener('pointercancel', end);
   }
 
-  $('multiSelectBtn').onclick = () => {
-    multiSelectMode = !multiSelectMode;
-    resizeModeActive = false;
-    if (multiSelectMode) {
-      zoomPanelOpen = false;
-      $('zoomPanel').classList.remove('open');
-      $('zoomToggleBtn').setAttribute('aria-expanded', 'false');
-      selectedIds = selected ? new Set([selected]) : new Set();
-    } else {
-      selected = selectedIds.size ? [...selectedIds][selectedIds.size - 1] : null;
-      selectedIds = selected ? new Set([selected]) : new Set();
-    }
-    updateNoteActionsUI();
-  };
-
   $('editSelectedBtn').onclick = () => {
-    if (!selected || multiSelectMode) return;
+    if (!selected) return;
     openEdit(selected);
   };
 
   $('resizeSelectedBtn').onclick = () => {
-    if (!selected || multiSelectMode) return;
+    if (!selected) return;
     resizeModeActive = !resizeModeActive;
     updateNoteActionsUI();
   };
 
   function toggleChecklistOnCurrentLine() {
-    const ta = $('text');
-    if (!ta) return;
-    const val = ta.value || '';
-    const caret = ta.selectionStart || 0;
-    const lines = val.split('\n');
-    const lineIdx = val.slice(0, caret).split('\n').length - 1;
-    const line = lines[lineIdx] || '';
+    const lines = String(previewTextValue || '').split('\n');
+    const idx = clamp(previewActiveLine, 0, Math.max(0, lines.length - 1));
+    const line = lines[idx] || '';
     const match = line.match(/^\[([ xX])\]\s?/);
     if (match) {
-      lines[lineIdx] = line.slice(match[0].length);
+      lines[idx] = line.slice(match[0].length);
     } else {
-      lines[lineIdx] = '[ ] ' + line;
+      lines[idx] = '[ ] ' + line;
     }
-    ta.value = lines.join('\n');
-    renderEditPreview();
-    ta.focus();
+    previewTextValue = lines.join('\n');
+    renderEditPreview(idx);
   }
 
   $('toggleChecklistBtn').onclick = e => {
@@ -1913,100 +1533,9 @@ body.dark .trash-preview{color:#f0ebe1}
     toggleChecklistOnCurrentLine();
   };
 
-  $('photoPickBtn').onclick = () => $('photoFile').click();
-  $('photoFile').onchange = async e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    try {
-      chosenPhoto = await compressImageFile(file);
-      updatePhotoPreviewUI();
-      renderEditPreview();
-    } catch (err) {
-      alert('Não foi possível carregar a foto.');
-    } finally {
-      e.target.value = '';
-    }
-  };
-  $('photoCropBtn').onclick = () => {
-    if (chosenPhoto) openCropModal(chosenPhoto);
-  };
-  $('photoRemoveBtn').onclick = () => {
-    chosenPhoto = '';
-    chosenPhotoWallpaper = false;
-    updatePhotoPreviewUI();
-    renderEditPreview();
-  };
-  $('photoWallpaperInput').addEventListener('change', e => {
-    chosenPhotoWallpaper = Boolean(e.target.checked);
-    renderEditPreview();
-  });
-
-  /* Recorte interativo com proporção fiel */
-  $('cropStage').addEventListener('pointerdown', e => {
-    if (!cropState.active) return;
-    e.preventDefault();
-    cropState.dragStart = { x: e.clientX - cropState.panX, y: e.clientY - cropState.panY };
-    $('cropStage').setPointerCapture(e.pointerId);
-  });
-  $('cropStage').addEventListener('pointermove', e => {
-    if (!cropState.active || !cropState.dragStart) return;
-    cropState.panX = e.clientX - cropState.dragStart.x;
-    cropState.panY = e.clientY - cropState.dragStart.y;
-    applyCropTransform();
-  });
-  for (const evName of ['pointerup', 'pointercancel']) {
-    $('cropStage').addEventListener(evName, () => { cropState.dragStart = null; });
-  }
-  $('cropZoomInput').addEventListener('input', e => {
-    cropState.zoom = clamp(parseFloat(e.target.value) || 1, 1, 3);
-    $('cropZoomVal').textContent = cropState.zoom.toFixed(1) + 'x';
-    applyCropTransform();
-  });
-  $('cropClose').onclick = closeCropModal;
-  $('cropCancel').onclick = closeCropModal;
-  $('cropApply').onclick = () => {
-    const img = $('cropImg');
-    const stage = $('cropStage');
-    if (!img || !stage || !cropState.imgW || !cropState.imgH) { closeCropModal(); return; }
-    const stageRect = stage.getBoundingClientRect();
-    const frameLeft = (stageRect.width - cropState.frameW) / 2;
-    const frameTop = (stageRect.height - cropState.frameH) / 2;
-
-    const baseScale = Math.max(cropState.frameW / cropState.imgW, cropState.frameH / cropState.imgH);
-    const dispW = cropState.imgW * baseScale * cropState.zoom;
-    const dispH = cropState.imgH * baseScale * cropState.zoom;
-    const imgLeft = stageRect.width / 2 + cropState.panX - dispW / 2;
-    const imgTop = stageRect.height / 2 + cropState.panY - dispH / 2;
-
-    const scaleX = dispW / cropState.imgW;
-    const scaleY = dispH / cropState.imgH;
-    const sx = clamp((frameLeft - imgLeft) / scaleX, 0, cropState.imgW);
-    const sy = clamp((frameTop - imgTop) / scaleY, 0, cropState.imgH);
-    const sw = clamp(cropState.frameW / scaleX, 1, cropState.imgW - sx);
-    const sh = clamp(cropState.frameH / scaleY, 1, cropState.imgH - sy);
-
-    const outW = Math.min(1200, Math.max(1, Math.round(cropState.frameW * 3)));
-    const outH = Math.min(1200, Math.max(1, Math.round(cropState.frameH * 3)));
-    const canvas = document.createElement('canvas');
-    canvas.width = outW;
-    canvas.height = outH;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
-    try {
-      chosenPhoto = canvas.toDataURL('image/jpeg', 0.86);
-      updatePhotoPreviewUI();
-      renderEditPreview();
-    } catch (e) {}
-    closeCropModal();
-  };
-
-  $('text').addEventListener('input', () => renderEditPreview());
-  $('linkUrlInput').addEventListener('input', () => renderEditPreview());
-  $('linkLabelInput').addEventListener('input', () => renderEditPreview());
-
   $('paperRuledInput').addEventListener('change', e => {
     chosenRuled = Boolean(e.target.checked);
-    renderEditPreview();
+    renderEditPreview(null);
   });
 
   function updatePosButtons() {
@@ -2018,10 +1547,10 @@ body.dark .trash-preview{color:#f0ebe1}
     });
   }
   document.querySelectorAll('#alignGroup .pos-btn').forEach(b => {
-    b.onclick = () => { chosenAlign = b.dataset.align; updatePosButtons(); renderEditPreview(); };
+    b.onclick = () => { chosenAlign = b.dataset.align; updatePosButtons(); renderEditPreview(null); };
   });
   document.querySelectorAll('#valignGroup .pos-btn').forEach(b => {
-    b.onclick = () => { chosenValign = b.dataset.valign; updatePosButtons(); renderEditPreview(); };
+    b.onclick = () => { chosenValign = b.dataset.valign; updatePosButtons(); renderEditPreview(null); };
   });
 
   function drawNoteTagPicker() {
@@ -2042,7 +1571,7 @@ body.dark .trash-preview{color:#f0ebe1}
         if (chosenTags.includes(tag)) chosenTags = chosenTags.filter(t => t !== tag);
         else chosenTags.push(tag);
         drawNoteTagPicker();
-        renderEditPreview();
+        renderEditPreview(null);
       };
       box.append(btn);
     });
@@ -2056,16 +1585,8 @@ body.dark .trash-preview{color:#f0ebe1}
     if (!n) return;
     $('dialogTitle').textContent = 'Editar item';
     $('delete').hidden = false;
-    $('text').value = n.text || '';
-    $('linkUrlInput').value = n.linkUrl || '';
-    $('linkLabelInput').value = n.linkLabel || '';
-    chosenPhoto = sanitizePhoto(n.photo || '');
-    chosenPhotoWallpaper = Boolean(n.photoWallpaper && chosenPhoto);
-    $('textDetails').open = true;
-    $('linkDetails').open = Boolean(n.linkUrl || n.linkLabel);
-    $('photoDetails').open = Boolean(chosenPhoto);
-    updatePhotoPreviewUI();
-    previewSize = { w: clamp(num(n.w, 200), 130, 800), h: clamp(num(n.h, 180), 120, 700) };
+    previewTextValue = n.text || '';
+    previewActiveLine = 0;
     chosenType = n.type === 'paper' ? 'paper' : 'postit';
     chosenRuled = Boolean(n.ruled);
     chosenPinColor = pinColors.includes(n.pinColor) ? n.pinColor : pinColors[0];
@@ -2082,8 +1603,7 @@ body.dark .trash-preview{color:#f0ebe1}
     drawPinColors();
     drawNoteTagPicker();
     $('modal').classList.add('show');
-    renderEditPreview();
-    $('text').focus();
+    renderEditPreview(0);
   }
 
   function openNewItemModal() {
@@ -2098,10 +1618,6 @@ body.dark .trash-preview{color:#f0ebe1}
       pinColor: pinColors[0],
       title: '',
       text: '',
-      linkUrl: '',
-      linkLabel: '',
-      photo: '',
-      photoWallpaper: false,
       tags: [],
       color: colors[data.notes.length % colors.length],
       align: 'center',
@@ -2116,16 +1632,8 @@ body.dark .trash-preview{color:#f0ebe1}
     };
     $('dialogTitle').textContent = 'Novo item';
     $('delete').hidden = true;
-    $('text').value = '';
-    $('linkUrlInput').value = '';
-    $('linkLabelInput').value = '';
-    chosenPhoto = '';
-    chosenPhotoWallpaper = false;
-    $('textDetails').open = true;
-    $('linkDetails').open = false;
-    $('photoDetails').open = false;
-    updatePhotoPreviewUI();
-    previewSize = { w: draftNote.w, h: draftNote.h };
+    previewTextValue = '';
+    previewActiveLine = 0;
     chosenType = draftNote.type;
     chosenRuled = false;
     chosenPinColor = draftNote.pinColor;
@@ -2141,8 +1649,7 @@ body.dark .trash-preview{color:#f0ebe1}
     drawPinColors();
     drawNoteTagPicker();
     $('modal').classList.add('show');
-    renderEditPreview();
-    $('text').focus();
+    renderEditPreview(0);
   }
 
   function updateNoteTypeUI() {
@@ -2165,7 +1672,7 @@ body.dark .trash-preview{color:#f0ebe1}
       updateNoteTypeUI();
       drawColors();
       drawPinColors();
-      renderEditPreview();
+      renderEditPreview(null);
     };
   });
 
@@ -2180,7 +1687,7 @@ body.dark .trash-preview{color:#f0ebe1}
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor ' + c);
       b.setAttribute('aria-pressed', String(chosen === c));
-      b.onclick = () => { chosen = c; drawColors(); renderEditPreview(); };
+      b.onclick = () => { chosen = c; drawColors(); renderEditPreview(null); };
       box.append(b);
     });
     const customLabel = node('label', 'swatch custom-swatch', '+');
@@ -2198,7 +1705,7 @@ body.dark .trash-preview{color:#f0ebe1}
       customLabel.style.background = chosen;
       box.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
       customLabel.setAttribute('aria-pressed', 'true');
-      renderEditPreview();
+      renderEditPreview(null);
     });
     customLabel.append(picker);
     box.append(customLabel);
@@ -2214,7 +1721,7 @@ body.dark .trash-preview{color:#f0ebe1}
       b.style.background = c;
       b.setAttribute('aria-label', 'Cor do pin ' + c);
       b.setAttribute('aria-pressed', String(chosenPinColor === c));
-      b.onclick = () => { chosenPinColor = c; drawPinColors(); renderEditPreview(); };
+      b.onclick = () => { chosenPinColor = c; drawPinColors(); renderEditPreview(null); };
       box.append(b);
     });
   }
@@ -2341,7 +1848,7 @@ body.dark .trash-preview{color:#f0ebe1}
       const dot = node('div', 'trash-color');
       dot.style.background = item.color || colors[0];
       const info = node('div', 'trash-info');
-      const preview = node('div', 'trash-preview', (item.text || '').trim().split('\n')[0] || (item.photo ? '(Foto)' : '(Item vazio)'));
+      const preview = node('div', 'trash-preview', (item.text || '').trim().split('\n')[0] || '(Item vazio)');
       const bObj = data.boards.find(b => b.id === item.boardId);
       const dt = item.deletedAt ? new Date(item.deletedAt).toLocaleString('pt-BR') : '';
       info.append(preview, node('div', 'trash-meta', `${bObj ? bObj.name : 'Mural'} · ${dt}`));
@@ -2432,9 +1939,8 @@ body.dark .trash-preview{color:#f0ebe1}
   /* Zoom retrátil */
   $('zoomToggleBtn').onclick = () => {
     const panel = $('zoomPanel');
-    zoomPanelOpen = panel.classList.toggle('open');
-    $('zoomToggleBtn').setAttribute('aria-expanded', String(zoomPanelOpen));
-    updateNoteActionsUI();
+    const open = panel.classList.toggle('open');
+    $('zoomToggleBtn').setAttribute('aria-expanded', String(open));
   };
 
   function closeBoardModal() { $('boardModal').classList.remove('show'); editingBoardId = null; }
@@ -2522,7 +2028,7 @@ body.dark .trash-preview{color:#f0ebe1}
     }
     if (!data.boards.length) data.boards.push({ id: uid(), name: 'Meu mural', bg: boardBgColors[0] });
     boardId = (action === 'move' && destBoardId) ? destBoardId : data.boards[0].id;
-    clearSelection();
+    setSelectedNote(null);
     persist();
     selectBoards();
     draw();
@@ -2580,25 +2086,16 @@ body.dark .trash-preview{color:#f0ebe1}
     finishDeleteBoard(idToDelete, action, destBoardId);
   };
 
-  function close() { $('modal').classList.remove('show'); active = null; draftNote = null; chosenPhoto = ''; chosenPhotoWallpaper = false; setUiHidden(false); }
+  function close() { $('modal').classList.remove('show'); active = null; draftNote = null; setUiHidden(false); }
   $('cancel').onclick = e => { e.preventDefault(); close(); };
 
   $('save').onclick = e => {
     e.preventDefault();
-    const textVal = $('text').value;
-    const linkUrlVal = sanitizeUrl($('linkUrlInput').value);
-    const linkLabelVal = $('linkLabelInput').value.trim().slice(0, 80);
-    const photoVal = sanitizePhoto(chosenPhoto);
-    const photoWallpaperVal = Boolean(photoVal && $('photoWallpaperInput').checked);
     if (draftNote) {
       draftNote.type = chosenType;
       draftNote.ruled = Boolean($('paperRuledInput').checked);
       draftNote.pinColor = chosenPinColor;
-      draftNote.text = textVal;
-      draftNote.linkUrl = linkUrlVal;
-      draftNote.linkLabel = linkLabelVal;
-      draftNote.photo = photoVal;
-      draftNote.photoWallpaper = photoWallpaperVal;
+      draftNote.text = previewTextValue;
       draftNote.color = chosen;
       draftNote.align = chosenAlign;
       draftNote.valign = chosenValign;
@@ -2618,11 +2115,7 @@ body.dark .trash-preview{color:#f0ebe1}
     n.type = chosenType;
     n.ruled = Boolean($('paperRuledInput').checked);
     n.pinColor = chosenPinColor;
-    n.text = textVal;
-    n.linkUrl = linkUrlVal;
-    n.linkLabel = linkLabelVal;
-    n.photo = photoVal;
-    n.photoWallpaper = photoWallpaperVal;
+    n.text = previewTextValue;
     n.color = chosen;
     n.align = chosenAlign;
     n.valign = chosenValign;
@@ -2642,7 +2135,7 @@ body.dark .trash-preview{color:#f0ebe1}
 
   $('newNote').onclick = openNewItemModal;
 
-  $('boards').onchange = e => { boardId = e.target.value; clearSelection(); draw(); center(); };
+  $('boards').onchange = e => { boardId = e.target.value; setSelectedNote(null); draw(); center(); };
   $('openNewBoardBtn').onclick = openNewBoardModal;
   $('openEditBoardBtn').onclick = openEditBoardModal;
   $('boardCancel').onclick = closeBoardModal;
@@ -2663,7 +2156,7 @@ body.dark .trash-preview{color:#f0ebe1}
       const b = { id: uid(), name: name.slice(0, 80), bg: chosenBoardBg };
       data.boards.push(b);
       boardId = b.id;
-      clearSelection();
+      setSelectedNote(null);
       persist();
       selectBoards();
       draw();
@@ -2741,11 +2234,11 @@ body.dark .trash-preview{color:#f0ebe1}
   viewport.addEventListener('pointerdown', e => {
     if (document.querySelector('.modal.show')) return;
     if (e.target.closest('.note') || e.target.closest('button')) return;
-    const hadSelected = selected !== null || selectedIds.size > 0;
+    const hadSelected = selected !== null;
     if (pointers.size === 0) {
       bgTap = { id: e.pointerId, x: e.clientX, y: e.clientY, time: Date.now(), hadSelected, moved: false };
     } else bgTap = null;
-    if (hadSelected && !multiSelectMode) clearSelection();
+    if (selected !== null) { setSelectedNote(null); }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     viewport.setPointerCapture(e.pointerId);
     gesture = null;
@@ -2808,7 +2301,7 @@ body.dark .trash-preview{color:#f0ebe1}
       if (!confirm('Substituir todos os murais locais pelos dados do backup?')) return;
       data = clean;
       boardId = data.boards[0].id;
-      clearSelection();
+      setSelectedNote(null);
       closeSettingsModal();
       persist();
       selectBoards();
@@ -2822,10 +2315,7 @@ body.dark .trash-preview{color:#f0ebe1}
   };
 
   window.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      if (cropState.active) { closeCropModal(); return; }
-      close(); closeBoardModal(); closeDeleteBoardModal(); closeSettingsModal();
-    }
+    if (e.key === 'Escape') { close(); closeBoardModal(); closeDeleteBoardModal(); closeSettingsModal(); }
   });
 
   let previousViewportWidth = viewport.clientWidth;
