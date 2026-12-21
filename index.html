@@ -295,7 +295,7 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="dialog-head">
       <div>
         <h2 id="settingsDialogTitle">Configurações</h2>
-        <p class="dialog-version">V.20261221.003200</p>
+        <p class="dialog-version">V.20261221.200800</p>
       </div>
       <button type="button" id="settingsClose" class="dialog-close-btn" aria-label="Fechar configurações" title="Fechar">×</button>
     </div>
@@ -476,7 +476,7 @@ body.dark .trash-preview{color:#f0ebe1}
       </div>
     </div>
 
-    <details id="textDetails" class="section-details" open>
+    <details id="textDetails" class="section-details">
       <summary class="section-summary">Texto</summary>
       <div class="section-body">
         <div class="field-head">
@@ -555,6 +555,12 @@ body.dark .trash-preview{color:#f0ebe1}
           <span id="colorFieldLabel">Cor do post-it</span>
           <div id="colors" class="colors"></div>
         </div>
+        <div id="paperOptionsField" hidden style="margin-top:12px">
+          <div class="choice-box" style="margin:10px 0">
+            <label class="choice-option"><input type="checkbox" id="paperRuledInput"> Papel pautado (estilo caderno)</label>
+          </div>
+          <div class="field" style="margin:8px 0 0">Cor do pin<div id="pinColors" class="colors"></div></div>
+        </div>
       </div>
     </details>
 
@@ -591,12 +597,6 @@ body.dark .trash-preview{color:#f0ebe1}
       </div>
     </details>
 
-    <div id="paperOptionsField" hidden>
-      <div class="choice-box" style="margin:10px 0">
-        <label class="choice-option"><input type="checkbox" id="paperRuledInput"> Papel pautado (estilo caderno)</label>
-      </div>
-      <div class="field" style="margin-top:8px">Cor do pin<div id="pinColors" class="colors"></div></div>
-    </div>
     <div class="row" style="margin-top:14px">
       <button type="button" id="delete" class="danger">Excluir</button>
       <button type="button" id="cancel">Cancelar</button>
@@ -2114,7 +2114,6 @@ body.dark .trash-preview{color:#f0ebe1}
     chosenPhoto = sanitizePhoto(n.photo || '');
     chosenPhotoWallpaper = Boolean(n.photoWallpaper && chosenPhoto);
     collapseAllDetailsIn($('form'));
-    $('textDetails').open = true;
     updatePhotoPreviewUI();
     previewSize = { w: clamp(num(n.w, 200), 130, 800), h: clamp(num(n.h, 180), 120, 700) };
     chosenType = n.type === 'paper' ? 'paper' : 'postit';
@@ -2172,7 +2171,6 @@ body.dark .trash-preview{color:#f0ebe1}
     chosenPhoto = '';
     chosenPhotoWallpaper = false;
     collapseAllDetailsIn($('form'));
-    $('textDetails').open = true;
     updatePhotoPreviewUI();
     previewSize = { w: draftNote.w, h: draftNote.h };
     chosenType = draftNote.type;
