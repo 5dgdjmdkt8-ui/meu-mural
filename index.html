@@ -295,7 +295,7 @@ body.dark .trash-preview{color:#f0ebe1}
     <div class="dialog-head">
       <div>
         <h2 id="settingsDialogTitle">Configurações</h2>
-        <p class="dialog-version">V.20261220.230100</p>
+        <p class="dialog-version">V.20261220.230600</p>
       </div>
       <button type="button" id="settingsClose" class="dialog-close-btn" aria-label="Fechar configurações" title="Fechar">×</button>
     </div>
@@ -1223,6 +1223,7 @@ body.dark .trash-preview{color:#f0ebe1}
     if (chosenPhoto) {
       img.src = chosenPhoto;
       box.hidden = false;
+      box.style.display = 'flex';
       if (remBtn) remBtn.disabled = false;
       if (cropBtn) cropBtn.disabled = false;
       if (wpBox) wpBox.hidden = false;
@@ -1230,6 +1231,7 @@ body.dark .trash-preview{color:#f0ebe1}
     } else {
       img.removeAttribute('src');
       box.hidden = true;
+      box.style.display = 'none';
       if (remBtn) remBtn.disabled = true;
       if (cropBtn) cropBtn.disabled = true;
       if (wpBox) wpBox.hidden = true;
@@ -1275,19 +1277,25 @@ body.dark .trash-preview{color:#f0ebe1}
       if (isWallpaper) {
         wpImg.src = chosenPhoto;
         wpImg.hidden = false;
+        wpImg.style.display = 'block';
       } else {
         wpImg.removeAttribute('src');
         wpImg.hidden = true;
+        wpImg.style.display = 'none';
       }
     }
 
     if (photoWrap && photoImg) {
       if (hasPhoto && !isWallpaper) {
         photoImg.src = chosenPhoto;
+        photoImg.style.display = 'block';
         photoWrap.hidden = false;
+        photoWrap.style.display = 'flex';
       } else {
         photoImg.removeAttribute('src');
+        photoImg.style.display = 'none';
         photoWrap.hidden = true;
+        photoWrap.style.display = 'none';
       }
     }
 
